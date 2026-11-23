@@ -1,0 +1,43 @@
+<div class="sw-cms-el-config-alternative-products-slider">
+    <sw-text-field
+        v-model:value="element.config.title.value"
+        :label="$tc('sw-cms.elements.alternativeProductsSlider.config.title')"
+        placeholder="ALTERNATIVE PRODUCTS">
+    </sw-text-field>
+
+    <sw-select-field
+        v-model:value="element.config.productSource.value"
+        :label="$tc('sw-cms.elements.alternativeProductsSlider.config.productSource')">
+        <option v-for="option in productSourceOptions" :key="option.id" :value="option.id">
+            {{ option.name }}
+        </option>
+    </sw-select-field>
+
+    <sw-entity-single-select
+        v-if="element.config.productSource.value === 'product_stream'"
+        v-model:value="element.config.productStreamId.value"
+        entity="product_stream"
+        :label="$tc('sw-cms.elements.alternativeProductsSlider.config.productStream')">
+    </sw-entity-single-select>
+
+    <sw-entity-multi-id-select
+        v-if="element.config.productSource.value === 'manual_selection'"
+        v-model:ids="element.config.products.value"
+        repository="product"
+        :label="$tc('sw-cms.elements.alternativeProductsSlider.config.sourceManual')">
+    </sw-entity-multi-id-select>
+
+    <sw-number-field
+        v-model:value="element.config.limit.value"
+        numberType="int"
+        :min="1"
+        :max="48"
+        :label="$tc('sw-cms.elements.alternativeProductsSlider.config.limit')">
+    </sw-number-field>
+
+    <sw-switch-field
+        v-model:value="element.config.hideOutOfStock.value"
+        :label="$tc('sw-cms.elements.alternativeProductsSlider.config.hideOutOfStock')">
+    </sw-switch-field>
+</div>
+

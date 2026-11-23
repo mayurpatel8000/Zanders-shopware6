@@ -66,6 +66,8 @@
                 content: "/";
                 padding-inline: 8px;
                 color: #777777;
+                padding-top: 0;
+                margin-top: -2px;
             }
 
             a.breadcrumb-link {
@@ -512,16 +514,6 @@
         margin-bottom: 20px;
     }
 
-    .card.card-tabs {
-        border: 0 !important;
-        background: transparent !important;
-
-        .card-body,
-        .product-detail-tabs-content {
-            padding: 0 !important;
-        }
-    }
-
     // 1. Header (Title & Controls)
     .zanders-pdp-slider-header {
         display: flex;
@@ -892,8 +884,10 @@
 .cms-block-product-description-reviews {
     margin-top: 40px;
     margin-bottom: 50px;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
     padding-inline: 45px;
+    overflow: hidden;
 
     @media (max-width: 767.98px) {
         padding-inline: 14px;
@@ -905,8 +899,22 @@
 
         .card-body,
         .product-detail-tabs-content {
+            display: block !important;
             padding: 0 !important;
         }
+    }
+
+    .offcanvas-header {
+        display: none !important;
+    }
+
+    .offcanvas-body {
+        padding: 0 !important;
+    }
+
+    .tab-pane {
+        display: block !important;
+        opacity: 1 !important;
     }
 
     // Header matching live Zanders
@@ -918,6 +926,8 @@
         padding-top: 16px;
         padding-bottom: 12px;
         margin-bottom: 24px;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 
     .zanders-pdp-tab-title,
@@ -931,68 +941,84 @@
         text-transform: uppercase;
         margin: 0 !important;
         border: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
 
         @media (max-width: 767.98px) {
             font-size: 20px !important;
         }
     }
 
-    // Attributes Table Wrapper
+    // Override hardcoded 1552px inline styles from catalog HTML import
+    .closetab,
+    .w-full.closetab,
     .table-wrapper {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
     }
 
     table.additional-attributes,
     table.product-detail-properties-table {
-        width: 100%;
-        border-collapse: collapse;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: table !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
         margin-top: 8px;
         margin-bottom: 30px;
 
+        tbody {
+            display: block !important;
+            width: 100% !important;
+        }
+
         tr {
-            border-bottom: 1px solid #E5E7EB;
-            display: flex;
-            flex-direction: row;
+            border-bottom: 1px solid #E5E7EB !important;
+            display: flex !important;
+            flex-direction: row !important;
+            width: 100% !important;
 
             @media (max-width: 767.98px) {
-                flex-direction: column;
+                flex-direction: column !important;
             }
 
             &:last-child {
-                border-bottom: 0;
+                border-bottom: 0 !important;
             }
         }
 
         th.col.label,
         th.product-attribute-label,
         th.properties-label {
+            display: block !important;
             background-color: #F8F9FA !important;
-            color: #000000 !important;
-            font-size: 16px;
-            font-weight: 500;
-            text-transform: uppercase;
-            text-align: left;
-            padding: 14px 18px;
-            width: 320px;
-            max-width: 36%;
-            flex-shrink: 0;
-            box-sizing: border-box;
+            color: #111111 !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            text-align: left !important;
+            padding: 14px 18px !important;
+            width: 280px !important;
+            min-width: 220px !important;
+            max-width: 32% !important;
+            flex-shrink: 0 !important;
+            box-sizing: border-box !important;
             border: 0 !important;
 
             @media (max-width: 1199.98px) {
-                font-size: 15px;
-                padding: 12px 14px;
-                width: 240px;
-                max-width: 40%;
+                font-size: 14px !important;
+                padding: 12px 14px !important;
+                width: 220px !important;
+                min-width: 180px !important;
+                max-width: 35% !important;
             }
 
             @media (max-width: 767.98px) {
                 width: 100% !important;
                 max-width: 100% !important;
-                font-size: 14px;
-                padding: 10px 14px;
+                font-size: 13px !important;
+                padding: 10px 14px 4px 14px !important;
                 border-bottom: 0 !important;
             }
         }
@@ -1000,32 +1026,39 @@
         td.col.data,
         td.product-attribute-value,
         td.properties-value {
+            display: block !important;
             background-color: #FFFFFF !important;
-            color: #000000 !important;
-            font-size: 16px;
-            font-weight: 400;
-            text-align: left;
-            padding: 14px 18px;
-            flex: 1;
-            box-sizing: border-box;
+            color: #111111 !important;
+            font-size: 15px !important;
+            font-weight: 400 !important;
+            text-align: left !important;
+            padding: 14px 18px !important;
+            flex: 1 1 0 !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
             border: 0 !important;
+            word-break: break-word !important;
+            overflow-wrap: break-word !important;
 
             @media (max-width: 1199.98px) {
-                font-size: 15px;
-                padding: 12px 14px;
+                font-size: 14px !important;
+                padding: 12px 14px !important;
             }
 
             @media (max-width: 767.98px) {
                 width: 100% !important;
                 max-width: 100% !important;
-                font-size: 14px;
-                padding: 6px 14px 12px 14px;
+                font-size: 14px !important;
+                padding: 4px 14px 12px 14px !important;
             }
 
             a {
-                color: $zanders-red;
+                color: $zanders-red !important;
                 text-decoration: none;
                 font-weight: 500;
+                word-break: break-all;
 
                 &:hover {
                     text-decoration: underline;

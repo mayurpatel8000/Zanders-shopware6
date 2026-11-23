@@ -1,4 +1,3 @@
-// Homepage-specific styles.
 .cms-section.cms-section-default:has( .home-category-grid) {
     background: #f0f0f0;
     .cms-image-container {
@@ -158,7 +157,15 @@
             border-bottom: 4px solid $primary;
             margin-bottom: 0;
         }
-    }    
+    } 
+    .container-main {
+        padding-top: 0;
+    }  
+    .cms-sections {
+        .cms-section {
+            margin-bottom: 40px;
+        }
+    }  
 }
 
 @media screen and (max-width: 1024px) { 

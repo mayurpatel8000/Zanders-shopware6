@@ -1,0 +1,9 @@
+{% block block_alternative_products_slider %}
+    {% set element = block.slots.getSlot('slider') %}
+    <div class="col-12" data-cms-element-id="{{ element.id }}">
+        {% sw_include "@Storefront/storefront/element/cms-element-#{element.type}.html.twig" with {
+            element: element
+        } %}
+    </div>
+{% endblock %}
+

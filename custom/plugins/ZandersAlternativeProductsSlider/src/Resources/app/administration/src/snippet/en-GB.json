@@ -1,0 +1,28 @@
+{
+    "sw-cms": {
+        "elements": {
+            "alternativeProductsSlider": {
+                "label": "Alternative Products Slider",
+                "config": {
+                    "title": "Slider Title",
+                    "productSource": "Product Data Source",
+                    "sourceCrossSelling": "Current Product Cross-Selling",
+                    "sourceProductStream": "Dynamic Product Stream",
+                    "sourceManual": "Manual Product Selection",
+                    "sourceCategory": "Same Category Fallback",
+                    "productStream": "Select Product Stream",
+                    "limit": "Max Display Items",
+                    "hideOutOfStock": "Hide Out-of-Stock Items by Default"
+                }
+            }
+        },
+        "blocks": {
+            "commerce": {
+                "alternativeProductsSlider": {
+                    "label": "Alternative Products Slider"
+                }
+            }
+        }
+    }
+}
+

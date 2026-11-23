@@ -122,6 +122,16 @@
 
                 if (count > 0 && !isDismissed) {
                     bar.style.display = 'block';
+                    bar.classList.add('is-visible');
+                    document.body.classList.add('has-compare-bar');
+                    var initH = bar.offsetHeight || 65;
+                    document.documentElement.style.setProperty('--compare-bar-height', initH + 'px');
+                    if (window.requestAnimationFrame) {
+                        window.requestAnimationFrame(function() {
+                            var h = bar.offsetHeight || 65;
+                            document.documentElement.style.setProperty('--compare-bar-height', h + 'px');
+                        });
+                    }
 
                     // Build thumbnails
                     var thumbsHtml = '';
@@ -149,6 +159,9 @@
                     }
                 } else {
                     bar.style.display = 'none';
+                    bar.classList.remove('is-visible');
+                    document.body.classList.remove('has-compare-bar');
+                    document.documentElement.style.removeProperty('--compare-bar-height');
                     thumbsEl.innerHTML = '';
                 }
             }
@@ -220,7 +233,12 @@
         }
 
         function toggleProduct(productId, productData) {
+            if (typeof productId === 'object' && productId !== null) {
+                productData = productId;
+                productId = productData.id;
+            }
             if (!productId) return;
+            productData = productData || {};
             productId = String(productId).trim().toLowerCase();
             var list = getCompareList();
             var index = list.findIndex(function(item) { return String(item.id || '').trim().toLowerCase() === productId; });
@@ -344,8 +362,24 @@
                 var barEl = document.getElementById('zandersCompareBar');
                 if (barEl) {
                     barEl.style.display = 'none';
+                    barEl.classList.remove('is-visible');
                 }
+                document.body.classList.remove('has-compare-bar');
+                document.documentElement.style.removeProperty('--compare-bar-height');
             }
+        });
+
+        // Recalculate sticky compare bar height dynamically on window resize
+        var resizeTimeout = null;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function() {
+                var bar = document.getElementById('zandersCompareBar');
+                if (bar && bar.classList.contains('is-visible') && document.body.classList.contains('has-compare-bar')) {
+                    var h = bar.offsetHeight || 70;
+                    document.documentElement.style.setProperty('--compare-bar-height', h + 'px');
+                }
+            }, 100);
         });
 
         // Initialize on DOM ready

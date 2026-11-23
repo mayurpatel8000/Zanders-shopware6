@@ -1,0 +1,714 @@
+{% sw_extends '@Storefront/storefront/page/checkout/_page.html.twig' %}
+
+{% block page_checkout_container %}
+    {% set isCustomerLoggedIn = context.customer and not context.customer.guest %}
+    {% set isGuestMode = (app.request.get('guest') == '1') %}
+    {% set showStep2 = (app.request.get('step') == '2') %}
+    {% set isCartEmpty = (page.cart is empty) or (page.cart.lineItems.count is same as(0)) %}
+
+    {# Demo fallback values matching reference mockups #}
+    {% set demoSubtotal = 6504.90 %}
+    {% set demoShipping = 0.00 %}
+    {% set demoTax = 536.65 %}
+    {% set demoTotal = 7041.55 %}
+
+    <div class="zanders-checkout-wrapper" id="zandersCheckoutWrapper" data-current-step="{{ showStep2 ? '2' : '1' }}">
+
+        {# =========================================================================
+           1. TOP PROGRESS STEPPER WIZARD
+           ========================================================================= #}
+        <div class="zanders-checkout-stepper-container">
+            <div class="zanders-checkout-stepper" id="zandersCheckoutStepper">
+                {# Step 1: Shipping #}
+                <div class="z-stepper-item z-step-1 {{ showStep2 ? 'completed' : 'active' }}" data-step="1" id="stepIndicator1">
+                    <div class="z-stepper-line z-line-left"></div>
+                    <div class="z-stepper-circle">
+                        <svg class="z-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="z-step-num">1</span>
+                    </div>
+                    <div class="z-stepper-line z-line-right"></div>
+                    <span class="z-stepper-label">Shipping</span>
+                </div>
+
+                {# Step 2: Review & Payments #}
+                <div class="z-stepper-item z-step-2 {{ showStep2 ? 'active' : '' }}" data-step="2" id="stepIndicator2">
+                    <div class="z-stepper-line z-line-left"></div>
+                    <div class="z-stepper-circle">
+                        <svg class="z-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="z-step-num">2</span>
+                    </div>
+                    <div class="z-stepper-line z-line-right"></div>
+                    <span class="z-stepper-label">Review & Payments</span>
+                </div>
+            </div>
+        </div>
+
+        {# =========================================================================
+           2. MAIN CHECKOUT GRID (Left: Step Content, Right: Order Summary)
+           ========================================================================= #}
+        <div class="row zanders-checkout-grid">
+
+            {# ---------------------------------------------------------------------
+               LEFT COLUMN: Step 1 (Shipping) & Step 2 (Review & Payments)
+               --------------------------------------------------------------------- #}
+            <div class="col-12 col-lg-8 col-xl-8 zanders-checkout-main-col">
+
+                {# =================================================================
+                   STEP 1: SHIPPING CONTAINER
+                   ================================================================= #}
+                <div class="zanders-step-panel zanders-step-1-panel {{ showStep2 ? 'd-none' : '' }}" id="step1Panel">
+
+                    {# --- SECTION A: SHIPPING ADDRESS --- #}
+                    <div class="zanders-checkout-section zanders-address-section">
+                        <div class="z-section-header">
+                            <h2 class="z-section-title">SHIPPING ADDRESS</h2>
+                            <div class="z-address-toggle-actions">
+                                <button type="button" class="btn btn-sm btn-link text-decoration-none z-add-address-btn" id="btnToggleNewAddress">
+                                    {{ isGuestMode ? '← Use Saved Addresses' : '+ Add New Address / Guest Checkout' }}
+                                </button>
+                            </div>
+                        </div>
+
+                        {# SAVED ADDRESSES GRID (Default / Logged-in Customer View) #}
+                        <div class="zanders-saved-addresses-grid {{ isGuestMode ? 'd-none' : '' }}" id="zandersSavedAddresses">
+                            {% if isCustomerLoggedIn and context.customer.addresses is defined and context.customer.addresses.count > 0 %}
+                                {% for address in context.customer.addresses %}
+                                    {% set isSelected = (address.id is same as(context.customer.activeShippingAddress.id)) %}
+                                    <div class="z-address-card {{ isSelected ? 'selected' : '' }}" data-address-id="{{ address.id }}">
+                                        {% if isSelected %}
+                                            <div class="z-selected-badge" title="Selected Address">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                            </div>
+                                        {% endif %}
+                                        <div class="z-address-details">
+                                            <strong class="z-address-company">{{ address.company ?: (address.firstName ~ ' ' ~ address.lastName) }}</strong>
+                                            <div class="z-address-line">{{ address.street }}</div>
+                                            <div class="z-address-line">{{ address.city }}, {{ address.countryState ? address.countryState.name ~ ', ' : '' }}{{ address.zipcode }}</div>
+                                            <div class="z-address-line">{{ address.country.name }}</div>
+                                            {% if address.phoneNumber %}
+                                                <div class="z-address-phone">T: {{ address.phoneNumber }}</div>
+                                            {% endif %}
+                                        </div>
+                                        {% if not isSelected %}
+                                            <div class="z-card-action">
+                                                <button type="button" class="btn z-ship-here-btn" data-address-id="{{ address.id }}">
+                                                    Ship Here
+                                                </button>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {# Default Mockup matching reference mockup exactly #}
+                                {# Card 1: Inactive card with "Ship Here" #}
+                                <div class="z-address-card" data-address-id="addr-1">
+                                    <div class="z-address-details">
+                                        <strong class="z-address-company">ZANDERS TEST ACCOUNT</strong>
+                                        <div class="z-address-line">801 Bradbury Ln</div>
+                                        <div class="z-address-line">Sparta, Illinois, 62286-2105</div>
+                                        <div class="z-address-line">United States</div>
+                                        <div class="z-address-phone">T: 6185597819</div>
+                                    </div>
+                                    <div class="z-card-action">
+                                        <button type="button" class="btn z-ship-here-btn" data-address-id="addr-1">
+                                            Ship Here
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {# Card 2: Active card with red border and red checkmark badge #}
+                                <div class="z-address-card selected" data-address-id="addr-2">
+                                    <div class="z-selected-badge" title="Selected Address">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="z-address-details">
+                                        <strong class="z-address-company">ZANDERS TEST ACCOUNT</strong>
+                                        <div class="z-address-line">801 Bradbury Ln</div>
+                                        <div class="z-address-line">Sparta, Illinois, 62286</div>
+                                        <div class="z-address-line">United States</div>
+                                        <div class="z-address-phone">T: 6185597819</div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        {# GUEST CUSTOMER / NEW ADDRESS INLINE FORM #}
+                        <div class="zanders-guest-address-form {{ isGuestMode ? '' : 'd-none' }}" id="guestAddressFormContainer">
+                            {% if not isCustomerLoggedIn %}
+                                <div class="z-guest-login-notice mb-3">
+                                    <span class="text-muted">Already have an account with us?</span>
+                                    <a href="{{ path('frontend.account.login.page') }}" class="z-guest-login-link">Log In for faster checkout</a>
+                                </div>
+                            {% endif %}
+
+                            <form id="zandersShippingAddressForm" class="zanders-inline-form">
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label for="shippingFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="shippingFirstName" name="firstName" value="{{ context.customer ? context.customer.firstName : '' }}" required>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="shippingLastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="shippingLastName" name="lastName" value="{{ context.customer ? context.customer.lastName : '' }}" required>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="shippingCompany" class="form-label">Company Name</label>
+                                        <input type="text" class="form-control" id="shippingCompany" name="company" value="{{ context.customer ? (context.customer.defaultShippingAddress.company ?? '') : 'ZANDERS TEST ACCOUNT' }}">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="shippingStreet" class="form-label">Street Address <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="shippingStreet" name="street" value="{{ context.customer ? (context.customer.defaultShippingAddress.street ?? '') : '801 Bradbury Ln' }}" required>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <label for="shippingCity" class="form-label">City <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="shippingCity" name="city" value="{{ context.customer ? (context.customer.defaultShippingAddress.city ?? '') : 'Sparta' }}" required>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="shippingState" class="form-label">State/Province <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="shippingState" name="state" value="{{ context.customer ? (context.customer.defaultShippingAddress.countryState.name ?? '') : 'Illinois' }}" required>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="shippingZipcode" class="form-label">Zip/Postal Code <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="shippingZipcode" name="zipcode" value="{{ context.customer ? (context.customer.defaultShippingAddress.zipcode ?? '') : '62286' }}" required>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="shippingCountry" class="form-label">Country <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="shippingCountry" name="countryId">
+                                            <option value="US" selected>United States</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="shippingPhone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="shippingPhone" name="phoneNumber" value="{{ context.customer ? (context.customer.defaultShippingAddress.phoneNumber ?? '') : '6185597819' }}" required>
+                                    </div>
+
+                                    {% if not isCustomerLoggedIn %}
+                                        <div class="col-12">
+                                            <label for="guestEmail" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                            <input type="email" class="form-control" id="guestEmail" name="email" placeholder="you@example.com" required>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    {# --- SECTION B: SHIPPING METHODS --- #}
+                    <div class="zanders-checkout-section zanders-shipping-methods-section">
+                        <div class="z-section-header">
+                            <h2 class="z-section-title">SHIPPING METHODS</h2>
+                        </div>
+
+                        <form id="zandersShippingMethodForm" action="{{ path('frontend.checkout.configure') }}" method="post" data-form-auto-submit="false">
+                            <input type="hidden" name="redirectTo" value="frontend.checkout.confirm.page">
+                            <input type="hidden" name="redirectParameters" value="{{ {redirected: 0}|json_encode }}">
+
+                            <div class="zanders-shipping-method-options" id="zandersShippingOptions">
+                                {% if page.shippingMethods is defined and page.shippingMethods|length > 0 %}
+                                    {% for shipping in page.shippingMethods %}
+                                        {% set isShippingSelected = (shipping.id is same as(context.shippingMethod.id)) or (loop.first and not context.shippingMethod) %}
+                                        <label class="z-shipping-radio-box {{ isShippingSelected ? 'checked' : '' }}">
+                                            <input type="radio" 
+                                                   name="shippingMethodId" 
+                                                   value="{{ shipping.id }}" 
+                                                   class="z-shipping-radio-input" 
+                                                   {{ isShippingSelected ? 'checked' : '' }}
+                                                   data-shipping-name="{{ shipping.translated.name }}"
+                                                   data-shipping-price="{{ shipping.prices|first ? shipping.prices|first.price|currency : '$15.00' }}">
+                                            <span class="z-custom-radio"></span>
+                                            <span class="z-shipping-cost">{{ shipping.prices|first ? shipping.prices|first.price|currency : '$15.00' }}</span>
+                                            <span class="z-shipping-name">{{ shipping.translated.name }}</span>
+                                        </label>
+                                    {% endfor %}
+                                {% else %}
+                                    {# Mockup fallback matching reference mockup #}
+                                    <label class="z-shipping-radio-box checked">
+                                        <input type="radio" name="shippingMethodId" value="best_way" class="z-shipping-radio-input" checked data-shipping-name="Best Way" data-shipping-price="$15.00">
+                                        <span class="z-custom-radio"></span>
+                                        <span class="z-shipping-cost">$15.00</span>
+                                        <span class="z-shipping-name">Best Way</span>
+                                    </label>
+
+                                    <label class="z-shipping-radio-box">
+                                        <input type="radio" name="shippingMethodId" value="pick_up" class="z-shipping-radio-input" data-shipping-name="Pick Up" data-shipping-price="$15.00">
+                                        <span class="z-custom-radio"></span>
+                                        <span class="z-shipping-cost">$15.00</span>
+                                        <span class="z-shipping-name">Pick Up</span>
+                                    </label>
+                                {% endif %}
+                            </div>
+                        </form>
+                    </div>
+
+                    {# --- SECTION C: ZANDERS FREIGHT POLICY --- #}
+                    <div class="zanders-freight-policy-card">
+                        <h3 class="z-policy-title">ZANDERS FREIGHT POLICY</h3>
+                        <div class="z-policy-content">
+                            <p class="z-policy-lead">Orders greater than $500.00 of shippable product will be shipped FREE FREIGHT!</p>
+                            <p>Orders less than $500.00 of shippable product are subject to a $15.00 freight charge.</p>
+                            <p>Orders less than $100.00 will be charged an additional $7.50 handling fee.</p>
+                            <p>To qualify for free freight, orders will be shipped via carrier of Zanders' choice. When Zanders' free freight policy is obtained, Zanders will ship orders based off of "Best Way" shipping. "Best Way" shipping could involve using multiple carriers for your order, consolidating multiple orders, or shipping larger orders with one of our trusted LTL carriers. If a customer requests a different freight carrier, the customer will be responsible for the freight charges.</p>
+                            <p>F.O.B. our dock for orders to Hawaii, Alaska, Puerto Rico, Virgin Islands, and Guam.</p>
+                            <p class="z-policy-additional-heading">Additional charges apply for the following:</p>
+                            <div class="row z-policy-bullets">
+                                <div class="col-12 col-sm-6">
+                                    <ul class="list-unstyled mb-0">
+                                        <li>• COD orders</li>
+                                        <li>• Inside Delivery</li>
+                                        <li>• Hazardous Material</li>
+                                    </ul>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <ul class="list-unstyled mb-0">
+                                        <li>• Liftgate Delivery</li>
+                                        <li>• Redelivery Fee</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# --- STEP 1 BOTTOM ACTION: NEXT BUTTON --- #}
+                    <div class="zanders-step-actions text-end mt-4">
+                        <button type="button" class="btn z-btn-next" id="btnNextToStep2">
+                            NEXT
+                        </button>
+                    </div>
+
+                </div> {# /step1Panel #}
+
+
+                {# =================================================================
+                   STEP 2: REVIEW & PAYMENTS CONTAINER
+                   ================================================================= #}
+                <div class="zanders-step-panel zanders-step-2-panel {{ showStep2 ? '' : 'd-none' }}" id="step2Panel">
+
+                    {# --- SECTION: PAYMENT METHOD --- #}
+                    <div class="zanders-checkout-section zanders-payment-section">
+                        <div class="z-section-header">
+                            <h2 class="z-section-title">PAYMENT METHOD</h2>
+                        </div>
+
+                        <div class="zanders-payment-options">
+
+                            {# Payment Option 1: Purchase Order / Free Shipping Payment #}
+                            <div class="z-payment-option-group">
+                                <label class="z-payment-radio-label">
+                                    <input type="radio" name="paymentMethod" value="purchase_order" class="z-payment-radio-input" checked id="payRadioPO">
+                                    <span class="z-custom-radio"></span>
+                                    <span class="z-payment-label-text">Additional Amount Needed For Free Shipping</span>
+                                </label>
+
+                                {# Nested Purchase Order Form Details #}
+                                <div class="z-nested-payment-form" id="nestedPOForm">
+                                    <h4 class="z-po-title">Purchase Order</h4>
+
+                                    <div class="mb-3">
+                                        <label for="poShipDate" class="form-label z-po-label">Ship Or Pick Up Date (YYYY/MM/DD)<span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control z-po-input" id="poShipDate" name="poShipDate" placeholder="Email Address">
+                                        <div class="form-text z-po-helper-text">The ship date can be placed up to 7 days from today's date</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="poNumber" class="form-label z-po-label">Purchase Order Number</label>
+                                        <input type="text" class="form-control z-po-input" id="poNumber" name="poNumber" placeholder="Email Address">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="poComments" class="form-label z-po-label">Comments</label>
+                                        <input type="text" class="form-control z-po-input" id="poComments" name="poComments" placeholder="Email Address">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label z-po-label">Credit Card Or COD Certified Funds<span class="text-danger">*</span></label>
+                                        <div class="z-po-sub-radios">
+                                            <label class="z-sub-radio-label">
+                                                <input type="radio" name="poPaymentType" value="credit_card" class="z-sub-radio-input">
+                                                <span class="z-custom-radio sm"></span>
+                                                <span>Credit Card</span>
+                                            </label>
+                                            <label class="z-sub-radio-label">
+                                                <input type="radio" name="poPaymentType" value="cod_certified" class="z-sub-radio-input" checked>
+                                                <span class="z-custom-radio sm"></span>
+                                                <span>COD Certified Funds</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {# Payment Option 2: Credit Card #}
+                            <div class="z-payment-option-group">
+                                <label class="z-payment-radio-label">
+                                    <input type="radio" name="paymentMethod" value="credit_card_direct" class="z-payment-radio-input" id="payRadioCC">
+                                    <span class="z-custom-radio"></span>
+                                    <span class="z-payment-label-text">Credit Card</span>
+                                </label>
+                            </div>
+
+                        </div>
+
+                        {# STEP 2 ACTIONS: PLACE ORDER & TAX EXEMPT #}
+                        <div class="zanders-place-order-wrapper">
+                            <form id="confirmOrderForm"
+                                  action="{{ path('frontend.checkout.finish.order') }}"
+                                  data-checkout-customer-storage="true"
+                                  data-checkout-customer-storage-options="{{ { customerId: context.customer ? context.customer.id : '' }|json_encode }}"
+                                  data-form-preserver="true"
+                                  data-form-handler="true"
+                                  method="post">
+
+                                <input type="text" name="hash" hidden="hidden" value="{{ page.cart ? page.cart.getHash : 'demo-hash' }}" />
+                                <input type="checkbox" name="tos" value="1" checked hidden />
+
+                                <div class="text-end">
+                                    <button type="submit" class="btn z-btn-place-order" id="confirmFormSubmit">
+                                        PLACE ORDER
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="z-tax-exempt-links text-end mt-2">
+                                <span class="z-tax-question">Is This Purchase Tax-Exempt?</span>
+                                <a href="#" class="z-tax-link" id="linkManageCerts">Manage Existing Certificates</a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div> {# /step2Panel #}
+
+            </div> {# /zanders-checkout-main-col #}
+
+
+            {# ---------------------------------------------------------------------
+               RIGHT COLUMN: ORDER SUMMARY SIDEBAR
+               --------------------------------------------------------------------- #}
+            <div class="col-12 col-lg-4 col-xl-4 zanders-checkout-sidebar-col">
+                <div class="zanders-sidebar-card">
+
+                    {# Solid Red Header Bar #}
+                    <div class="zanders-sidebar-header">
+                        ORDER SUMMARY
+                    </div>
+
+                    <div class="zanders-sidebar-body">
+
+                        {# FINANCIAL SUMMARY (Visible in Step 2, or both) #}
+                        <div class="zanders-financial-summary {{ showStep2 ? '' : 'd-none' }}" id="sidebarFinancialSummary">
+                            <div class="z-summary-line">
+                                <span class="z-summary-label">Subtotal</span>
+                                <span class="z-summary-value">{{ page.cart and page.cart.price ? page.cart.price.positionPrice|currency : demoSubtotal|currency }}</span>
+                            </div>
+                            <div class="z-summary-line">
+                                <span class="z-summary-label">Shipping (Pick Up)</span>
+                                <span class="z-summary-value" id="sidebarShippingCost">{{ page.cart and page.cart.deliveries|first ? page.cart.deliveries|first.shippingCosts.totalPrice|currency : demoShipping|currency }}</span>
+                            </div>
+                            <div class="z-summary-line">
+                                <span class="z-summary-label">Tax</span>
+                                <span class="z-summary-value">{{ page.cart and page.cart.price and page.cart.price.calculatedTaxes|first ? page.cart.price.calculatedTaxes|first.tax|currency : demoTax|currency }}</span>
+                            </div>
+                            <div class="z-summary-total-box">
+                                <span class="z-total-label">Order Total</span>
+                                <span class="z-total-value">{{ page.cart and page.cart.price ? page.cart.price.totalPrice|currency : demoTotal|currency }}</span>
+                            </div>
+                        </div>
+
+                        {# COLLAPSIBLE ITEMS ACCORDION #}
+                        <div class="zanders-items-accordion">
+                            <div class="z-accordion-header" id="itemsAccordionToggle" role="button" tabindex="0">
+                                <span class="z-items-count">
+                                    {{ (page.cart and page.cart.lineItems.count > 0) ? page.cart.lineItems.count : 4 }} ITEMS IN CART
+                                </span>
+                                <span class="z-accordion-chevron" id="itemsAccordionChevron">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="18 15 12 9 6 15"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
+
+                            <div class="z-accordion-content" id="itemsAccordionContent">
+                                <div class="z-items-list">
+                                    {% if page.cart and page.cart.lineItems.count > 0 %}
+                                        {% for lineItem in page.cart.lineItems %}
+                                            <div class="z-mini-item">
+                                                <div class="z-mini-thumb">
+                                                    {% if lineItem.cover.url %}
+                                                        <img src="{{ lineItem.cover.url }}" alt="{{ lineItem.label }}" class="z-item-img">
+                                                    {% else %}
+                                                        <div class="z-mini-placeholder">
+                                                            <svg viewBox="0 0 50 50" width="36" height="36">
+                                                                <rect x="4" y="8" width="42" height="34" rx="2" fill="#C5221F"/>
+                                                                <rect x="12" y="13" width="26" height="24" fill="#FFFFFF" rx="2"/>
+                                                                <rect x="18" y="18" width="14" height="14" fill="#C5221F"/>
+                                                            </svg>
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="z-mini-info">
+                                                    <a href="{{ lineItem.payload.productNumber ? seoUrl('frontend.detail.page', { productId: lineItem.referencedId }) : '#' }}" class="z-mini-title">
+                                                        {{ lineItem.label }}
+                                                    </a>
+                                                    <div class="z-mini-qty">Quantity : {{ lineItem.quantity }}</div>
+                                                    <div class="z-mini-price">Price : {{ lineItem.price.unitPrice|currency }}</div>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        {# Fallback 3 items matching reference mockup #}
+                                        {% for i in 1..3 %}
+                                            <div class="z-mini-item">
+                                                <div class="z-mini-thumb">
+                                                    <div class="z-mini-placeholder">
+                                                        <svg viewBox="0 0 50 50" width="36" height="36">
+                                                            <rect x="4" y="8" width="42" height="34" rx="2" fill="#C5221F"/>
+                                                            <rect x="12" y="13" width="26" height="24" fill="#FFFFFF" rx="2"/>
+                                                            <rect x="18" y="18" width="14" height="14" fill="#C5221F"/>
+                                                        </svg>
+                                                    </div>
+                                                </div>
+                                                <div class="z-mini-info">
+                                                    <div class="z-mini-title">
+                                                        HORNADY BULLETS 9MM .355 147GR XTP 100CT 25BX/CS
+                                                    </div>
+                                                    <div class="z-mini-qty">Quantity : 1</div>
+                                                    <div class="z-mini-price">Price : $21.17</div>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </div>
+
+                                <div class="z-view-cart-link-wrapper">
+                                    <a href="{{ path('frontend.checkout.cart.page') }}" class="z-view-cart-link">
+                                        View and Edit Cart
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# STEP 2 SIDEBAR ADDITIONS: SHIP TO & SHIPPING METHOD CARDS #}
+                        <div class="zanders-step2-sidebar-details {{ showStep2 ? '' : 'd-none' }}" id="sidebarStep2Details">
+                            
+                            {# SHIP TO Card #}
+                            <div class="z-sidebar-info-card">
+                                <div class="z-sidebar-info-header">
+                                    <span class="z-info-title">SHIP TO:</span>
+                                    <button type="button" class="btn btn-link z-pencil-btn" id="btnEditShipTo" title="Edit Shipping Address">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="z-sidebar-info-body" id="sidebarShipToContent">
+                                    <div class="z-sidebar-company">ZANDERS TEST ACCOUNT</div>
+                                    <div>801 Bradbury Ln</div>
+                                    <div>Sparta, Illinois, 62286-2105</div>
+                                    <div>United States</div>
+                                    <div>T: 6185597819</div>
+                                </div>
+                            </div>
+
+                            {# SHIPPING METHOD Card #}
+                            <div class="z-sidebar-info-card">
+                                <div class="z-sidebar-info-header">
+                                    <span class="z-info-title">SHIPPING METHOD:</span>
+                                    <button type="button" class="btn btn-link z-pencil-btn" id="btnEditShippingMethod" title="Edit Shipping Method">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="z-sidebar-info-body" id="sidebarShippingMethodContent">
+                                    <div>Pick Up</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div> {# /zanders-sidebar-body #}
+
+                </div> {# /zanders-sidebar-card #}
+            </div> {# /zanders-checkout-sidebar-col #}
+
+        </div> {# /zanders-checkout-grid #}
+
+    </div> {# /zanders-checkout-wrapper #}
+
+    {# Interactive JavaScript for Wizard, Accordion, Address Selection, and Sidebar Updates #}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const wrapper = document.getElementById('zandersCheckoutWrapper');
+            const step1Panel = document.getElementById('step1Panel');
+            const step2Panel = document.getElementById('step2Panel');
+            const stepInd1 = document.getElementById('stepIndicator1');
+            const stepInd2 = document.getElementById('stepIndicator2');
+            const btnNext = document.getElementById('btnNextToStep2');
+            const btnEditShipTo = document.getElementById('btnEditShipTo');
+            const btnEditShippingMethod = document.getElementById('btnEditShippingMethod');
+            const sidebarFinancial = document.getElementById('sidebarFinancialSummary');
+            const sidebarStep2Details = document.getElementById('sidebarStep2Details');
+            const accordionToggle = document.getElementById('itemsAccordionToggle');
+            const accordionContent = document.getElementById('itemsAccordionContent');
+            const accordionChevron = document.getElementById('itemsAccordionChevron');
+
+            // Switch to Step 2
+            function goToStep2() {
+                if (step1Panel && step2Panel) {
+                    step1Panel.classList.add('d-none');
+                    step2Panel.classList.remove('d-none');
+                }
+                if (stepInd1 && stepInd2) {
+                    stepInd1.classList.remove('active');
+                    stepInd1.classList.add('completed');
+                    stepInd2.classList.add('active');
+                }
+                if (sidebarFinancial) sidebarFinancial.classList.remove('d-none');
+                if (sidebarStep2Details) sidebarStep2Details.classList.remove('d-none');
+                if (wrapper) wrapper.setAttribute('data-current-step', '2');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Switch to Step 1
+            function goToStep1() {
+                if (step1Panel && step2Panel) {
+                    step2Panel.classList.add('d-none');
+                    step1Panel.classList.remove('d-none');
+                }
+                if (stepInd1 && stepInd2) {
+                    stepInd2.classList.remove('active');
+                    stepInd1.classList.remove('completed');
+                    stepInd1.classList.add('active');
+                }
+                if (sidebarFinancial) sidebarFinancial.classList.add('d-none');
+                if (sidebarStep2Details) sidebarStep2Details.classList.add('d-none');
+                if (wrapper) wrapper.setAttribute('data-current-step', '1');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            if (btnNext) {
+                btnNext.addEventListener('click', goToStep2);
+            }
+
+            if (stepInd1) {
+                stepInd1.addEventListener('click', function () {
+                    if (wrapper && wrapper.getAttribute('data-current-step') === '2') {
+                        goToStep1();
+                    }
+                });
+            }
+
+            if (btnEditShipTo) {
+                btnEditShipTo.addEventListener('click', goToStep1);
+            }
+
+            if (btnEditShippingMethod) {
+                btnEditShippingMethod.addEventListener('click', goToStep1);
+            }
+
+            // Accordion toggle
+            if (accordionToggle && accordionContent) {
+                accordionToggle.addEventListener('click', function () {
+                    const isClosed = accordionContent.classList.contains('d-none');
+                    if (isClosed) {
+                        accordionContent.classList.remove('d-none');
+                        if (accordionChevron) accordionChevron.style.transform = 'rotate(0deg)';
+                    } else {
+                        accordionContent.classList.add('d-none');
+                        if (accordionChevron) accordionChevron.style.transform = 'rotate(180deg)';
+                    }
+                });
+            }
+
+            // Saved Address selection
+            const addressCards = document.querySelectorAll('.z-address-card');
+            addressCards.forEach(function (card) {
+                const shipHereBtn = card.querySelector('.z-ship-here-btn');
+                if (shipHereBtn) {
+                    shipHereBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        addressCards.forEach(function (c) {
+                            c.classList.remove('selected');
+                            const badge = c.querySelector('.z-selected-badge');
+                            if (badge) badge.remove();
+                            // Restore Ship Here button if needed
+                            if (!c.querySelector('.z-ship-here-btn')) {
+                                const actionDiv = document.createElement('div');
+                                actionDiv.className = 'z-card-action';
+                                actionDiv.innerHTML = '<button type="button" class="btn z-ship-here-btn">Ship Here</button>';
+                                c.appendChild(actionDiv);
+                            }
+                        });
+
+                        card.classList.add('selected');
+                        const existingAction = card.querySelector('.z-card-action');
+                        if (existingAction) existingAction.remove();
+
+                        const badge = document.createElement('div');
+                        badge.className = 'z-selected-badge';
+                        badge.setAttribute('title', 'Selected Address');
+                        badge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                        card.insertBefore(badge, card.firstChild);
+
+                        // Update sidebar Ship To content
+                        const details = card.querySelector('.z-address-details');
+                        const sidebarShipTo = document.getElementById('sidebarShipToContent');
+                        if (details && sidebarShipTo) {
+                            sidebarShipTo.innerHTML = details.innerHTML;
+                        }
+                    });
+                }
+            });
+
+            // Shipping method radio selection
+            const shippingRadios = document.querySelectorAll('.z-shipping-radio-input');
+            const shippingBoxes = document.querySelectorAll('.z-shipping-radio-box');
+            shippingRadios.forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    shippingBoxes.forEach(function (box) { box.classList.remove('checked'); });
+                    const parent = radio.closest('.z-shipping-radio-box');
+                    if (parent) parent.classList.add('checked');
+
+                    const name = radio.getAttribute('data-shipping-name') || 'Pick Up';
+                    const sidebarMethod = document.getElementById('sidebarShippingMethodContent');
+                    if (sidebarMethod) {
+                        sidebarMethod.innerHTML = '<div>' + name + '</div>';
+                    }
+                });
+            });
+
+            // Add New Address button toggle
+            const btnToggleNewAddr = document.getElementById('btnToggleNewAddress');
+            const guestAddrContainer = document.getElementById('guestAddressFormContainer');
+            const savedAddrGrid = document.getElementById('zandersSavedAddresses');
+            if (btnToggleNewAddr) {
+                btnToggleNewAddr.addEventListener('click', function () {
+                    if (guestAddrContainer && savedAddrGrid) {
+                        const isGuestVisible = !guestAddrContainer.classList.contains('d-none');
+                        if (isGuestVisible) {
+                            guestAddrContainer.classList.add('d-none');
+                            savedAddrGrid.classList.remove('d-none');
+                            btnToggleNewAddr.textContent = '+ Add New Address / Guest Checkout';
+                        } else {
+                            guestAddrContainer.classList.remove('d-none');
+                            savedAddrGrid.classList.add('d-none');
+                            btnToggleNewAddr.textContent = '← Use Saved Addresses';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

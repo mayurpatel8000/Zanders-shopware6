@@ -1,0 +1,396 @@
+$zanders-red: #991020;
+$zanders-red-hover: #7F0D1B;
+$zanders-border-grey: #E5E7EB;
+$zanders-text-dark: #1F2937;
+$zanders-text-muted: #6B7280;
+
+.zanders-alternative-slider-section {
+    margin: 45px 0 50px;
+    padding: 0;
+    width: 100%;
+
+    // 1. Header Row
+    .z-alt-slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 12px;
+
+        .z-alt-slider-title {
+            color: $zanders-red;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .z-alt-slider-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .z-btn-stock-toggle {
+                background-color: $zanders-red;
+                color: #FFFFFF;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                padding: 7px 18px;
+                border-radius: 0;
+                border: none;
+                transition: background-color 0.2s ease;
+                white-space: nowrap;
+
+                &:hover {
+                    background-color: $zanders-red-hover;
+                    color: #FFFFFF;
+                }
+            }
+
+            .z-alt-slider-arrows {
+                display: flex;
+                gap: 4px;
+
+                .z-arrow-btn {
+                    width: 34px;
+                    height: 34px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 0;
+                    padding: 0;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &.arrow-prev {
+                        background-color: #FFFFFF;
+                        border: 1px solid #D1D5DB;
+                        color: #1F2937;
+
+                        &:hover {
+                            background-color: #F3F4F6;
+                        }
+                    }
+
+                    &.arrow-next {
+                        background-color: $zanders-red;
+                        border: 1px solid $zanders-red;
+                        color: #FFFFFF;
+
+                        &:hover {
+                            background-color: $zanders-red-hover;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. Dividing Rule
+    .z-alt-slider-divider {
+        height: 2px;
+        background-color: $zanders-red;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    // 3. Slider Viewport & Track
+    .z-alt-slider-viewport {
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .z-alt-slider-track {
+        display: flex;
+        gap: 20px;
+        transition: transform 0.3s ease;
+        padding-bottom: 4px;
+    }
+
+    // 4. Product Cards
+    .z-alt-slider-card-col {
+        flex: 0 0 calc(25% - 15px);
+        min-width: calc(25% - 15px);
+        box-sizing: border-box;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        &.is-hidden-stock {
+            display: none !important;
+        }
+    }
+
+    .z-alt-product-card {
+        background: #FFFFFF;
+        border: 1px solid $zanders-border-grey;
+        padding: 22px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        min-height: 420px;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: #D1D5DB;
+        }
+
+        .z-card-img-wrap {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+
+            .z-card-img-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+            }
+
+            .z-card-img {
+                max-height: 130px;
+                max-width: 100%;
+                object-fit: contain;
+                transition: transform 0.25s ease;
+
+                &:hover {
+                    transform: scale(1.04);
+                }
+            }
+
+            .z-card-placeholder-img {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .z-card-title-wrap {
+            min-height: 52px;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+
+            .z-card-title-link {
+                font-size: 13.5px;
+                font-weight: 700;
+                color: $zanders-text-dark;
+                text-transform: uppercase;
+                line-height: 1.35;
+                text-decoration: none;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: $zanders-red;
+                }
+            }
+        }
+
+        .z-card-meta-wrap {
+            font-size: 12px;
+            color: $zanders-text-muted;
+            margin-bottom: 14px;
+            line-height: 1.5;
+
+            .z-meta-line {
+                margin-bottom: 2px;
+
+                span {
+                    color: $zanders-text-dark;
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .z-card-price-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+
+            .z-card-price {
+                font-size: 16px;
+                font-weight: 700;
+                color: $zanders-red;
+            }
+
+            .z-card-msrp {
+                font-size: 12px;
+                color: $zanders-text-muted;
+                font-weight: 500;
+            }
+        }
+
+        .z-card-actions-wrap {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+
+            .z-btn-add-to-cart {
+                background-color: $zanders-red;
+                color: #FFFFFF;
+                font-size: 13px;
+                font-weight: 700;
+                padding: 10px 14px;
+                border-radius: 0;
+                border: none;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: $zanders-red-hover;
+                    color: #FFFFFF;
+                }
+            }
+
+            .z-btn-compare {
+                width: 42px;
+                height: 42px;
+                border: 1px solid #D1D5DB;
+                background-color: #FFFFFF;
+                color: #4B5563;
+                border-radius: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+
+                &:hover {
+                    border-color: $zanders-red;
+                    color: $zanders-red;
+                    background-color: #FFF;
+                }
+            }
+        }
+    }
+
+    // 5. Bottom Scrollbar Track
+    .z-alt-slider-scrollbar-track {
+        height: 4px;
+        background-color: #E5E7EB;
+        border-radius: 2px;
+        margin-top: 24px;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+
+        .z-alt-slider-scrollbar-thumb {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 25%;
+            background-color: #9CA3AF;
+            border-radius: 2px;
+            transition: left 0.1s ease, width 0.1s ease;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// RESPONSIVE BREAKPOINTS
+// -----------------------------------------------------------------------------
+
+// Medium Desktop / Laptop (992px to 1199px)
+@media (max-width: 1199px) and (min-width: 992px) {
+    .zanders-alternative-slider-section {
+        .z-alt-slider-card-col {
+            flex: 0 0 calc(33.333% - 14px);
+            min-width: calc(33.333% - 14px);
+        }
+
+        .z-alt-slider-scrollbar-track .z-alt-slider-scrollbar-thumb {
+            width: 33.333%;
+        }
+    }
+}
+
+// Tablet (768px to 991px)
+@media (max-width: 991px) and (min-width: 768px) {
+    .zanders-alternative-slider-section {
+        margin: 35px 0 40px;
+
+        .z-alt-slider-header {
+            .z-alt-slider-title {
+                font-size: 19px;
+            }
+        }
+
+        .z-alt-slider-card-col {
+            flex: 0 0 calc(50% - 10px);
+            min-width: calc(50% - 10px);
+        }
+
+        .z-alt-slider-scrollbar-track .z-alt-slider-scrollbar-thumb {
+            width: 50%;
+        }
+    }
+}
+
+// Mobile (< 768px)
+@media (max-width: 767px) {
+    .zanders-alternative-slider-section {
+        margin: 25px 0 35px;
+
+        .z-alt-slider-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+
+            .z-alt-slider-title {
+                font-size: 17px;
+            }
+
+            .z-alt-slider-controls {
+                width: 100%;
+                justify-content: space-between;
+
+                .z-btn-stock-toggle {
+                    font-size: 11px;
+                    padding: 6px 12px;
+                }
+            }
+        }
+
+        .z-alt-slider-track {
+            gap: 14px;
+        }
+
+        .z-alt-slider-card-col {
+            flex: 0 0 82%;
+            min-width: 82%;
+        }
+
+        .z-alt-product-card {
+            padding: 16px 14px;
+            min-height: 380px;
+
+            .z-card-img-wrap {
+                height: 120px;
+            }
+        }
+
+        .z-alt-slider-scrollbar-track .z-alt-slider-scrollbar-thumb {
+            width: 70%;
+        }
+    }
+}
+

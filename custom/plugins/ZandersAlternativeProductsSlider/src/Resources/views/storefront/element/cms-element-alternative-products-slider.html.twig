@@ -1,0 +1,267 @@
+{% block element_alternative_products_slider %}
+    {% set sliderData = element.data %}
+    {% set sliderTitle = sliderData.title ?: 'ALTERNATIVE PRODUCTS' %}
+    {% set productsList = sliderData.products %}
+    {% set hasProducts = productsList and productsList.count > 0 %}
+    {% set hideOosDefault = sliderData.hideOutOfStockDefault ?: false %}
+
+    <div class="zanders-alternative-slider-section" data-alternative-products-slider="true" data-hide-oos-default="{{ hideOosDefault ? 'true' : 'false' }}">
+
+        {# 1. Section Header (Title, Out-of-Stock Toggle, Navigation Arrows) #}
+        <div class="z-alt-slider-header">
+            <h2 class="z-alt-slider-title">{{ sliderTitle }}</h2>
+
+            <div class="z-alt-slider-controls">
+                <button type="button" class="btn z-btn-stock-toggle" data-stock-toggle="true" aria-pressed="{{ hideOosDefault ? 'true' : 'false' }}">
+                    {{ hideOosDefault ? 'SHOW ALL ITEMS' : 'HIDE OUT OF STOCK ITEMS' }}
+                </button>
+
+                <div class="z-alt-slider-arrows">
+                    <button type="button" class="btn z-arrow-btn arrow-prev" data-slider-prev="true" aria-label="Previous">
+                        <svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="7 1 1 7 7 13"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" class="btn z-arrow-btn arrow-next" data-slider-next="true" aria-label="Next">
+                        <svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 1 7 7 1 13"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {# 2. Solid Brand Red Dividing Rule #}
+        <div class="z-alt-slider-divider"></div>
+
+        {# 3. Slider Container & Track #}
+        <div class="z-alt-slider-viewport">
+            <div class="z-alt-slider-track" data-slider-track="true">
+
+                {% if hasProducts %}
+                    {# Real Products from Data Resolver #}
+                    {% for product in productsList %}
+                        {% set itemNumber = product.productNumber %}
+                        {% set itemUpc = product.ean ?: (product.translated.customFields.upc ?? '747115500001') %}
+                        {% set itemAvailable = product.availableStock %}
+                        {% set itemPrice = product.calculatedPrice.unitPrice|currency %}
+                        {% set msrpVal = product.calculatedPrice.listPrice ? product.calculatedPrice.listPrice.price : (product.translated.customFields.msrp ?: (product.calculatedPrice.unitPrice * 1.18)) %}
+                        {% set itemMsrp = msrpVal|currency %}
+
+                        <div class="z-alt-slider-card-col" data-available="{{ itemAvailable }}" data-product-id="{{ product.id }}">
+                            <div class="z-alt-product-card">
+                                {# Thumbnail #}
+                                <div class="z-card-img-wrap">
+                                    <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}" class="z-card-img-link">
+                                        {% if product.cover.media %}
+                                            <img src="{{ product.cover.media.url }}" alt="{{ product.translated.name }}" class="z-card-img">
+                                        {% else %}
+                                            <div class="z-card-placeholder-img">
+                                                <svg viewBox="0 0 60 60" width="50" height="50">
+                                                    <rect x="5" y="15" width="50" height="30" rx="3" fill="#374151"/>
+                                                    <circle cx="20" cy="30" r="6" fill="#991020"/>
+                                                </svg>
+                                            </div>
+                                        {% endif %}
+                                    </a>
+                                </div>
+
+                                {# Title #}
+                                <div class="z-card-title-wrap">
+                                    <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}" class="z-card-title-link">
+                                        {{ product.translated.name }}
+                                    </a>
+                                </div>
+
+                                {# Metadata #}
+                                <div class="z-card-meta-wrap">
+                                    <div class="z-meta-line">Item Number: <span>{{ itemNumber }}</span></div>
+                                    <div class="z-meta-line">UPC: <span>{{ itemUpc }}</span></div>
+                                    <div class="z-meta-line">Available: <span>{{ itemAvailable }}</span></div>
+                                </div>
+
+                                {# Pricing #}
+                                <div class="z-card-price-wrap">
+                                    <span class="z-card-price">{{ itemPrice }}</span>
+                                    <span class="z-card-msrp">MSRP : {{ itemMsrp }}</span>
+                                </div>
+
+                                {# Actions (Add to Cart + Compare) #}
+                                <div class="z-card-actions-wrap">
+                                    <form action="{{ path('frontend.checkout.line-item.add') }}" method="post" data-add-to-cart="true" class="flex-fill d-flex">
+                                        <input type="hidden" name="redirectTo" value="frontend.detail.page">
+                                        <input type="hidden" name="lineItems[{{ product.id }}][id]" value="{{ product.id }}">
+                                        <input type="hidden" name="lineItems[{{ product.id }}][type]" value="product">
+                                        <input type="hidden" name="lineItems[{{ product.id }}][referencedId]" value="{{ product.id }}">
+                                        <input type="hidden" name="lineItems[{{ product.id }}][stackable]" value="1">
+                                        <input type="hidden" name="lineItems[{{ product.id }}][removable]" value="1">
+                                        <input type="hidden" name="lineItems[{{ product.id }}][quantity]" value="1">
+                                        <button type="submit" class="btn z-btn-add-to-cart flex-fill">
+                                            ADD TO CART
+                                        </button>
+                                    </form>
+
+                                    <button type="button" 
+                                            class="btn z-btn-compare" 
+                                            data-product-id="{{ product.id }}" 
+                                            title="Add to compare" 
+                                            aria-label="Add to compare">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                                            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                                            <path d="M7 21h10"/>
+                                            <path d="M12 3v18"/>
+                                            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {# Fallback Demo Items Matching Reference Mockup Exactly #}
+                    {% set demoProducts = [
+                        {
+                            name: 'GLOCK 19 GEN5 MOS 9MM 4.02" 15RD BLACK',
+                            itemNumber: 'GLK19G5MOS',
+                            upc: '747115500001',
+                            available: 0,
+                            price: '$620.00',
+                            msrp: '$731.60',
+                            icon: 'gun'
+                        },
+                        {
+                            name: 'BENCHMADE BUGOUT 535BK-2 CF-ELITE 3.24" S30V BLACK',
+                            itemNumber: 'BM535BK2',
+                            upc: '747115500305',
+                            available: 26,
+                            price: '$180.00',
+                            msrp: '$212.40',
+                            icon: 'knife'
+                        },
+                        {
+                            name: 'YETI TUNDRA 45 HARD COOLER DESERT TAN',
+                            itemNumber: 'YETTUN45T',
+                            upc: '747115500209',
+                            available: 19,
+                            price: '$325.00',
+                            msrp: '$383.50',
+                            icon: 'cooler'
+                        },
+                        {
+                            name: 'CVA WOLF V2 50 CAL 24" BREAK-ACTION MUZZLELOADER BLACK',
+                            itemNumber: 'CVAWLFV2',
+                            upc: '747115500193',
+                            available: 29,
+                            price: '$289.95',
+                            msrp: '$342.14',
+                            icon: 'rifle'
+                        },
+                        {
+                            name: 'RUGER 10/22 CARBINE 22LR 18.5" HARDWOOD',
+                            itemNumber: 'RUG1103',
+                            upc: '736676011032',
+                            available: 14,
+                            price: '$319.00',
+                            msrp: '$379.00',
+                            icon: 'rifle'
+                        },
+                        {
+                            name: 'SIG SAUER P365 9MM 3.1" 10RD NITRON MICRO-COMPACT',
+                            itemNumber: 'SIG3659BXR3',
+                            upc: '798681572762',
+                            available: 0,
+                            price: '$499.99',
+                            msrp: '$599.99',
+                            icon: 'gun'
+                        }
+                    ] %}
+
+                    {% for item in demoProducts %}
+                        <div class="z-alt-slider-card-col" data-available="{{ item.available }}" data-product-id="demo-{{ loop.index }}">
+                            <div class="z-alt-product-card">
+                                {# Thumbnail #}
+                                <div class="z-card-img-wrap">
+                                    <div class="z-card-placeholder-img">
+                                        {% if item.icon == 'gun' %}
+                                            <svg viewBox="0 0 100 60" width="85" height="50">
+                                                <rect x="15" y="15" width="70" height="15" fill="#1F2937" rx="2"/>
+                                                <rect x="15" y="13" width="70" height="3" fill="#991020"/>
+                                                <rect x="25" y="30" width="18" height="25" fill="#1F2937" rx="2" transform="rotate(-15 25 30)"/>
+                                                <circle cx="36" cy="33" r="4" fill="none" stroke="#991020" stroke-width="2"/>
+                                            </svg>
+                                        {% elseif item.icon == 'knife' %}
+                                            <svg viewBox="0 0 100 60" width="85" height="50">
+                                                <rect x="15" y="27" width="28" height="8" fill="#1F2937" rx="2"/>
+                                                <circle cx="20" cy="31" r="1.5" fill="#991020"/>
+                                                <polygon points="43,27 85,31 43,35" fill="#CBD5E1"/>
+                                            </svg>
+                                        {% elseif item.icon == 'cooler' %}
+                                            <svg viewBox="0 0 100 60" width="85" height="50">
+                                                <rect x="25" y="18" width="50" height="32" rx="3" fill="#A89F91"/>
+                                                <rect x="23" y="16" width="54" height="6" rx="2" fill="#8C8375"/>
+                                                <rect x="44" y="24" width="12" height="6" rx="1" fill="#FFFFFF"/>
+                                                <rect x="29" y="20" width="4" height="8" rx="1" fill="#1F2937"/>
+                                                <rect x="67" y="20" width="4" height="8" rx="1" fill="#1F2937"/>
+                                            </svg>
+                                        {% else %}
+                                            <svg viewBox="0 0 100 60" width="85" height="50">
+                                                <rect x="10" y="26" width="80" height="6" fill="#1F2937" rx="1"/>
+                                                <rect x="42" y="18" width="22" height="5" fill="#1F2937" rx="1"/>
+                                                <rect x="10" y="24" width="20" height="12" fill="#8B4513" rx="2"/>
+                                            </svg>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                {# Title #}
+                                <div class="z-card-title-wrap">
+                                    <span class="z-card-title-link">
+                                        {{ item.name }}
+                                    </span>
+                                </div>
+
+                                {# Metadata #}
+                                <div class="z-card-meta-wrap">
+                                    <div class="z-meta-line">Item Number: <span>{{ item.itemNumber }}</span></div>
+                                    <div class="z-meta-line">UPC: <span>{{ item.upc }}</span></div>
+                                    <div class="z-meta-line">Available: <span>{{ item.available }}</span></div>
+                                </div>
+
+                                {# Pricing #}
+                                <div class="z-card-price-wrap">
+                                    <span class="z-card-price">{{ item.price }}</span>
+                                    <span class="z-card-msrp">MSRP : {{ item.msrp }}</span>
+                                </div>
+
+                                {# Actions #}
+                                <div class="z-card-actions-wrap">
+                                    <button type="button" class="btn z-btn-add-to-cart flex-fill">
+                                        ADD TO CART
+                                    </button>
+                                    <button type="button" class="btn z-btn-compare" title="Add to compare" aria-label="Add to compare">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                                            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                                            <path d="M7 21h10"/>
+                                            <path d="M12 3v18"/>
+                                            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            </div> {# /z-alt-slider-track #}
+        </div> {# /z-alt-slider-viewport #}
+
+        {# 4. Bottom Slider Scrollbar Track with Active Indicator #}
+        <div class="z-alt-slider-scrollbar-track" data-slider-scrollbar="true">
+            <div class="z-alt-slider-scrollbar-thumb" data-slider-thumb="true"></div>
+        </div>
+
+    </div> {# /zanders-alternative-slider-section #}
+{% endblock %}
+

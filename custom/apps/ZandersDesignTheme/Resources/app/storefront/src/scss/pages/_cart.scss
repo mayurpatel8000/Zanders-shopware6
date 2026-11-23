@@ -1,0 +1,899 @@
+// =============================================================================
+// Zanders Shopping Cart Page Styles
+// Matches reference mockup:
+// - Red header & underline
+// - Clean product table with item number, prop 65 warning, price, qty, total, wishlist, red delete circle
+// - Action buttons: Continue Shopping (green), Clear Cart (red), Update Cart (orange)
+// - Zanders Freight Policy Card
+// - Summary Box (charcoal header, free shipping gap, subtotal, shipping, tax, total, red checkout button)
+// - "YOU MIGHT ALSO LIKE:" cross-selling section with OOS toggle and dual action buttons
+// =============================================================================
+
+$zanders-red: #991020;
+$zanders-red-hover: #7F0D1B;
+$zanders-dark-burgundy: #6B0B16;
+$zanders-green: #459E3D;
+$zanders-green-hover: #36822F;
+$zanders-orange: #E06A1B;
+$zanders-orange-hover: #BF5711;
+$zanders-charcoal: #2B3136;
+$zanders-border-color: #E5E7EB;
+
+.is-active-route-frontend-checkout-cart-page {
+    .container,
+    .checkout-container {
+        max-width: 1610px;
+        padding-inline: 14px;
+    }
+
+    // Hide standard Shopware elements that conflict with custom design
+    .cart-main-header,
+    .cart-main-header-item-counter,
+    .checkout-product-table,
+    .cart-add-product-container,
+    .cart-shipping-costs-container,
+    .checkout-aside-action {
+        display: none !important;
+    }
+}
+
+.zanders-cart-page-wrapper {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    font-family: $font-family-base;
+
+    @media (max-width: 767.98px) {
+        padding-left: 18px;
+    }
+
+    // 1. Header Section
+    .zanders-cart-header-section {
+        margin-bottom: 20px;
+
+        .zanders-cart-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: $zanders-red;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+
+            @media (max-width: 767.98px) {
+                font-size: 22px;
+            }
+        }
+
+        .zanders-cart-divider {
+            width: 100%;
+            height: 2px;
+            background-color: $zanders-red;
+        }
+    }
+
+    // 2. Main Grid
+    .zanders-cart-main-grid {
+        margin-bottom: 40px;
+    }
+
+    // 3. Product Table Card
+    .zanders-cart-table-card {
+        background: #FFFFFF;
+        border: 1px solid $zanders-border-color;
+        border-radius: 0;
+        margin-bottom: 16px;
+        overflow: hidden;
+
+        .zanders-cart-table {
+            width: 100%;
+
+            // Desktop & Tablet Grid Layout (>= 768px)
+            .zanders-cart-thead,
+            .zanders-cart-row {
+                display: grid;
+                grid-template-columns: 80px 125px 1fr 90px 90px 105px 70px;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+
+            // Table Header
+            .zanders-cart-thead {
+                background-color: #F4F4F4;
+                border-bottom: 1px solid $zanders-border-color;
+                font-size: 13px;
+                font-weight: 700;
+                color: $zanders-red;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+
+                .z-col-price,
+                .z-col-qty,
+                .z-col-total {
+                    text-align: center;
+                }
+
+                @media (max-width: 767.98px) {
+                    display: none !important;
+                }
+            }
+
+            // Table Rows
+            .zanders-cart-row {
+                border-bottom: 1px solid #EEEEEE;
+                background-color: #FFFFFF;
+                transition: background-color 0.15s ease;
+
+                &:nth-child(even) {
+                    background-color: #FAFAFA;
+                }
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+
+                .z-mobile-label {
+                    display: none;
+                }
+
+                // Thumbnail
+                .zanders-cart-img-link,
+                .zanders-cart-placeholder-box {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 60px;
+                    height: 60px;
+                    border: 1px solid #E5E7EB;
+                    background: #FFFFFF;
+                    padding: 4px;
+                    border-radius: 2px;
+
+                    .zanders-cart-item-img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain;
+                    }
+
+                    .zanders-cart-placeholder-img {
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #F3F4F6;
+                    }
+                }
+
+                // Item number
+                .z-itemno-val {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: #111827;
+                }
+
+                // Product Name & Link
+                .z-product-name-link {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: #111827;
+                    text-decoration: none;
+                    line-height: 1.4;
+                    display: block;
+
+                    &:hover {
+                        color: $zanders-red;
+                    }
+                }
+
+                // California Prop 65 warning badge
+                .z-prop65-warning {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    background-color: #FFFBEB;
+                    border: 1px solid #FDE68A;
+                    border-radius: 2px;
+                    padding: 3px 8px;
+                    margin-top: 6px;
+                    font-size: 11px;
+                    color: #1F2937;
+
+                    .warning-icon {
+                        flex-shrink: 0;
+                    }
+
+                    strong {
+                        font-weight: 700;
+                    }
+                }
+
+                // Price
+                .z-col-price {
+                    text-align: center;
+
+                    .z-price-val {
+                        font-size: 13px;
+                        color: #111827;
+                        font-weight: 500;
+                    }
+                }
+
+                // Quantity
+                .z-col-qty {
+                    text-align: center;
+
+                    .z-cart-qty-input {
+                        width: 55px;
+                        height: 34px;
+                        text-align: center;
+                        font-size: 13px;
+                        font-weight: 600;
+                        border: 1px solid #D1D5DB;
+                        border-radius: 0;
+                        margin: 0 auto;
+                        padding: 2px 4px;
+
+                        &:focus {
+                            border-color: $zanders-red;
+                            box-shadow: 0 0 0 1px $zanders-red;
+                        }
+                    }
+                }
+
+                // Total
+                .z-col-total {
+                    text-align: center;
+
+                    .z-total-val {
+                        font-size: 13px;
+                        font-weight: 700;
+                        color: #111827;
+                    }
+                }
+
+                // Actions: Wishlist Heart + Red Delete Button
+                .z-col-actions {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                    gap: 8px;
+
+                    .z-action-btn-wishlist {
+                        background: transparent !important;
+                        border: 0 !important;
+                        padding: 4px;
+                        color: #9CA3AF;
+                        line-height: 1;
+
+                        &:hover {
+                            color: $zanders-red;
+                        }
+                    }
+
+                    .z-action-btn-delete {
+                        width: 22px;
+                        height: 22px;
+                        background-color: $zanders-red !important;
+                        border: 0 !important;
+                        border-radius: 50% !important;
+                        padding: 0 !important;
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        cursor: pointer;
+                        transition: background-color 0.15s ease, transform 0.15s ease;
+
+                        &:hover {
+                            background-color: $zanders-red-hover !important;
+                            transform: scale(1.1);
+                        }
+                    }
+                }
+
+                // Mobile Grid Layout (< 768px)
+                @media (max-width: 767.98px) {
+                    display: grid;
+                    grid-template-columns: 60px 1fr auto;
+                    grid-template-areas:
+                        "img name actions"
+                        "img itemno actions"
+                        "price qty total";
+                    gap: 6px 10px;
+                    padding: 12px 10px;
+                    align-items: center;
+
+                    .z-col-img {
+                        grid-area: img;
+                        width: 60px;
+                        align-self: start;
+                    }
+
+                    .z-col-name {
+                        grid-area: name;
+                        padding: 0;
+                    }
+
+                    .z-col-itemno {
+                        grid-area: itemno;
+                        padding: 0;
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                    }
+
+                    .z-col-actions {
+                        grid-area: actions;
+                        align-self: start;
+                        justify-self: end;
+                    }
+
+                    .z-col-price {
+                        grid-area: price;
+                        text-align: left;
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        padding-top: 8px;
+                        border-top: 1px dashed #E5E7EB;
+                    }
+
+                    .z-col-qty {
+                        grid-area: qty;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 4px;
+                        padding-top: 8px;
+                        border-top: 1px dashed #E5E7EB;
+
+                        .z-cart-qty-input {
+                            margin: 0;
+                        }
+                    }
+
+                    .z-col-total {
+                        grid-area: total;
+                        text-align: right;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                        gap: 4px;
+                        padding-top: 8px;
+                        border-top: 1px dashed #E5E7EB;
+                    }
+
+                    .z-mobile-label {
+                        display: inline-block;
+                        font-size: 11px;
+                        font-weight: 700;
+                        color: #6B7280;
+                    }
+                }
+            }
+        }
+    }
+
+    // 4. Cart Bottom Action Buttons
+    .zanders-cart-bottom-buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+
+        .zanders-btn-group-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .zanders-btn-group-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .z-btn-continue-shopping {
+            background-color: $zanders-green !important;
+            border-color: $zanders-green !important;
+            color: #FFFFFF !important;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 18px;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.15s ease;
+
+            &:hover {
+                background-color: $zanders-green-hover !important;
+                border-color: $zanders-green-hover !important;
+            }
+        }
+
+        .z-btn-clear-cart {
+            background-color: $zanders-red !important;
+            border-color: $zanders-red !important;
+            color: #FFFFFF !important;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 18px;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.15s ease;
+
+            &:hover {
+                background-color: $zanders-red-hover !important;
+                border-color: $zanders-red-hover !important;
+            }
+        }
+
+        .z-btn-update-cart {
+            background-color: $zanders-orange !important;
+            border-color: $zanders-orange !important;
+            color: #FFFFFF !important;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 18px;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.15s ease;
+
+            &:hover {
+                background-color: $zanders-orange-hover !important;
+                border-color: $zanders-orange-hover !important;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            flex-direction: column;
+            align-items: stretch;
+
+            .zanders-btn-group-left,
+            .zanders-btn-group-right {
+                width: 100%;
+                flex-direction: column;
+
+                .btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+
+    // 5. Zanders Freight Policy Card
+    .zanders-freight-policy-card {
+        background-color: #FFFFFF;
+        border: 1px solid $zanders-border-color;
+        padding: 24px 28px;
+        margin-bottom: 30px;
+
+        .zanders-policy-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: $zanders-red;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 16px 0;
+        }
+
+        .zanders-policy-content {
+            .z-policy-highlight {
+                font-size: 14px;
+                font-weight: 700;
+                color: #111827;
+                margin-bottom: 4px;
+            }
+
+            .z-policy-sub {
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                margin-bottom: 4px;
+            }
+
+            .z-policy-body {
+                font-size: 13px;
+                line-height: 1.6;
+                color: #4B5563;
+                margin-top: 14px;
+                margin-bottom: 12px;
+            }
+
+            .z-policy-fob {
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                margin-bottom: 14px;
+            }
+
+            .z-policy-extra-title {
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                margin-bottom: 8px;
+            }
+
+            .z-policy-charges-list {
+                font-size: 13px;
+                color: #374151;
+
+                li {
+                    margin-bottom: 4px;
+                    display: flex;
+                    align-items: center;
+
+                    .bullet {
+                        margin-right: 6px;
+                        color: #111827;
+                        font-size: 16px;
+                        line-height: 1;
+                    }
+                }
+            }
+        }
+    }
+
+    // 6. Summary Box (Right Column)
+    .zanders-cart-summary-box {
+        border: 1px solid $zanders-border-color;
+        background-color: #FFFFFF;
+        margin-bottom: 30px;
+
+        .zanders-summary-header {
+            background-color: $zanders-charcoal;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            padding: 12px 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .zanders-summary-body {
+            padding: 12px 0 0 0;
+
+            .zanders-summary-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 16px;
+                font-size: 13px;
+                color: #374151;
+                border-bottom: 1px solid #F3F4F6;
+
+                .summary-label {
+                    flex: 1;
+                    padding-right: 12px;
+                }
+
+                .summary-value {
+                    font-weight: 600;
+                    color: #111827;
+                    text-align: right;
+                }
+
+                &.highlight-row {
+                    background-color: #F8F9FA;
+                    font-size: 12px;
+                    color: #4B5563;
+
+                    .summary-value {
+                        color: #111827;
+                    }
+                }
+
+                &.total-row {
+                    border-bottom: 0;
+                    padding-top: 14px;
+                    padding-bottom: 14px;
+                    font-size: 15px;
+                    font-weight: 800;
+                    color: #111827;
+
+                    .summary-value {
+                        font-size: 16px;
+                        font-weight: 800;
+                        color: #111827;
+                    }
+                }
+            }
+
+            .zanders-checkout-btn-wrap {
+                padding: 16px;
+                background-color: #FFFFFF;
+
+                .z-btn-proceed-checkout {
+                    width: 100%;
+                    height: 48px;
+                    background-color: $zanders-red !important;
+                    border-color: $zanders-red !important;
+                    color: #FFFFFF !important;
+                    font-size: 14px;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 0;
+                    transition: background-color 0.15s ease;
+
+                    &:hover {
+                        background-color: $zanders-red-hover !important;
+                        border-color: $zanders-red-hover !important;
+                    }
+                }
+            }
+        }
+    }
+
+    // 7. "YOU MIGHT ALSO LIKE:" Section
+    .zanders-cart-cross-selling-section {
+        margin-top: 50px;
+        margin-bottom: 40px;
+
+        .zanders-cs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            .zanders-cs-title {
+                font-size: 24px;
+                font-weight: 800;
+                color: $zanders-red;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin: 0;
+                line-height: 1.2;
+
+                @media (max-width: 767.98px) {
+                    font-size: 20px;
+                }
+            }
+
+            .z-btn-cs-stock-toggle {
+                height: 36px;
+                background-color: $zanders-red !important;
+                border: 0 !important;
+                color: #FFFFFF !important;
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                padding: 0 16px;
+                border-radius: 0;
+                cursor: pointer;
+                transition: background-color 0.15s ease;
+
+                &:hover {
+                    background-color: $zanders-red-hover !important;
+                }
+
+                @media (max-width: 575.98px) {
+                    width: 100%;
+                    font-size: 11px;
+                }
+            }
+        }
+
+        .zanders-cs-divider {
+            width: 100%;
+            height: 2px;
+            background-color: $zanders-red;
+            margin-bottom: 24px;
+        }
+
+        .zanders-cs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+
+            @media (max-width: 1199.98px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media (max-width: 575.98px) {
+                grid-template-columns: 1fr;
+            }
+
+            .zanders-cs-col {
+                display: flex;
+            }
+
+            .zanders-cs-card {
+                width: 100%;
+                background: #FFFFFF;
+                border: 1px solid #E5E7EB;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+                &:hover {
+                    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+                    transform: translateY(-2px);
+                }
+
+                .cs-card-img-wrap {
+                    width: 100%;
+                    height: 110px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 14px;
+
+                    .cs-vector-img {
+                        max-width: 100%;
+                        max-height: 90px;
+                    }
+                }
+
+                .cs-card-title-wrap {
+                    margin-bottom: 8px;
+                    min-height: 38px;
+
+                    .cs-card-title-link {
+                        font-size: 12px;
+                        font-weight: 700;
+                        color: #111827;
+                        text-decoration: none;
+                        line-height: 1.35;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+
+                        &:hover {
+                            color: $zanders-red;
+                        }
+                    }
+                }
+
+                .cs-card-meta-wrap {
+                    font-size: 11px;
+                    color: #6B7280;
+                    margin-bottom: 10px;
+                    line-height: 1.4;
+
+                    .cs-meta-row {
+                        margin-bottom: 2px;
+
+                        span {
+                            color: #374151;
+                        }
+                    }
+                }
+
+                .cs-card-price-row {
+                    margin-bottom: 8px;
+
+                    .cs-price-val {
+                        font-size: 16px;
+                        font-weight: 800;
+                        color: #111827;
+                    }
+                }
+
+                .cs-card-qty-row {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    margin-bottom: 8px;
+
+                    .cs-qty-label {
+                        font-size: 12px;
+                        color: #4B5563;
+                    }
+
+                    .cs-qty-input {
+                        width: 50px;
+                        height: 30px;
+                        text-align: center;
+                        font-size: 12px;
+                        padding: 2px;
+                        border: 1px solid #D1D5DB;
+                        border-radius: 0;
+                    }
+                }
+
+                .cs-card-msrp-row {
+                    display: flex;
+                    justify-content: center;
+                    gap: 12px;
+                    font-size: 11px;
+                    color: #6B7280;
+                    margin-bottom: 12px;
+                }
+
+                .cs-card-icons-row {
+                    display: flex;
+                    justify-content: center;
+                    gap: 12px;
+                    margin-bottom: 14px;
+
+                    .cs-icon-btn {
+                        background: transparent;
+                        border: 0;
+                        padding: 4px;
+                        color: #9CA3AF;
+                        line-height: 1;
+
+                        &:hover {
+                            color: $zanders-red;
+                        }
+                    }
+                }
+
+                .cs-card-buttons-row {
+                    width: 100%;
+                    display: flex;
+                    gap: 6px;
+                    margin-top: auto;
+
+                    .z-btn-cs-add {
+                        flex: 1;
+                        height: 34px;
+                        background-color: $zanders-red !important;
+                        border: 0 !important;
+                        color: #FFFFFF !important;
+                        font-size: 11px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 0.3px;
+                        padding: 0 4px;
+                        border-radius: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        &:hover {
+                            background-color: $zanders-red-hover !important;
+                        }
+                    }
+
+                    .z-btn-cs-buy {
+                        flex: 1;
+                        height: 34px;
+                        background-color: $zanders-dark-burgundy !important;
+                        border: 0 !important;
+                        color: #FFFFFF !important;
+                        font-size: 11px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 0.3px;
+                        padding: 0 4px;
+                        border-radius: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        &:hover {
+                            background-color: darken($zanders-dark-burgundy, 8%) !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

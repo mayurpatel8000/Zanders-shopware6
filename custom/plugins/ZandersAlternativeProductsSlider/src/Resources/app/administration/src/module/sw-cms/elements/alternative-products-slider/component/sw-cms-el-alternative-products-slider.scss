@@ -1,0 +1,105 @@
+.sw-cms-el-alternative-products-slider {
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px dashed #D1D5DB;
+
+    .sw-cms-el-slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .sw-cms-el-slider-title {
+            color: #991020;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .sw-cms-el-slider-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            .sw-cms-el-btn-stock {
+                background: #991020;
+                color: #FFFFFF;
+                font-size: 11px;
+                font-weight: 600;
+                padding: 4px 8px;
+            }
+
+            .sw-cms-el-arrows {
+                display: flex;
+                gap: 4px;
+
+                .arrow {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 20px;
+                    height: 20px;
+                    font-size: 11px;
+                    font-weight: bold;
+
+                    &.prev {
+                        background: #FFF;
+                        border: 1px solid #CCC;
+                        color: #333;
+                    }
+
+                    &.next {
+                        background: #991020;
+                        color: #FFF;
+                    }
+                }
+            }
+        }
+    }
+
+    .sw-cms-el-slider-divider {
+        height: 2px;
+        background: #991020;
+        margin-bottom: 16px;
+    }
+
+    .sw-cms-el-slider-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+
+        .sw-cms-el-card-placeholder {
+            border: 1px solid #E5E7EB;
+            padding: 10px;
+            background: #FAFAFA;
+            border-radius: 2px;
+
+            .card-img-placeholder {
+                height: 80px;
+                background: #E5E7EB;
+                margin-bottom: 8px;
+            }
+
+            .card-title-placeholder {
+                height: 12px;
+                background: #D1D5DB;
+                margin-bottom: 6px;
+                width: 80%;
+            }
+
+            .card-meta-placeholder {
+                height: 8px;
+                background: #E5E7EB;
+                margin-bottom: 12px;
+                width: 60%;
+            }
+
+            .card-btn-placeholder {
+                height: 24px;
+                background: #991020;
+            }
+        }
+    }
+}
+

@@ -48,5 +48,15 @@ class CompareController extends StorefrontController
             'page' => $page,
         ]);
     }
+
+    #[Route(path: '/checkout/preview', name: 'frontend.checkout.preview', methods: ['GET'], defaults: ['_httpCache' => false])]
+    public function checkoutPreview(Request $request, SalesChannelContext $context): Response
+    {
+        $page = $this->comparePageLoader->load($request, $context);
+
+        return $this->renderStorefront('@Storefront/storefront/page/checkout/confirm/index.html.twig', [
+            'page' => $page,
+        ]);
+    }
 }
 

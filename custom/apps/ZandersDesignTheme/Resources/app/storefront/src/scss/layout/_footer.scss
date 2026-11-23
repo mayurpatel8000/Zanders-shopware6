@@ -337,6 +337,7 @@ footer.footer-main,
     background-color: $zanders-red;
     color: #ffffff;
     font-family: $roboto-font-stack;
+    transition: padding-bottom 0.25s ease;
 
     // Mobile padding py-2 (8px), Tablet/Desktop py-4 (16px)
     padding-top: 8px;

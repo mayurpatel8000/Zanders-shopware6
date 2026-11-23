@@ -126,6 +126,20 @@ Zanders Product Compare Styling
     }
 }
 
+// Clearance for footer when sticky comparison bar is visible so content is never covered or overlapped
+body.has-compare-bar,
+body:has(#zandersCompareBar.is-visible),
+body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:none"])) {
+    .footer-bottom-bar {
+        padding-bottom: calc(var(--compare-bar-height, 72px) + 24px + env(safe-area-inset-bottom, 0px)) !important;
+        transition: padding-bottom 0.25s ease;
+
+        @media (max-width: 767.98px) {
+            padding-bottom: calc(var(--compare-bar-height, 110px) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+    }
+}
+
 @keyframes slideUpCompare {
     from {
         transform: translateY(100%);
