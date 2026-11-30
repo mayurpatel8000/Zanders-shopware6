@@ -253,7 +253,7 @@ body.zanders-finder-open {
 }
 
 // Responsive adjustments
-@media (max-width: 576px) {
+@include media-breakpoint-down(sm) {
     .zanders-finder-tabs {
         top: 30%;
 

@@ -4,16 +4,89 @@
 <div class="zanders-custom-header">
     {% block layout_header_navigation %}
     <div class="row align-items-center header-row">
+        {% block layout_header_navigation_toggle %}
+        <div class="col-auto d-lg-none order-1 zanders-header-toggle-col">
+            <div class="menu-button">
+                {% block layout_header_navigation_toggle_button %}
+                <button
+                    class="btn nav-main-toggle-btn header-actions-btn"
+                    type="button"
+                    data-off-canvas-menu="true"
+                    aria-label="{{ 'general.menuLink'|trans|striptags }}"
+                >
+                    {% block layout_header_navigation_toggle_button_icon %}
+                        {% sw_icon 'stack' %}
+                    {% endblock %}
+                </button>
+                {% endblock %}
+            </div>
+        </div>
+        {% endblock %}
+
         {% block layout_header_logo %}
-        {{ parent() }}
+        <div class="col col-lg-auto order-2 order-lg-1 header-logo-col m-lg-0">
+            {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
+        </div>
         {% endblock %}
 
         {% block layout_header_search %}
-        {{ parent() }}
+        <div class="col-12 order-4 col-lg order-lg-2 header-search-col">
+            <div class="row">
+                <div class="col">
+                    {% sw_include '@Storefront/storefront/layout/header/search.html.twig' %}
+                </div>
+            </div>
+        </div>
         {% endblock %}
 
         {% block layout_header_actions %}
-        {{ parent() }}
+        <div class="col-auto order-3 order-lg-3 header-actions-col">
+            <div class="row g-0 align-items-center">
+                {% if config('core.cart.wishlistEnabled') %}
+                    {% block layout_header_actions_wishlist %}
+                        <div class="col-auto d-none d-lg-block">
+                            <div class="header-wishlist">
+                                <a class="btn header-wishlist-btn header-actions-btn"
+                                   href="{{ path('frontend.wishlist.page') }}"
+                                   title="{{ 'header.wishlist'|trans|striptags }}"
+                                   aria-labelledby="wishlist-basket-live-area">
+                                    {% sw_include '@Storefront/storefront/layout/header/actions/wishlist-widget.html.twig' %}
+                                </a>
+                            </div>
+                        </div>
+                    {% endblock %}
+                {% endif %}
+
+                {% block layout_header_actions_account %}
+                {# Moved to top-bar #}
+                {% endblock %}
+
+                {% set offcanvasCartOptions = {
+                    autoFocus: true
+                } %}
+
+                {% block layout_header_actions_cart %}
+                    <div class="col-auto">
+                        <div
+                            class="header-cart"
+                            data-off-canvas-cart="true"
+                            data-off-canvas-cart-options="{{ offcanvasCartOptions|json_encode }}"
+                        >
+                            <a
+                                class="btn header-cart-btn header-actions-btn"
+                                href="{{ path('frontend.checkout.cart.page') }}"
+                                data-cart-widget="true"
+                                title="{{ 'checkout.cartTitle'|trans|striptags }}"
+                                aria-labelledby="cart-widget-aria-label"
+                                aria-haspopup="dialog"
+                            >
+                                {% sw_include '@Storefront/storefront/layout/header/actions/cart-widget.html.twig' %}
+                            </a>
+                        </div>
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
         {% endblock %}
     </div>
     {% endblock %}
@@ -22,8 +95,4 @@
 
 {% block layout_top_bar %}
 {# Rendered above header container in storefront/layout/header.html.twig #}
-{% endblock %}
-
-{% block layout_header_actions_account %}
-{# Moved to top-bar #}
 {% endblock %}

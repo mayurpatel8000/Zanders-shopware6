@@ -18,7 +18,7 @@ Zanders-styled Quick View modal for previewing products:
         max-width: 860px;
         margin: 1.75rem auto;
 
-        @media (max-width: 575.98px) {
+        @include media-breakpoint-down(md) {
             margin: 0.5rem;
             max-width: 100%;
         }
@@ -65,7 +65,7 @@ Zanders-styled Quick View modal for previewing products:
     .modal-body {
         padding: 24px 28px 28px;
 
-        @media (max-width: 575.98px) {
+        @include media-breakpoint-down(md) {
             padding: 16px;
         }
     }
@@ -87,7 +87,7 @@ Zanders-styled Quick View modal for previewing products:
             padding: 16px;
             overflow: hidden;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 height: 240px;
             }
 

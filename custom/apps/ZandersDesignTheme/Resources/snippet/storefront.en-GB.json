@@ -20,6 +20,7 @@
       "btnNo": "NO"
     },
     "search": {
+      "placeholder": "Item, UPC, Desc, Etc",
       "productsTitle": "Products (%count%)",
       "matchesIn": "Matches In",
       "itemNumber": "Item Number",
@@ -48,6 +49,7 @@
       "distributorNotice": "Zanders Sporting Goods is a wholesale firearms distributor selling only to federally licensed dealers"
     },
     "cart": {
+      "cartLabel": "Cart",
       "myCart": "My Cart",
       "goToCart": "GO TO CART",
       "cartSubtotal": "Cart Subtotal",

@@ -11,12 +11,13 @@ use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
 use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Content\Product\SalesChannel\CrossSelling\AbstractProductCrossSellingRoute;
 use Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity;
+use Shopware\Core\Content\ProductStream\Service\AbstractProductStreamBuilder;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\NotFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Shopware\Core\System\SalesChannel\Entity\SalesChannelRepository;
-use Symfony\Component\HttpFoundation\Request;
 use Zanders\AlternativeProductsSlider\Core\Content\Cms\Struct\AlternativeProductsSliderStruct;
 
 class AlternativeProductsSliderCmsElementResolver extends AbstractCmsElementResolver
@@ -25,7 +26,8 @@ class AlternativeProductsSliderCmsElementResolver extends AbstractCmsElementReso
 
     public function __construct(
         private readonly AbstractProductCrossSellingRoute $crossSellingLoader,
-        private readonly SalesChannelRepository $productRepository
+        private readonly SalesChannelRepository $productRepository,
+        private readonly AbstractProductStreamBuilder $productStreamBuilder
     ) {
     }
 
@@ -62,10 +64,18 @@ class AlternativeProductsSliderCmsElementResolver extends AbstractCmsElementReso
             $streamId = $streamConfig ? $streamConfig->getStringValue() : null;
             if ($streamId) {
                 $criteria = new Criteria();
-                $criteria->addFilter(new EqualsFilter('productStreamId', $streamId));
-                $criteria->setLimit($limit);
-                $this->addEssentialAssociations($criteria);
-                $criteriaCollection->add('stream_products_' . $slot->getUniqueIdentifier(), SalesChannelProductEntity::class, $criteria);
+                try {
+                    $this->productStreamBuilder->enrichCriteria(
+                        $criteria,
+                        $streamId,
+                        $resolverContext->getSalesChannelContext()->getContext()
+                    );
+                    $criteria->setLimit($limit);
+                    $this->addEssentialAssociations($criteria);
+                    $criteriaCollection->add('stream_products_' . $slot->getUniqueIdentifier(), SalesChannelProductEntity::class, $criteria);
+                } catch (\Throwable $e) {
+                    // Ignore invalid or empty product stream
+                }
             }
         }
 
@@ -140,7 +150,7 @@ class AlternativeProductsSliderCmsElementResolver extends AbstractCmsElementReso
 
                 $crossSellings = $this->crossSellingLoader->load(
                     $currentProduct->getId(),
-                    new Request(),
+                    $resolverContext->getRequest(),
                     $salesChannelContext,
                     $crossSellingCriteria
                 )->getResult();
@@ -165,12 +175,12 @@ class AlternativeProductsSliderCmsElementResolver extends AbstractCmsElementReso
             }
         }
 
-        // 4. Fallback: Category products if empty
-        if ($resolvedProducts->count() === 0 && $currentProduct && $currentProduct->getCategoryIds()) {
+        // 4. Category source or fallback when resolved products are empty
+        if (($source === 'category' || $resolvedProducts->count() === 0) && $currentProduct && $currentProduct->getCategoryIds()) {
             try {
                 $categoryIds = $currentProduct->getCategoryIds();
                 $fallbackCriteria = new Criteria();
-                $fallbackCriteria->addFilter(new EqualsFilter('categoryIds', $categoryIds[0]));
+                $fallbackCriteria->addFilter(new EqualsAnyFilter('categoryIds', $categoryIds));
                 $fallbackCriteria->addFilter(new NotFilter(NotFilter::CONNECTION_AND, [
                     new EqualsFilter('id', $currentProduct->getId()),
                 ]));

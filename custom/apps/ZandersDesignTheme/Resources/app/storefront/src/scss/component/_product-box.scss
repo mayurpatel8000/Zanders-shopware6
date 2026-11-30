@@ -6,16 +6,16 @@
 
 // Design Tokens
 $zanders-red:         #991020;  // Official Zanders Crimson Red
-$zanders-red-hover:   #7d0d1a;  // Darkened hover state
-$zanders-red-soft:    #fff1f2;  // Soft pink tint for active tool states
-$charcoal-black:      #1A2530;  // Deep charcoal for headings & primary text
-$slate-dark:          #212529;  // Form borders and input text
-$muted-gray:          #777777;  // Metadata labels (Item Number, UPC, Available)
+$zanders-red-hover:   #7c0c19;  // Darkened hover state (matching reference)
+$zanders-red-soft:    #fef2f2;  // Soft red tint for icon hover states
+$charcoal-black:      #222222;  // Deep charcoal for headings & primary text
+$slate-dark:          #222222;  // Form borders and input text
+$muted-gray:          #7b7b7b;  // Metadata labels (Item Number, UPC, Available)
 $border-light:        #ECECEC;  // Outer perimeter border
 $card-bg:             #ffffff;  // Clean white canvas
-$input-bg:            #f4f6f8;  // Light platinum input background
-$tool-btn-bg:         #f2f4f6;  // Circular tool icon background
-$tool-btn-border:     #e2e5e8;  // Circular tool icon border
+$input-bg:            #efefef;  // Light neutral input background
+$tool-btn-bg:         #efefef;  // Circular tool icon background
+$tool-btn-border:     transparent;
 $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 
@@ -26,9 +26,9 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
 .card.product-box,
 .product-box {
     background-color: $card-bg;
-    border: 1px solid $border-light;
+    border: 0;
     border-radius: 0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    box-shadow: 4px 4px 12px 0px rgba(0, 0, 0, 0.14);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     text-align: center;
     height: 100%;
@@ -40,7 +40,7 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
     }
 
     .card-body {
-        padding: 24px 20px;
+        padding: 16px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -58,8 +58,8 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
     // 2. PRODUCT IMAGE AREA
     // ==========================================================================
     .product-image-wrapper {
-        height: 160px;
-        max-height: 160px;
+        height: 204px;
+        max-height: 204px;
         width: 100%;
         margin: 0 auto 16px;
         display: flex;
@@ -119,18 +119,19 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
     // 3. PRODUCT TITLE
     // ==========================================================================
     .product-name {
-        font-family: $font-family-display;
-        font-size: 15px;
-        font-weight: 600;
+        font-family: $roboto-font-stack;
+        font-size: 20px;
+        font-weight: 400;
         color: $charcoal-black;
         text-transform: uppercase;
         text-align: center;
-        line-height: 1.35;
-        margin-bottom: 12px;
+        line-height: 23px;
+        margin-bottom: 8px;
         height: auto;
-        min-height: 42px;
+        min-height: 46px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
+        line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -153,14 +154,15 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 3px;
-        margin-bottom: 12px;
+        gap: 0;
+        margin-bottom: 8px;
         width: 100%;
 
         .product-card-meta-item {
-            font-family: $font-family-display;
-            font-size: 13px;
-            line-height: 1.45;
+            font-family: $roboto-font-stack;
+            font-size: 16px;
+            line-height: 19px;
+            font-weight: 400;
             color: $charcoal-black;
 
             .meta-label {
@@ -170,7 +172,7 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             }
 
             .meta-value {
-                font-weight: 700;
+                font-weight: 400;
                 color: $charcoal-black;
 
                 &.text-muted {
@@ -186,15 +188,15 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
     // ==========================================================================
     .product-card-price-primary {
         text-align: center;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         width: 100%;
 
         .primary-price-value {
-            font-family: $font-family-display;
-            font-size: 22px;
-            font-weight: 700;
+            font-family: $roboto-font-stack;
+            font-size: 16px;
+            font-weight: 400;
             color: $zanders-red;
-            line-height: 1.2;
+            line-height: 19px;
             display: inline-block;
         }
     }
@@ -274,9 +276,10 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         width: 100%;
         margin-bottom: 16px;
         padding: 0 4px;
-        font-family: $font-family-display;
-        font-size: 14px;
-        font-weight: 600;
+        font-family: $roboto-font-stack;
+        font-size: 16px;
+        line-height: 19px;
+        font-weight: 400;
         color: $zanders-red;
 
         .price-col {
@@ -288,13 +291,13 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
 
             .price-label {
                 color: $zanders-red;
-                font-weight: 600;
+                font-weight: 400;
                 white-space: nowrap;
             }
 
             .price-val {
                 color: $zanders-red;
-                font-weight: 600;
+                font-weight: 400;
                 white-space: nowrap;
             }
         }
@@ -307,23 +310,23 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
+        gap: 16px;
+        margin-bottom: 16px;
         width: 100%;
 
         .product-card-icon-btn {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background-color: $tool-btn-bg;
             border: 1px solid $tool-btn-border;
-            color: #6c757d;
+            color: #4b5563;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             padding: 0;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
             cursor: pointer;
             line-height: 1;
 
@@ -334,7 +337,12 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
                 stroke-width: 2;
                 fill: none;
                 pointer-events: none;
-                transition: transform 0.2s ease, stroke 0.2s ease, fill 0.2s ease;
+                transition: transform 0.18s ease, stroke 0.18s ease, fill 0.18s ease, color 0.18s ease;
+            }
+
+            svg.icon-heart {
+                width: 20px;
+                height: 20px;
             }
 
             .icon-wishlist-added,
@@ -350,22 +358,25 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             }
 
             &:hover {
-                background-color: $zanders-red;
-                border-color: $zanders-red;
-                color: #ffffff;
+                background-color: $zanders-red-soft;
+                border-color: rgba(153, 16, 32, 0.35);
+                color: $zanders-red;
+                transform: translateY(-1px);
 
                 svg {
-                    stroke: #ffffff;
-                    transform: scale(1.08);
+                    stroke: $zanders-red;
+                    transform: scale(1.06);
                 }
             }
 
             &.product-wishlist-added,
             &.is-wishlist,
-            &.is-active {
-                background-color: $zanders-red-soft;
-                border-color: $zanders-red;
-                color: $zanders-red;
+            &.is-active,
+            &.is-added-to-compare {
+                background-color: $zanders-red;
+                border: 1.5px solid $zanders-red;
+                color: #ffffff;
+                box-shadow: 0 4px 10px rgba(153, 16, 32, 0.25);
 
                 .icon-wishlist-not-added,
                 .wishlist-not-added {
@@ -377,17 +388,23 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
+                    color: #ffffff;
 
                     svg {
-                        stroke: $zanders-red;
-                        fill: $zanders-red;
+                        stroke: #ffffff;
+                        fill: #ffffff;
                     }
                 }
 
+                svg {
+                    stroke: #ffffff;
+                }
+
                 &:hover {
-                    background-color: $zanders-red;
-                    border-color: $zanders-red;
+                    background-color: $zanders-red-hover;
+                    border-color: $zanders-red-hover;
                     color: #ffffff;
+                    box-shadow: 0 6px 14px rgba(122, 13, 26, 0.3);
 
                     .icon-wishlist-added svg,
                     .wishlist-added svg {
@@ -408,20 +425,21 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         width: 100%;
 
         .product-card-btn-add,
-        .product-card-btn-buy {
+        .product-card-btn-buy,
+        .product-card-btn-backorder,
+        .product-card-btn-outofstock {
             flex: 1 1 0;
             background-color: $zanders-red;
             border: 1px solid $zanders-red;
             color: #ffffff;
-            font-family: $font-family-display;
-            font-size: 13px;
-            font-weight: 700;
+            font-family: $roboto-font-stack;
+            font-size: 16px;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            letter-spacing: 0;
             border-radius: 2px;
-            padding: 10px 4px;
-            height: 38px;
-            line-height: 1.2;
+            padding: 9px 8px;
+            line-height: 100%;
             text-align: center;
             white-space: nowrap;
             box-shadow: none;
@@ -440,6 +458,31 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
                 box-shadow: none;
             }
         }
+
+        .product-card-btn-backorder {
+            background-color: #343434;
+            border-color: #343434;
+
+            &:hover,
+            &:focus {
+                background-color: #111111;
+                border-color: #111111;
+            }
+        }
+
+        .product-card-btn-outofstock {
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+
+            &:hover,
+            &:focus {
+                background-color: #e2e8f0;
+                border-color: #cbd5e1;
+                color: #64748b;
+            }
+        }
     }
 
     // Hide default elements not in design
@@ -454,35 +497,62 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
     // 11. RESPONSIVE BREAKPOINTS
     // ==========================================================================
 
-    // Tablet (768px - 1024.98px)
-    @media (min-width: 768px) and (max-width: 1024.98px) {
+    // Laptop & Tablet (768px - 1279.98px)
+    @include media-breakpoint-down(xl) {
+        .product-name {
+            font-size: 16px;
+            line-height: 21px;
+            min-height: 42px;
+        }
+
+        .product-card-meta {
+            .product-card-meta-item {
+                font-size: 14px;
+                line-height: 18px;
+            }
+        }
+
+        .product-card-secondary-prices {
+            font-size: 14px;
+            line-height: 18px;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+        }
+
+        .product-card-action-buttons {
+            gap: 8px;
+        }
+    }
+
+    // Mobile (< 768px): fluid sizing matching POC across 2-col listings and sliders
+    @include media-breakpoint-down(md) {
         .card-body {
-            padding: 20px 16px;
+            padding: clamp(12px, 3.5vw, 14px) clamp(10px, 3vw, 12px);
         }
 
         .product-image-wrapper {
-            height: 140px;
-            max-height: 140px;
-            margin-bottom: 14px;
+            height: clamp(125px, 36vw, 145px);
+            max-height: clamp(125px, 36vw, 145px);
+            margin-bottom: 12px;
 
             .product-image {
-                max-height: 140px;
+                max-height: clamp(120px, 34vw, 135px);
             }
         }
 
         .product-name {
-            font-size: 14px;
-            min-height: 38px;
-            margin-bottom: 10px;
+            font-size: clamp(13px, 3.5vw, 14px);
+            line-height: 19px;
+            min-height: 36px;
+            margin-bottom: 8px;
         }
 
         .product-card-meta {
-            font-size: 12px;
-            gap: 2px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
 
             .product-card-meta-item {
-                font-size: 12px;
+                font-size: clamp(12px, 3.3vw, 13px);
+                line-height: 17px;
             }
         }
 
@@ -490,12 +560,13 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             margin-bottom: 8px;
 
             .primary-price-value {
-                font-size: 20px;
+                font-size: 17px;
+                line-height: 20px;
             }
         }
 
         .product-card-qty-row {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             gap: 6px;
 
             .product-card-qty-label {
@@ -503,131 +574,51 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             }
 
             .product-card-qty-input {
-                width: 58px;
-                height: 30px;
+                width: 54px;
+                height: 28px;
                 font-size: 13px;
             }
         }
 
         .product-card-secondary-prices {
-            font-size: 13px;
-            margin-bottom: 14px;
+            font-size: clamp(12px, 3.3vw, 13px);
+            line-height: 17px;
+            margin-bottom: 12px;
+            padding: 0 2px;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px clamp(10px, 3vw, 14px);
         }
 
         .product-card-action-icons {
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
 
             .product-card-icon-btn {
                 width: 36px;
                 height: 36px;
 
-                svg {
-                    width: 16px;
-                    height: 16px;
+                svg,
+                svg.icon-heart,
+                svg.icon-scale,
+                svg.icon-eye {
+                    width: 18px;
+                    height: 18px;
                 }
             }
         }
 
         .product-card-action-buttons {
-            gap: 8px;
+            gap: clamp(6px, 2vw, 8px);
 
             .product-card-btn-add,
-            .product-card-btn-buy {
-                height: 36px;
-                font-size: 12px;
-                padding: 8px 4px;
-            }
-        }
-    }
-
-    // Mobile (< 768px)
-    @media (max-width: 767.98px) {
-        .card-body {
-            padding: 16px 12px;
-        }
-
-        .product-image-wrapper {
-            height: 120px;
-            max-height: 120px;
-            margin-bottom: 10px;
-
-            .product-image {
-                max-height: 120px;
-            }
-        }
-
-        .product-name {
-            font-size: 13px;
-            min-height: 34px;
-            line-height: 1.3;
-            margin-bottom: 8px;
-        }
-
-        .product-card-meta {
-            font-size: 11px;
-            gap: 2px;
-            margin-bottom: 8px;
-
-            .product-card-meta-item {
-                font-size: 11px;
-                line-height: 1.35;
-            }
-        }
-
-        .product-card-price-primary {
-            margin-bottom: 6px;
-
-            .primary-price-value {
-                font-size: 18px;
-            }
-        }
-
-        .product-card-qty-row {
-            margin-bottom: 10px;
-            gap: 6px;
-
-            .product-card-qty-label {
-                font-size: 12px;
-            }
-
-            .product-card-qty-input {
-                width: 52px;
-                height: 28px;
-                font-size: 12px;
-            }
-        }
-
-        .product-card-secondary-prices {
-            font-size: 11px;
-            margin-bottom: 12px;
-            padding: 0 2px;
-        }
-
-        .product-card-action-icons {
-            gap: 8px;
-            margin-bottom: 12px;
-
-            .product-card-icon-btn {
-                width: 32px;
-                height: 32px;
-
-                svg {
-                    width: 14px;
-                    height: 14px;
-                }
-            }
-        }
-
-        .product-card-action-buttons {
-            gap: 6px;
-
-            .product-card-btn-add,
-            .product-card-btn-buy {
-                height: 34px;
-                font-size: 11px;
-                padding: 8px 2px;
-                letter-spacing: 0;
+            .product-card-btn-buy,
+            .product-card-btn-backorder,
+            .product-card-btn-outofstock {
+                font-size: clamp(11px, 3vw, 12px);
+                line-height: 15px;
+                padding: 8px clamp(4px, 1.5vw, 6px);
+                letter-spacing: 0.1px;
             }
         }
     }
@@ -643,7 +634,9 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             gap: 6px;
 
             .product-card-btn-add,
-            .product-card-btn-buy {
+            .product-card-btn-buy,
+            .product-card-btn-backorder,
+            .product-card-btn-outofstock {
                 width: 100%;
             }
         }
@@ -667,19 +660,19 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         box-sizing: border-box;
 
         // Desktop (>= 1025px): 3 columns in the listing alongside 280px left sidebar
-        @media (min-width: 1025px) {
+        @include media-breakpoint-up(lg) {
             flex: 0 0 calc(100% / 3) !important;
             max-width: calc(100% / 3) !important;
         }
 
         // Tablet (768px - 1024.98px): 2 columns
-        @media (min-width: 768px) and (max-width: 1024.98px) {
+        @include media-breakpoint-between(md, lg) {
             flex: 0 0 50% !important;
             max-width: 50% !important;
         }
 
         // Mobile (< 768px): 2 columns for optimal shopping density
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             flex: 0 0 50% !important;
             max-width: 50% !important;
             padding-right: 6px;
@@ -693,6 +686,23 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             max-width: 100% !important;
             padding-right: 0;
             padding-left: 0;
+        }
+    }
+
+    // Prevent side-by-side CTA overflow in narrow 2-column mobile listings (380px - 439px)
+    @media (min-width: 380px) and (max-width: 439.98px) {
+        &:not(.is-view-list):not(.is-view-simple) {
+            .product-card-action-buttons {
+                flex-direction: column;
+                gap: 6px;
+
+                .product-card-btn-add,
+                .product-card-btn-buy,
+                .product-card-btn-backorder,
+                .product-card-btn-outofstock {
+                    width: 100%;
+                }
+            }
         }
     }
 }
@@ -745,7 +755,7 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             height: auto !important;
             box-sizing: border-box !important;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 flex-direction: column !important;
                 align-items: flex-start !important;
                 padding: 16px !important;
@@ -766,7 +776,7 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             align-items: center !important;
             justify-content: center !important;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 140px !important;
                 width: 140px !important;
                 min-width: 140px !important;

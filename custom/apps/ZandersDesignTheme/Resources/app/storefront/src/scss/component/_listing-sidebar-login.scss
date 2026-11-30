@@ -10,7 +10,7 @@ $zanders-red-hover: #7f0d1b;
 .zanders-listing-sidebar-additional {
     width: 100%;
 
-    @media (max-width: 1024.98px) {
+    @include media-breakpoint-down(lg) {
         order: 3;
         margin-top: 32px;
     }

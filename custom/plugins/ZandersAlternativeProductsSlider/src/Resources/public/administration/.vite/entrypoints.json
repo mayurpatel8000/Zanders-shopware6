@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/zandersalternativeproductsslider/administration/",
+  "entryPoints": {
+    "zanders-alternative-products-slider": {
+      "css": [
+        "/bundles/zandersalternativeproductsslider/administration/assets/zanders-alternative-products-slider-CdH0MyRM.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/zandersalternativeproductsslider/administration/assets/zanders-alternative-products-slider-CA-FxUlQ.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

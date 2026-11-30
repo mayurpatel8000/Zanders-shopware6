@@ -1,5 +1,11 @@
 // PDP Layout container
 .is-active-route-frontend-detail-page {
+    overflow-x: clip;
+
+    .container-main {
+        padding-top: 0;
+    }
+
     // Hide default full-width heading block because title is in right column (Buy Box)
     .cms-block-product-heading {
         display: none !important;
@@ -7,8 +13,8 @@
 
     // Spacing for PDP content & Flexbox Reordering:
     // 1. Gallery & Buybox
-    // 2. Alternative Products Slider (ABOVE Additional Info!)
-    // 3. Additional Information (BELOW Alternative Products!)
+    // 2. Additional Information
+    // 3. Alternative Products Slider (at the end of page)
     .cms-section-default {
         display: flex;
         flex-direction: column;
@@ -17,24 +23,50 @@
 
         .cms-block-gallery-buybox {
             order: 1 !important;
-        }
 
-        .cms-block-cross-selling,
-        .zanders-pdp-cross-selling-section {
-            display: block !important;
-            order: 2 !important;
+            .cms-block-container-row {
+                margin-left: 0;
+                margin-right: 0;
+
+                > .zanders-pdp-main-row {
+                    padding-left: 0;
+                    padding-right: 0;
+                }
+            }
         }
 
         .cms-block-product-description-reviews {
+            order: 2 !important;
+        }
+
+        .cms-block-cross-selling,
+        .zanders-pdp-cross-selling-section,
+        .cms-block-alternative-products-slider {
+            display: block !important;
             order: 3 !important;
         }
     }
 
-    // On Desktop (>= 1024px), offset only the specific CMS block and breadcrumb beside the open Catalog menu (280px)
+    .zanders-breadcrumb-nav.container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    // On Desktop (>= 1024px), offset breadcrumb and gallery/buybox beside the open Catalog menu (280px)
+    // Note: .cms-block-gallery-buybox is inside .cms-section-default.boxed (which already has 14px left padding)
     @include media-breakpoint-up(lg) {
-        .cms-breadcrumb,
-        .cms-block-gallery-buybox {
+        .cms-breadcrumb {
             padding-left: 300px;
+        }
+
+        .cms-block-gallery-buybox {
+            padding-left: 286px;
+            .cms-block-container {
+                .cms-block-container-row {
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                }
+            } 
         }
     }
 }
@@ -55,7 +87,7 @@
         flex-wrap: wrap;
         align-items: center;
 
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             font-size: 12px;
         }
 
@@ -89,39 +121,40 @@
     }
 }
 
-// PDP Main Grid (59% Gallery / 41% Buy Box)
+// PDP Main Grid (Gallery / Buy Box)
 .zanders-pdp-main-row {
+    --bs-gutter-x: 0;
     margin: 0;
     width: 100%;
 
-    @include media-breakpoint-up(lg) {
+    @include media-breakpoint-between(lg, xl) {
         display: grid;
-        grid-template-columns: 59% 41%;
-        gap: 24px;
+        grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+        gap: 20px;
         align-items: start;
     }
 
-    @media (min-width: 992px) and (max-width: 1199.98px) {
-        grid-template-columns: 55% 45%;
-        gap: 16px;
+    @include media-breakpoint-up(xl) {
+        display: grid;
+        grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+        gap: 24px;
+        align-items: start;
     }
 
     .zanders-pdp-gallery-col {
         padding: 0;
         width: 100%;
         max-width: 100%;
-
-        @include media-breakpoint-up(lg) {
-            padding-right: 12px;
-        }
+        min-width: 0;
     }
 
     .zanders-pdp-buybox-col {
         padding: 0;
         width: 100%;
         max-width: 100%;
+        min-width: 0;
 
-        @media (max-width: 1023.98px) {
+        @include media-breakpoint-down(lg) {
             margin-top: 24px;
         }
     }
@@ -160,7 +193,12 @@
             width: 100% !important;
             box-sizing: border-box;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-between(lg, xl) {
+                padding: 16px;
+                min-height: 360px;
+            }
+
+            @include media-breakpoint-down(md) {
                 padding: 12px;
                 min-height: 260px;
             }
@@ -174,7 +212,7 @@
                 display: block;
                 margin: 0 auto;
 
-                @media (max-width: 767.98px) {
+                @include media-breakpoint-down(md) {
                     max-height: 300px;
                 }
             }
@@ -196,7 +234,7 @@
             width: 80px;
             height: 80px;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 width: 60px;
                 height: 60px;
             }
@@ -229,11 +267,15 @@
         letter-spacing: -0.2px;
         margin: 0 0 10px 0;
 
-        @media (max-width: 1199.98px) {
+        @include media-breakpoint-between(lg, xl) {
+            font-size: 20px;
+        }
+
+        @include media-breakpoint-down(lg) {
             font-size: 22px;
         }
 
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             font-size: 19px;
         }
     }
@@ -286,8 +328,10 @@
     // 3. Price & MSRP Row
     .zanders-pdp-price-row {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: baseline;
+        gap: 6px 12px;
         margin-top: 4px;
         margin-bottom: 18px;
 
@@ -297,7 +341,11 @@
             color: $zanders-red;
             line-height: 1;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-between(lg, xl) {
+                font-size: 22px;
+            }
+
+            @include media-breakpoint-down(md) {
                 font-size: 22px;
             }
         }
@@ -309,7 +357,11 @@
             text-transform: uppercase;
             line-height: 1;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-between(lg, xl) {
+                font-size: 14px;
+            }
+
+            @include media-breakpoint-down(md) {
                 font-size: 14px;
             }
         }
@@ -380,6 +432,10 @@
         padding: 18px 20px;
         margin-bottom: 16px;
 
+        @include media-breakpoint-between(lg, xl) {
+            padding: 14px 16px;
+        }
+
         .zanders-pdp-card-title {
             font-size: 13px;
             font-weight: 800;
@@ -393,6 +449,8 @@
             font-size: 13.5px;
             line-height: 1.55;
             color: #374151;
+            overflow-wrap: anywhere;
+            word-break: break-word;
 
             p {
                 margin-bottom: 8px;
@@ -428,7 +486,7 @@
         gap: 12px;
         margin-bottom: 18px;
 
-        @media (max-width: 480px) {
+        @include media-breakpoint-down(sm) {
             grid-template-columns: 1fr;
         }
 
@@ -502,13 +560,14 @@
 // Alternative Products Slider Section
 // =============================================================================
 .cms-block-cross-selling,
-.zanders-pdp-cross-selling-section {
+.zanders-pdp-cross-selling-section,
+.cms-block-alternative-products-slider {
     width: 100%;
     padding-inline: 45px;
     margin-top: 40px;
     margin-bottom: 30px;
 
-    @media (max-width: 767.98px) {
+    @include media-breakpoint-down(md) {
         padding-inline: 14px;
         margin-top: 24px;
         margin-bottom: 20px;
@@ -523,7 +582,7 @@
         flex-wrap: wrap;
         gap: 12px;
 
-        @media (max-width: 575.98px) {
+        @include media-breakpoint-down(sm) {
             flex-direction: column;
             align-items: flex-start;
             gap: 10px;
@@ -544,7 +603,7 @@
             letter-spacing: 0.5px;
             margin: 0;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 font-size: 20px;
             }
         }
@@ -576,7 +635,7 @@
                     background-color: darken($zanders-red, 8%) !important;
                 }
 
-                @media (max-width: 575.98px) {
+                @include media-breakpoint-down(sm) {
                     padding: 0 12px;
                     font-size: 11px;
                     height: 34px;
@@ -599,7 +658,7 @@
                     cursor: pointer;
                     transition: all 0.15s ease;
 
-                    @media (max-width: 575.98px) {
+                    @include media-breakpoint-down(sm) {
                         width: 34px;
                         height: 34px;
                     }
@@ -661,17 +720,17 @@
             min-width: 270px;
             box-sizing: border-box;
 
-            @media (max-width: 1279.98px) {
+            @include media-breakpoint-down(xl) {
                 flex: 0 0 calc(33.333% - 14px);
                 min-width: 260px;
             }
 
-            @media (max-width: 991.98px) {
+            @include media-breakpoint-down(lg) {
                 flex: 0 0 calc(50% - 10px);
                 min-width: 240px;
             }
 
-            @media (max-width: 575.98px) {
+            @include media-breakpoint-down(sm) {
                 flex: 0 0 85%;
                 min-width: 240px;
             }
@@ -889,7 +948,7 @@
     padding-inline: 45px;
     overflow: hidden;
 
-    @media (max-width: 767.98px) {
+    @include media-breakpoint-down(md) {
         padding-inline: 14px;
     }
 
@@ -944,7 +1003,7 @@
         width: 100% !important;
         max-width: 100% !important;
 
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             font-size: 20px !important;
         }
     }
@@ -979,7 +1038,7 @@
             flex-direction: row !important;
             width: 100% !important;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 flex-direction: column !important;
             }
 
@@ -1006,7 +1065,7 @@
             box-sizing: border-box !important;
             border: 0 !important;
 
-            @media (max-width: 1199.98px) {
+            @include media-breakpoint-down(xl) {
                 font-size: 14px !important;
                 padding: 12px 14px !important;
                 width: 220px !important;
@@ -1014,7 +1073,7 @@
                 max-width: 35% !important;
             }
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 width: 100% !important;
                 max-width: 100% !important;
                 font-size: 13px !important;
@@ -1042,12 +1101,12 @@
             word-break: break-word !important;
             overflow-wrap: break-word !important;
 
-            @media (max-width: 1199.98px) {
+            @include media-breakpoint-down(xl) {
                 font-size: 14px !important;
                 padding: 12px 14px !important;
             }
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 width: 100% !important;
                 max-width: 100% !important;
                 font-size: 14px !important;

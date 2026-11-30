@@ -268,8 +268,13 @@ a.btn.zanders-btn-go-to-cart,
     text-align: center;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 
+    &:visited {
+        color: #ffffff;
+    }
+
     &:hover,
-    &:focus {
+    &:focus,
+    &:active {
         background-color: #6e1322;
         border-color: #6e1322;
         color: #ffffff;

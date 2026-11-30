@@ -98,10 +98,18 @@ $zanders-text-muted: #6B7280;
 
     // 3. Slider Viewport & Track
     .z-alt-slider-viewport {
+        width: 100%;
         overflow-x: auto;
+        overflow-y: hidden;
         scroll-behavior: smooth;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        cursor: grab;
+
+        &.is-dragging {
+            cursor: grabbing;
+            user-select: none;
+        }
 
         &::-webkit-scrollbar {
             display: none;
@@ -249,6 +257,7 @@ $zanders-text-muted: #6B7280;
                 padding: 10px 14px;
                 border-radius: 0;
                 border: none;
+                text-decoration: none;
                 letter-spacing: 0.5px;
                 text-transform: uppercase;
                 transition: background-color 0.2s ease;
@@ -284,13 +293,15 @@ $zanders-text-muted: #6B7280;
 
     // 5. Bottom Scrollbar Track
     .z-alt-slider-scrollbar-track {
-        height: 4px;
+        height: 6px;
         background-color: #E5E7EB;
-        border-radius: 2px;
+        border-radius: 3px;
         margin-top: 24px;
         position: relative;
         overflow: hidden;
         width: 100%;
+        cursor: pointer;
+        user-select: none;
 
         .z-alt-slider-scrollbar-thumb {
             position: absolute;
@@ -299,8 +310,18 @@ $zanders-text-muted: #6B7280;
             height: 100%;
             width: 25%;
             background-color: #9CA3AF;
-            border-radius: 2px;
-            transition: left 0.1s ease, width 0.1s ease;
+            border-radius: 3px;
+            cursor: grab;
+            transition: left 0.1s ease, width 0.1s ease, background-color 0.15s ease;
+
+            &:hover {
+                background-color: #6B7280;
+            }
+
+            &:active {
+                cursor: grabbing;
+                background-color: $zanders-red;
+            }
         }
     }
 }

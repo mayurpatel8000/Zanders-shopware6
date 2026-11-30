@@ -20,6 +20,7 @@
       "btnNo": "NEIN"
     },
     "search": {
+      "placeholder": "Artikel, UPC, Beschr., usw.",
       "productsTitle": "Produkte (%count%)",
       "matchesIn": "Treffer in",
       "itemNumber": "Artikelnummer",
@@ -48,6 +49,7 @@
       "distributorNotice": "Zanders Sporting Goods ist ein Großhändler für Schusswaffen, der ausschließlich an bundesweit lizenzierte Händler verkauft"
     },
     "cart": {
+      "cartLabel": "Warenkorb",
       "myCart": "Mein Warenkorb",
       "goToCart": "ZUM WARENKORB",
       "cartSubtotal": "Zwischensumme",

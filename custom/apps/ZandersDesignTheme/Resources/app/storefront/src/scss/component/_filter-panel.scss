@@ -19,7 +19,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
 // ==============================================================================
 
 // When sidebar filter and product listing are inside cms-section-default
-@media (min-width: 1025px) {
+@include media-breakpoint-up(lg) {
     .cms-section-default:has(.cms-block-sidebar-filter):has(.cms-block-product-listing) {
         display: flex;
         flex-wrap: wrap;
@@ -136,13 +136,13 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
         }
 
         // Breakpoint specific sizing
-        @media (max-width: 1024.98px) {
+        @include media-breakpoint-down(lg) {
             display: flex;
             padding: 12px 16px;
             font-size: 16px;
         }
 
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             padding: 10px 14px;
             font-size: 12px;
 
@@ -223,11 +223,11 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
     font-family: $roboto-font-stack;
 
     // Desktop Box Shadow (>= 1025px)
-    @media (min-width: 1025px) {
+    @include media-breakpoint-up(lg) {
         box-shadow: $filter-shadow;
     }
 
-    @media (max-width: 1024.98px) {
+    @include media-breakpoint-down(lg) {
         box-shadow: none;
         border: 1px solid $border-light;
     }
@@ -250,7 +250,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
         align-items: center;
         justify-content: center;
 
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             font-size: 14px;
             padding: 12px 14px;
         }
@@ -310,7 +310,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             cursor: pointer;
             transition: color 0.15s ease, background-color 0.15s ease;
 
-            @media (max-width: 767.98px) {
+            @include media-breakpoint-down(md) {
                 padding: 10px 14px;
                 min-height: 40px;
                 font-size: 12px;
@@ -345,7 +345,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                 flex-shrink: 0;
                 transition: transform 0.3s ease;
 
-                @media (max-width: 767.98px) {
+                @include media-breakpoint-down(md) {
                     width: 18px;
                     height: 18px;
                 }
@@ -356,7 +356,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                     height: 24px;
                     transition: transform 0.3s ease;
 
-                    @media (max-width: 767.98px) {
+                    @include media-breakpoint-down(md) {
                         width: 18px;
                         height: 18px;
                     }
@@ -443,12 +443,12 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             overflow-y: auto;
 
             // Desktop max-height 505px
-            @media (min-width: 1025px) {
+            @include media-breakpoint-up(lg) {
                 max-height: 505px;
             }
 
             // Mobile & Tablet max-height 215px
-            @media (max-width: 1024.98px) {
+            @include media-breakpoint-down(lg) {
                 max-height: 215px;
                 padding: 10px 14px;
             }
@@ -500,7 +500,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                     padding: 4px 0;
                     transition: color 0.15s ease;
 
-                    @media (max-width: 767.98px) {
+                    @include media-breakpoint-down(md) {
                         font-size: 12px;
                     }
 
@@ -542,7 +542,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                         color: $charcoal-black;
                         transition: color 0.15s ease;
 
-                        @media (max-width: 767.98px) {
+                        @include media-breakpoint-down(md) {
                             font-size: 12px;
                         }
                     }
@@ -556,7 +556,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                         flex-shrink: 0;
                         transition: color 0.15s ease;
 
-                        @media (max-width: 767.98px) {
+                        @include media-breakpoint-down(md) {
                             font-size: 11px;
                         }
                     }
@@ -649,7 +649,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                     flex: 1;
                     transition: color 0.15s ease;
 
-                    @media (max-width: 767.98px) {
+                    @include media-breakpoint-down(md) {
                         font-size: 12px;
                     }
 
@@ -667,7 +667,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                     flex-shrink: 0;
                     transition: color 0.15s ease;
 
-                    @media (max-width: 767.98px) {
+                    @include media-breakpoint-down(md) {
                         font-size: 11px;
                     }
                 }
@@ -725,7 +725,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                     margin-top: 4px;
                     transition: border-color 0.15s ease;
 
-                    @media (max-width: 767.98px) {
+                    @include media-breakpoint-down(md) {
                         height: 30px;
                         font-size: 12px;
                     }
@@ -777,7 +777,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             border-bottom: none !important;
         }
 
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             min-height: 42px !important;
             padding: 10px 14px !important;
         }
@@ -855,7 +855,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                 align-self: center !important;
                 transition: color 0.15s ease;
 
-                @media (max-width: 767.98px) {
+                @include media-breakpoint-down(md) {
                     font-size: 12px;
                 }
 

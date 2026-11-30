@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/zanders-alternative-products-slider-CA-FxUlQ.js",
+    "name": "zanders-alternative-products-slider",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/zanders-alternative-products-slider-CdH0MyRM.css"
+    ]
+  }
+}

@@ -155,9 +155,6 @@
     {% set lblQualified = 'zanders.cart.freeShippingQualified'|trans %}
     {% if 'zanders.' in lblQualified|lower or lblQualified == '' %}{% set lblQualified = 'You qualify for Free Shipping!' %}{% endif %}
 
-    {% set lblGoToCart = 'zanders.cart.goToCart'|trans %}
-    {% if 'zanders.' in lblGoToCart|lower or lblGoToCart == '' %}{% set lblGoToCart = 'GO TO CART' %}{% endif %}
-
     <div class="zanders-cart-summary-box p-3 rounded mb-3 text-center">
         {# Line 1: Cart Subtotal #}
         <div class="zanders-cart-subtotal-text fw-bold text-dark fs-6 mb-1">
@@ -177,12 +174,15 @@
 {% endblock %}
 
 {% block component_offcanvas_cart_actions %}
+    {% set lblGoToCart = 'zanders.cart.goToCart'|trans %}
+    {% if 'zanders.' in lblGoToCart|lower or lblGoToCart == '' %}{% set lblGoToCart = 'GO TO CART' %}{% endif %}
+
     <div class="offcanvas-cart-actions mt-auto">
         {# Primary Action Button: GO TO CART #}
         <div class="d-grid mb-2">
             <a href="{{ path('frontend.checkout.cart.page') }}"
                class="btn btn-primary w-100 py-3 text-uppercase fw-bold zanders-btn-go-to-cart"
-               title="{{ lblGoToCart }}">
+               title="{{ lblGoToCart|striptags }}">
                 {{ lblGoToCart }}
             </a>
         </div>

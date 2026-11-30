@@ -6,6 +6,7 @@
         <service id="Zanders\AlternativeProductsSlider\Core\Content\Cms\AlternativeProductsSliderCmsElementResolver">
             <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\CrossSelling\ProductCrossSellingRoute"/>
             <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
     </services>

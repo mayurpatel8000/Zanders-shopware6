@@ -934,7 +934,7 @@ $zanders-text-muted: #6B7280;
 // -----------------------------------------------------------------------------
 
 // Tablet breakpoint (768px to 1024px)
-@media (max-width: 991px) {
+@include media-breakpoint-down(lg) {
     .zanders-checkout-wrapper {
         margin-top: 15px;
     }
@@ -960,7 +960,7 @@ $zanders-text-muted: #6B7280;
 }
 
 // Mobile breakpoint (< 768px)
-@media (max-width: 767px) {
+@include media-breakpoint-down(md) {
     .zanders-checkout-wrapper {
         padding: 0 12px;
         margin-top: 10px;

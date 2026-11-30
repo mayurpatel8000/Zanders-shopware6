@@ -5,15 +5,23 @@ if (PluginManager) {
     PluginManager.register('AlternativeProductsSlider', AlternativeProductsSliderPlugin, '[data-alternative-products-slider]');
 }
 
-// Fallback auto-initialization
-document.addEventListener('DOMContentLoaded', () => {
+function initAlternativeProductsSliders() {
     document.querySelectorAll('[data-alternative-products-slider]').forEach((el) => {
-        if (!el._altSliderPlugin) {
-            const plugin = new AlternativeProductsSliderPlugin();
-            plugin.el = el;
-            plugin.init();
-            el._altSliderPlugin = plugin;
+        if (el._altSliderInitialized) {
+            return;
         }
+        if (window.PluginManager && typeof window.PluginManager.getPluginInstanceFromElement === 'function') {
+            const instance = window.PluginManager.getPluginInstanceFromElement(el, 'AlternativeProductsSlider');
+            if (instance) {
+                return;
+            }
+        }
+        new AlternativeProductsSliderPlugin(el, {}, 'AlternativeProductsSlider');
     });
-});
+}
 
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAlternativeProductsSliders);
+} else {
+    initAlternativeProductsSliders();
+}

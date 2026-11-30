@@ -31,7 +31,7 @@ footer.footer-main,
     padding-top: 24px;
     padding-bottom: 24px;
 
-    @media (min-width: 640px) {
+    @include media-breakpoint-up(sm) {
         padding-top: 48px;
         padding-bottom: 48px;
     }
@@ -39,22 +39,22 @@ footer.footer-main,
     .footer-main-row {
         row-gap: 24px;
 
-        @media (min-width: 768px) {
+        @include media-breakpoint-up(md) {
             row-gap: 32px;
         }
 
-        @media (min-width: 1025px) {
+        @include media-breakpoint-up(lg) {
             column-gap: 0;
             justify-content: space-between;
         }
-        @media (min-width: 1280px) {
+        @include media-breakpoint-up(xl) {
             column-gap: 24px;            
         }
     }
 
     // Navigation Columns (COMPANY, RESOURCES)
     .footer-col-nav {
-        @media (max-width: 767.98px) {
+        @include media-breakpoint-down(md) {
             margin-bottom: 8px;
         }
     }
@@ -72,14 +72,14 @@ footer.footer-main,
         margin-bottom: 8px;
 
         // Tablet (640px - 1279px): 18px / 28px, mb-6 (24px)
-        @media (min-width: 640px) {
+        @include media-breakpoint-up(sm) {
             font-size: 18px;
             line-height: 28px;
             margin-bottom: 24px;
         }
 
         // Desktop / 2XL (>= 1280px): 22px / 28px
-        @media (min-width: 1280px) {
+        @include media-breakpoint-up(xl) {
             font-size: 22px;
             line-height: 28px;
         }
@@ -105,7 +105,7 @@ footer.footer-main,
             margin-bottom: 8px;
 
             // Tablet / Desktop (>= 640px): mb-4 (16px)
-            @media (min-width: 640px) {
+            @include media-breakpoint-up(sm) {
                 margin-bottom: 16px;
             }
 
@@ -126,13 +126,13 @@ footer.footer-main,
                 font-size: 12px;
 
                 // Tablet / Small Desktop (640px - 1279px): 16px
-                @media (min-width: 640px) {
+                @include media-breakpoint-up(sm) {
                     font-size: 16px;
                     line-height: 24px;
                 }
 
                 // Desktop / 2XL (>= 1280px): 19px
-                @media (min-width: 1280px) {
+                @include media-breakpoint-up(xl) {
                     font-size: 19px;
                 }
 
@@ -150,11 +150,11 @@ footer.footer-main,
             flex-direction: column;
             gap: 10px;
 
-            @media (min-width: 640px) {
+            @include media-breakpoint-up(sm) {
                 gap: 20px;
             }
 
-            @media (min-width: 1025px) {
+            @include media-breakpoint-up(lg) {
                 gap: 28px;
             }
         }
@@ -200,7 +200,7 @@ footer.footer-main,
                 }
 
                 // Tablet (640px - 1024px): 40px x 40px, 2px border, 14px margin
-                @media (min-width: 640px) {
+                @include media-breakpoint-up(sm) {
                     width: 40px;
                     height: 40px;
                     min-width: 40px;
@@ -214,7 +214,7 @@ footer.footer-main,
                 }
 
                 // Desktop (1025px - 1279px): 48px x 48px
-                @media (min-width: 1025px) {
+                @include media-breakpoint-up(lg) {
                     width: 48px;
                     height: 48px;
                     min-width: 48px;
@@ -227,7 +227,7 @@ footer.footer-main,
                 }
 
                 // 2XL Desktop (>= 1280px): 54px x 54px
-                @media (min-width: 1280px) {
+                @include media-breakpoint-up(xl) {
                     width: 54px;
                     height: 54px;
                     min-width: 54px;
@@ -251,13 +251,13 @@ footer.footer-main,
                 line-height: 14px;
 
                 // Tablet (640px - 1279px): 18px / 28px
-                @media (min-width: 640px) {
+                @include media-breakpoint-up(sm) {
                     font-size: 18px;
                     line-height: 28px;
                 }
 
                 // Desktop / 2XL (>= 1280px): 22px / 28px
-                @media (min-width: 1280px) {
+                @include media-breakpoint-up(xl) {
                     font-size: 22px;
                     line-height: 28px;
                 }
@@ -275,13 +275,13 @@ footer.footer-main,
                 line-height: 14px;
 
                 // Tablet (640px - 1279px): 18px / 28px
-                @media (min-width: 640px) {
+                @include media-breakpoint-up(sm) {
                     font-size: 18px;
                     line-height: 28px;
                 }
 
                 // Desktop / 2XL (>= 1280px): 22px / 28px
-                @media (min-width: 1280px) {
+                @include media-breakpoint-up(xl) {
                     font-size: 22px;
                     line-height: 28px;
                 }
@@ -343,7 +343,7 @@ footer.footer-main,
     padding-top: 8px;
     padding-bottom: 8px;
 
-    @media (min-width: 640px) {
+    @include media-breakpoint-up(sm) {
         padding-top: 16px;
         padding-bottom: 16px;
     }
@@ -352,14 +352,14 @@ footer.footer-main,
         gap: 12px;
 
         // Mobile / Tablet (< 1025px): vertical column stack centered
-        @media (max-width: 1024.98px) {
+        @include media-breakpoint-down(lg) {
             flex-direction: column;
             text-align: center;
             justify-content: center;
         }
 
         // Desktop (>= 1025px): horizontal row justified
-        @media (min-width: 1025px) {
+        @include media-breakpoint-up(lg) {
             flex-direction: row;
             justify-content: space-between;
             align-items: center;
@@ -370,7 +370,7 @@ footer.footer-main,
     .footer-bottom-left {
         gap: 12px;
 
-        @media (max-width: 1024.98px) {
+        @include media-breakpoint-down(lg) {
             justify-content: center;
         }
 
@@ -384,22 +384,22 @@ footer.footer-main,
             font-size: 12px;
 
             // Tablet (640px - 1024px): 14px
-            @media (min-width: 640px) {
+            @include media-breakpoint-up(sm) {
                 font-size: 14px;
             }
 
             // Desktop (1025px - 1279px): 14px
-            @media (min-width: 1025px) {
+            @include media-breakpoint-up(lg) {
                 font-size: 14px;
             }
 
             // Large Desktop (1280px - 1463px): 16px
-            @media (min-width: 1280px) {
+            @include media-breakpoint-up(xl) {
                 font-size: 16px;
             }
 
             // 2XL Desktop (>= 1464px): 20px
-            @media (min-width: 1464px) {
+            @include media-breakpoint-up(xxl) {
                 font-size: 20px;
             }
         }
@@ -409,7 +409,7 @@ footer.footer-main,
             align-items: center;
             gap: 8px;
 
-            @media (min-width: 640px) {
+            @include media-breakpoint-up(sm) {
                 gap: 12px;
             }
 
@@ -431,7 +431,7 @@ footer.footer-main,
                 }
 
                 // Tablet / Desktop (>= 640px): 32px container, 18px SVG
-                @media (min-width: 640px) {
+                @include media-breakpoint-up(sm) {
                     width: 32px;
                     height: 32px;
 
@@ -442,7 +442,7 @@ footer.footer-main,
                 }
 
                 // 2XL Desktop (>= 1464px): 46px container, 24px SVG
-                @media (min-width: 1464px) {
+                @include media-breakpoint-up(xxl) {
                     width: 46px;
                     height: 46px;
 
@@ -462,11 +462,11 @@ footer.footer-main,
 
     // Copyright & Legal Disclaimer
     .footer-bottom-right {
-        @media (max-width: 1024.98px) {
+        @include media-breakpoint-down(lg) {
             text-align: center;
         }
 
-        @media (min-width: 1025px) {
+        @include media-breakpoint-up(lg) {
             text-align: end;
         }
 
@@ -481,19 +481,19 @@ footer.footer-main,
             line-height: 14px;
 
             // Tablet (640px - 1279px): 14px / 20px
-            @media (min-width: 640px) {
+            @include media-breakpoint-up(sm) {
                 font-size: 14px;
                 line-height: 20px;
             }
 
             // Large Desktop (1280px - 1463px): 16px / 24px
-            @media (min-width: 1280px) {
+            @include media-breakpoint-up(xl) {
                 font-size: 16px;
                 line-height: 24px;
             }
 
             // 2XL Desktop (>= 1464px): 20px / 28px
-            @media (min-width: 1464px) {
+            @include media-breakpoint-up(xxl) {
                 font-size: 20px;
                 line-height: 28px;
             }

@@ -34,7 +34,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
     border-bottom-style: solid;
 
     // Tablet (768px - 1024px)
-    @media (min-width: 768px) {
+    @include media-breakpoint-up(md) {
         font-size: 30px;
         line-height: 36px;
         padding-bottom: 8px;
@@ -42,14 +42,14 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
     }
 
     // Desktop / Laptop (1025px - 1463px)
-    @media (min-width: 1025px) {
+    @include media-breakpoint-up(lg) {
         font-size: 34px;
         line-height: 1.2;
         border-bottom-width: 4px;
     }
 
     // Large Desktop (>= 1464px / 2xl)
-    @media (min-width: 1464px) {
+    @include media-breakpoint-up(xxl) {
         font-size: 49px; // Exact 3rem / 2xl:text-5xl
         line-height: 1;
         padding-bottom: 16px;
@@ -65,11 +65,11 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
     font-family: $roboto-font-stack;
     margin-bottom: 22px;
 
-    @media (min-width: 768px) {
+    @include media-breakpoint-up(md) {
         margin-bottom: 24px;
     }
 
-    @media (min-width: 1025px) {
+    @include media-breakpoint-up(lg) {
         margin-bottom: 30px;
     }
 
@@ -95,7 +95,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
     font-family: $roboto-font-stack;
 
     // Mobile / Tablet reordering: Login Form (Registered Customers) first, New Dealers second (m-lg:order-2)
-    @media (max-width: 1024.98px) {
+    @include media-breakpoint-down(lg) {
         display: flex;
         flex-direction: column;
 
@@ -110,7 +110,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
     }
 
     // Desktop: Equal 2-column side-by-side
-    @media (min-width: 1025px) {
+    @include media-breakpoint-up(lg) {
         .zanders-new-dealers-col {
             order: 1;
         }
@@ -138,22 +138,22 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         // Exact padding from live site: px-6 md:px-16 lg:px-8 xl:px-16 py-10 md:py-20
         padding: 40px 24px;
 
-        @media (min-width: 768px) {
+        @include media-breakpoint-up(md) {
             padding: 80px 64px;
         }
 
-        @media (min-width: 1025px) {
+        @include media-breakpoint-up(lg) {
             padding: 80px 32px;
         }
 
-        @media (min-width: 1280px) {
+        @include media-breakpoint-up(xl) {
             padding: 80px 64px;
         }
 
         .zanders-new-dealers-title-wrap {
             margin-bottom: 24px;
 
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 margin-bottom: 48px;
             }
         }
@@ -178,7 +178,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             line-height: 24px;
 
             // Tablet / Desktop: 1.25rem (20px) / 2rem (32px)
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 font-size: 20px;
                 line-height: 32px;
                 margin-bottom: 48px;
@@ -190,7 +190,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             max-width: 240px;
             margin: 0 auto;
 
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 max-width: 456px;
             }
         }
@@ -239,15 +239,15 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         // Exact padding from live site: px-6 md:px-14 lg:px-8 xl:px-14 py-8 md:py-20
         padding: 32px 24px;
 
-        @media (min-width: 768px) {
+        @include media-breakpoint-up(md) {
             padding: 80px 56px;
         }
 
-        @media (min-width: 1025px) {
+        @include media-breakpoint-up(lg) {
             padding: 80px 32px;
         }
 
-        @media (min-width: 1280px) {
+        @include media-breakpoint-up(xl) {
             padding: 80px 56px;
         }
 
@@ -255,7 +255,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             text-align: center;
             margin-bottom: 24px;
 
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 margin-bottom: 32px;
             }
         }
@@ -279,7 +279,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             margin-bottom: 24px;
 
             // Tablet / Desktop: 20px / md:mb-10 (40px)
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 font-size: 20px;
                 margin-bottom: 40px;
             }
@@ -290,7 +290,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         .zanders-form-group {
             margin-bottom: 24px;
 
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 margin-bottom: 40px;
             }
         }
@@ -340,7 +340,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             gap: 10px;
             margin-bottom: 24px;
 
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 margin-bottom: 32px;
             }
 
@@ -371,7 +371,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
                 cursor: pointer;
                 user-select: none;
 
-                @media (min-width: 768px) {
+                @include media-breakpoint-up(md) {
                     font-size: 16px;
                 }
 
@@ -392,7 +392,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             font-size: 14px;
             margin-bottom: 32px;
 
-            @media (min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 font-size: 16px;
                 margin-bottom: 80px;
             }
@@ -428,7 +428,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
                 cursor: pointer;
                 transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
-                @media (min-width: 768px) {
+                @include media-breakpoint-up(md) {
                     max-width: 230px;
                 }
 
@@ -449,7 +449,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
                 font-size: 16px;
                 transition: color 0.15s ease;
 
-                @media (min-width: 768px) {
+                @include media-breakpoint-up(md) {
                     font-size: 20px;
                 }
 
@@ -475,7 +475,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         box-shadow: $card-shadow;
         padding: 32px;
 
-        @media (max-width: 575.98px) {
+        @include media-breakpoint-down(sm) {
             padding: 20px;
         }
 
