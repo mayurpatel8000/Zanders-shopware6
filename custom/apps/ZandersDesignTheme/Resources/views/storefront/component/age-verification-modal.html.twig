@@ -110,20 +110,6 @@
         // Show modal and lock page scroll
         openModal();
 
-        // Close on outside click (clicking on the dark backdrop)
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                closeModal();
-            }
-        });
-
-        // Close on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && modal.style.display !== 'none') {
-                closeModal();
-            }
-        });
-
         // Tab trap between YES and NO buttons
         modal.addEventListener('keydown', function(e) {
             if (e.key === 'Tab') {

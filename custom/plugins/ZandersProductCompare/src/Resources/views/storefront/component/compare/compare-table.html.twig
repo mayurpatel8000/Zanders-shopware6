@@ -76,16 +76,16 @@
                 <tr class="compare-row compare-row-products">
                     <th class="compare-col-label compare-col-sticky">
                         <div class="compare-header-actions">
-                            <span class="compare-count-badge badge bg-secondary">
+                            <span class="compare-count-badge badge">
                                 {{ lblSelected }}
                             </span>
                             <div class="form-check mt-3">
                                 <input class="form-check-input" type="checkbox" id="highlightDiffCheckbox" data-highlight-diff="true">
-                                <label class="form-check-label small" for="highlightDiffCheckbox">
+                                <label class="form-check-label" for="highlightDiffCheckbox">
                                     {{ lblHighlightDiff }}
                                 </label>
                             </div>
-                            <button type="button" class="btn btn-outline-danger btn-sm mt-3 w-100" data-compare-clear-all="true">
+                            <button type="button" class="btn compare-clear-all-btn mt-3" data-compare-clear-all="true">
                                 {{ lblClearAll }}
                             </button>
                         </div>
@@ -122,13 +122,13 @@
 
                                 <div class="compare-product-pricing my-2">
                                     {% if product.calculatedPrice %}
-                                        <div class="compare-price-val fw-bold text-danger fs-5">
+                                        <div class="compare-price-val">
                                             {{ product.calculatedPrice.unitPrice|currency }}
                                         </div>
                                     {% endif %}
                                 </div>
 
-                                <div class="compare-product-cart-action mt-2">
+                                <div class="compare-product-cart-action mt-2 text-center">
                                     {% if product.available and product.childCount == 0 %}
                                         <form action="{{ path('frontend.checkout.line-item.add') }}"
                                               method="post"
@@ -140,12 +140,12 @@
                                             <input type="hidden" name="lineItems[{{ product.id }}][referencedId]" value="{{ product.id }}">
                                             <input type="hidden" name="lineItems[{{ product.id }}][stackable]" value="1">
                                             <input type="hidden" name="lineItems[{{ product.id }}][quantity]" value="1">
-                                            <button type="submit" class="btn btn-primary btn-sm w-100 compare-add-to-cart-btn">
+                                            <button type="submit" class="btn btn-primary compare-action-btn compare-add-to-cart-btn">
                                                 {{ lblAddToCart }}
                                             </button>
                                         </form>
                                     {% else %}
-                                        <a href="{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}" class="btn btn-outline-secondary btn-sm w-100">
+                                        <a href="{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}" class="btn btn-outline-secondary compare-action-btn compare-view-details-btn">
                                             View Details
                                         </a>
                                     {% endif %}

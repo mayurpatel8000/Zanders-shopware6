@@ -37,8 +37,75 @@
     </div>
 
     {# Active filters container placed at the TOP under SHOPPING OPTIONS #}
-    <div class="filter-panel-active-container d-flex flex-wrap gap-2">
+    <div class="filter-panel-active-section">
+        <div class="filter-panel-active-heading">CURRENTLY SHOPPING BY:</div>
+        <div class="filter-panel-active-container"></div>
     </div>
+
+    <script>
+        (function () {
+            if (window.__zandersActiveFilterInit) return;
+            window.__zandersActiveFilterInit = true;
+
+            function getGroupName(panel, id) {
+                if (!id) return '';
+                var escaped = (window.CSS && CSS.escape) ? CSS.escape(id) : id;
+                var input = document.getElementById(id)
+                    || (panel && panel.querySelector('[data-id="' + escaped + '"], [name="' + escaped + '"]'));
+                if (!input && (id === 'min-price' || id === 'max-price')) {
+                    input = panel && panel.querySelector('.filter-range');
+                }
+                if (!input) return '';
+                var item = input.closest('.filter-panel-item');
+                if (!item) return '';
+                var toggle = item.querySelector('.filter-panel-item-toggle');
+                if (toggle) {
+                    var clone = toggle.cloneNode(true);
+                    clone.querySelectorAll('.filter-multi-select-count, .icon, svg').forEach(function (el) { el.remove(); });
+                    return clone.textContent.replace(/\s+/g, ' ').trim();
+                }
+                var boolLabel = item.querySelector('.filter-boolean-label');
+                return boolLabel ? boolLabel.textContent.replace(/\s+/g, ' ').trim() : '';
+            }
+
+            function formatActiveFilters(container) {
+                var panel = container.closest('.filter-panel') || document;
+                container.querySelectorAll('.filter-active:not([data-zanders-formatted])').forEach(function (btn) {
+                    btn.dataset.zandersFormatted = '1';
+                    var group = getGroupName(panel, btn.dataset.id);
+                    if (group && !btn.querySelector('.filter-active-group')) {
+                        var groupEl = document.createElement('span');
+                        groupEl.className = 'filter-active-group';
+                        groupEl.textContent = group + ':';
+                        btn.insertBefore(groupEl, btn.firstChild);
+                    }
+                });
+                var resetAll = container.querySelector('.filter-reset-all:not([data-zanders-formatted])');
+                if (resetAll) {
+                    resetAll.dataset.zandersFormatted = '1';
+                    resetAll.textContent = 'Clear All';
+                }
+            }
+
+            function bindAllContainers() {
+                document.querySelectorAll('.filter-panel-active-container').forEach(function (container) {
+                    if (container.dataset.zandersObserved) return;
+                    container.dataset.zandersObserved = '1';
+                    formatActiveFilters(container);
+                    var observer = new MutationObserver(function () {
+                        formatActiveFilters(container);
+                    });
+                    observer.observe(container, { childList: true });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindAllContainers);
+            } else {
+                bindAllContainers();
+            }
+        })();
+    </script>
 
     <div class="filter-panel-items-container" role="list">
         {% block component_filter_panel_items %}
@@ -69,45 +136,34 @@
                 {% endif %}
             {% endif %}
 
+            {% set categoryEntities = [] %}
             {% if categoryOptions and categoryOptions|length > 0 %}
+                {% for item in categoryOptions %}
+                    {% set catEntity = item.category ? item.category : item %}
+                    {% if catEntity.active and not catEntity.visible is same as(false) %}
+                        {% set categoryEntities = categoryEntities|merge([catEntity]) %}
+                    {% endif %}
+                {% endfor %}
+            {% elseif listing.aggregations.get('categories') and not listing.aggregations.get('categories').entities is empty %}
+                {% for catEntity in listing.aggregations.get('categories').entities %}
+                    {% if catEntity.id != activeId and catEntity.active and not catEntity.visible is same as(false) %}
+                        {% set categoryEntities = categoryEntities|merge([catEntity]) %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+            {% if categoryEntities|length > 0 %}
                 {% set catSnippet = 'zanders.listing.filterCategory'|trans %}
                 {% set catTitle = (catSnippet != 'zanders.listing.filterCategory') ? catSnippet : 'CATEGORY' %}
+                {% set categoryEntitiesSorted = categoryEntities|sort((a, b) => a.translated.name|lower <=> b.translated.name|lower) %}
 
-                <div class="filter-panel-item filter-category-item d-grid" role="listitem">
-                    <button class="filter-panel-item-toggle btn collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#filter-category-collapse"
-                            aria-expanded="false"
-                            aria-controls="filter-category-collapse">
-                        <span class="filter-category-title">{{ catTitle }}</span>
-                        <span class="icon icon-filter-panel-item-toggle" aria-hidden="true">
-                            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M13.5101 15.1999L15.4801 13.2299L18.6901 10.0199C19.3601 9.33993 18.8801 8.17993 17.9201 8.17993L11.6901 8.17993L6.08007 8.17993C5.12007 8.17993 4.64007 9.33993 5.32007 10.0199L10.5001 15.1999C11.3201 16.0299 12.6801 16.0299 13.5101 15.1999Z" fill="#292D32"/>
-                            </svg>
-                        </span>
-                    </button>
-                    <div class="filter-panel-item-dropdown collapse" id="filter-category-collapse">
-                        <ul class="filter-category-list">
-                            {% for item in categoryOptions %}
-                                {% set catEntity = item.category ? item.category : item %}
-                                {% if catEntity.active and not catEntity.visible is same as(false) %}
-                                    <li class="filter-category-list-item">
-                                        <a href="{{ seoUrl('frontend.navigation.page', { navigationId: catEntity.id }) }}"
-                                           class="filter-category-link{% if catEntity.id == activeId %} is-active{% endif %}">
-                                            <span class="filter-category-checkbox{% if catEntity.id == activeId %} is-checked{% endif %}" aria-hidden="true"></span>
-                                            <span class="filter-category-name">{{ catEntity.translated.name }}</span>
-                                            {% set catCount = catEntity.productCount ?? catEntity.extensions.productCount ?? (catEntity.childCount > 0 ? catEntity.childCount : null) %}
-                                            {% if catCount is not null %}
-                                                <span class="filter-category-count">({{ catCount }})</span>
-                                            {% endif %}
-                                        </a>
-                                    </li>
-                                {% endif %}
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
+                {% sw_include '@Storefront/storefront/component/listing/filter/filter-multi-select.html.twig' with {
+                    elements: categoryEntitiesSorted,
+                    sidebar: true,
+                    name: 'categories',
+                    displayName: catTitle,
+                    ariaLabel: catTitle
+                } %}
             {% endif %}
 
             {{ parent() }}

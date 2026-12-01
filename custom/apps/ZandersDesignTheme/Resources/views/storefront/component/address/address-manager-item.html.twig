@@ -1,7 +1,7 @@
 {% sw_extends '@Storefront/storefront/component/address/address-manager-item.html.twig' %}
 
 {% block address_manager_modal_default_badge %}
-    <div class="mt-auto d-flex justify-content-end">
+    <div class="mt-auto d-flex flex-wrap justify-content-start gap-2 address-item-badges-row">
         <span class="address-item-default-badge address-badge-default">
             {{ 'account.addressDefault'|trans|sw_sanitize }}
         </span>

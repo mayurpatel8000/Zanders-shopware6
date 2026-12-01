@@ -39,110 +39,19 @@
             <div class="z-alt-slider-track" data-slider-track="true">
 
                 {% if hasProducts %}
-                    {# Real Products from Data Resolver #}
+                    {# Real Products from Data Resolver using Homepage Card Component #}
                     {% for product in productsList %}
-                        {% set itemNumber = product.productNumber %}
-                        {% set itemUpc = product.ean ?: (product.translated.customFields.upc ?? null) %}
                         {% set itemAvailable = product.availableStock ?? 0 %}
-                        {% set calcPrice = product.calculatedPrice %}
-                        {% if product.calculatedPrices.count > 0 %}
-                            {% set calcPrice = product.calculatedPrices.last %}
-                        {% endif %}
-                        {% if product.variantListingConfig.displayParent and product.parentId === null %}
-                            {% set calcPrice = product.calculatedCheapestPrice %}
-                        {% endif %}
-                        {% set itemPrice = calcPrice ? calcPrice.unitPrice|currency : '' %}
-                        {% set msrpVal = calcPrice and calcPrice.listPrice ? calcPrice.listPrice.price : (product.translated.customFields.msrp ?? null) %}
-                        {% set itemMsrp = msrpVal ? msrpVal|currency : null %}
-                        {% set isAvailable = not product.isCloseout or (itemAvailable >= (product.minPurchase ?: 1)) %}
-                        {% set canAddToCart = isAvailable and product.childCount <= 0 %}
 
                         <div class="z-alt-slider-card-col{% if hideOosDefault and itemAvailable <= 0 %} is-hidden-stock{% endif %}" data-available="{{ itemAvailable }}" data-product-id="{{ product.id }}">
-                            <div class="z-alt-product-card">
-                                {# Thumbnail #}
-                                <div class="z-card-img-wrap">
-                                    <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}" class="z-card-img-link">
-                                        {% if product.cover and product.cover.media %}
-                                            <img src="{{ product.cover.media.url }}" alt="{{ product.translated.name }}" class="z-card-img" loading="lazy">
-                                        {% else %}
-                                            <div class="z-card-placeholder-img">
-                                                <svg viewBox="0 0 60 60" width="50" height="50">
-                                                    <rect x="5" y="15" width="50" height="30" rx="3" fill="#374151"/>
-                                                    <circle cx="20" cy="30" r="6" fill="#991020"/>
-                                                </svg>
-                                            </div>
-                                        {% endif %}
-                                    </a>
-                                </div>
-
-                                {# Title #}
-                                <div class="z-card-title-wrap">
-                                    <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}" class="z-card-title-link">
-                                        {{ product.translated.name }}
-                                    </a>
-                                </div>
-
-                                {# Metadata #}
-                                <div class="z-card-meta-wrap">
-                                    <div class="z-meta-line">Item Number: <span>{{ itemNumber }}</span></div>
-                                    {% if itemUpc %}
-                                        <div class="z-meta-line">UPC: <span>{{ itemUpc }}</span></div>
-                                    {% endif %}
-                                    <div class="z-meta-line">Available: <span>{{ itemAvailable }}</span></div>
-                                </div>
-
-                                {# Pricing #}
-                                <div class="z-card-price-wrap">
-                                    <span class="z-card-price">{{ itemPrice }}</span>
-                                    {% if itemMsrp %}
-                                        <span class="z-card-msrp">MSRP : {{ itemMsrp }}</span>
-                                    {% endif %}
-                                </div>
-
-                                {# Actions (Add to Cart + Compare) #}
-                                <div class="z-card-actions-wrap">
-                                    {% if canAddToCart %}
-                                        <form action="{{ path('frontend.checkout.line-item.add') }}" method="post" data-add-to-cart="true" class="flex-fill d-flex">
-                                            <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas">
-                                            <input type="hidden" name="redirectParameters" data-redirect-parameters="true" value="{{ {productId: product.id}|json_encode }}">
-                                            <input type="hidden" name="lineItems[{{ product.id }}][id]" value="{{ product.id }}">
-                                            <input type="hidden" name="lineItems[{{ product.id }}][type]" value="product">
-                                            <input type="hidden" name="lineItems[{{ product.id }}][referencedId]" value="{{ product.id }}">
-                                            <input type="hidden" name="lineItems[{{ product.id }}][stackable]" value="1">
-                                            <input type="hidden" name="lineItems[{{ product.id }}][removable]" value="1">
-                                            <input type="hidden" name="lineItems[{{ product.id }}][quantity]" value="{{ product.minPurchase ?: 1 }}">
-                                            <button type="submit" class="btn z-btn-add-to-cart flex-fill">
-                                                ADD TO CART
-                                            </button>
-                                        </form>
-                                    {% else %}
-                                        <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}" class="btn z-btn-add-to-cart flex-fill d-inline-flex align-items-center justify-content-center">
-                                            {{ product.childCount > 0 ? 'VIEW OPTIONS' : 'OUT OF STOCK' }}
-                                        </a>
-                                    {% endif %}
-
-                                    <button type="button"
-                                            class="btn z-btn-compare product-compare-btn"
-                                            data-product-id="{{ product.id }}"
-                                            data-product-name="{{ product.translated.name|escape('html_attr') }}"
-                                            {% if product.cover and product.cover.media %}data-product-img="{{ product.cover.media.url }}"{% endif %}
-                                            data-product-compare-btn="true"
-                                            title="Add to compare"
-                                            aria-label="Add to compare">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                            <path d="M7 21h10"/>
-                                            <path d="M12 3v18"/>
-                                            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
+                            {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' with {
+                                product: product,
+                                layout: 'standard'
+                            } %}
                         </div>
                     {% endfor %}
                 {% else %}
-                    {# Fallback Demo Items Matching Reference Mockup Exactly #}
+                    {# Fallback Demo Items Matching Homepage Card Design #}
                     {% set demoProducts = [
                         {
                             name: 'GLOCK 19 GEN5 MOS 9MM 4.02" 15RD BLACK',
@@ -201,76 +110,122 @@
                     ] %}
 
                     {% for item in demoProducts %}
-                        <div class="z-alt-slider-card-col" data-available="{{ item.available }}" data-product-id="demo-{{ loop.index }}">
-                            <div class="z-alt-product-card">
-                                {# Thumbnail #}
-                                <div class="z-card-img-wrap">
-                                    <div class="z-card-placeholder-img">
-                                        {% if item.icon == 'gun' %}
-                                            <svg viewBox="0 0 100 60" width="85" height="50">
-                                                <rect x="15" y="15" width="70" height="15" fill="#1F2937" rx="2"/>
-                                                <rect x="15" y="13" width="70" height="3" fill="#991020"/>
-                                                <rect x="25" y="30" width="18" height="25" fill="#1F2937" rx="2" transform="rotate(-15 25 30)"/>
-                                                <circle cx="36" cy="33" r="4" fill="none" stroke="#991020" stroke-width="2"/>
-                                            </svg>
-                                        {% elseif item.icon == 'knife' %}
-                                            <svg viewBox="0 0 100 60" width="85" height="50">
-                                                <rect x="15" y="27" width="28" height="8" fill="#1F2937" rx="2"/>
-                                                <circle cx="20" cy="31" r="1.5" fill="#991020"/>
-                                                <polygon points="43,27 85,31 43,35" fill="#CBD5E1"/>
-                                            </svg>
-                                        {% elseif item.icon == 'cooler' %}
-                                            <svg viewBox="0 0 100 60" width="85" height="50">
-                                                <rect x="25" y="18" width="50" height="32" rx="3" fill="#A89F91"/>
-                                                <rect x="23" y="16" width="54" height="6" rx="2" fill="#8C8375"/>
-                                                <rect x="44" y="24" width="12" height="6" rx="1" fill="#FFFFFF"/>
-                                                <rect x="29" y="20" width="4" height="8" rx="1" fill="#1F2937"/>
-                                                <rect x="67" y="20" width="4" height="8" rx="1" fill="#1F2937"/>
-                                            </svg>
-                                        {% else %}
-                                            <svg viewBox="0 0 100 60" width="85" height="50">
-                                                <rect x="10" y="26" width="80" height="6" fill="#1F2937" rx="1"/>
-                                                <rect x="42" y="18" width="22" height="5" fill="#1F2937" rx="1"/>
-                                                <rect x="10" y="24" width="20" height="12" fill="#8B4513" rx="2"/>
-                                            </svg>
-                                        {% endif %}
+                        <div class="z-alt-slider-card-col{% if hideOosDefault and item.available <= 0 %} is-hidden-stock{% endif %}" data-available="{{ item.available }}" data-product-id="demo-{{ loop.index }}">
+                            <div class="card product-box box-standard">
+                                <div class="card-body">
+                                    {# Thumbnail #}
+                                    <div class="product-image-wrapper">
+                                        <div class="product-image-link is-contain">
+                                            {% if item.icon == 'gun' %}
+                                                <svg viewBox="0 0 100 60" width="120" height="72" class="product-image is-contain">
+                                                    <rect x="15" y="15" width="70" height="15" fill="#1F2937" rx="2"/>
+                                                    <rect x="15" y="13" width="70" height="3" fill="#991020"/>
+                                                    <rect x="25" y="30" width="18" height="25" fill="#1F2937" rx="2" transform="rotate(-15 25 30)"/>
+                                                    <circle cx="36" cy="33" r="4" fill="none" stroke="#991020" stroke-width="2"/>
+                                                </svg>
+                                            {% elseif item.icon == 'knife' %}
+                                                <svg viewBox="0 0 100 60" width="120" height="72" class="product-image is-contain">
+                                                    <rect x="15" y="27" width="28" height="8" fill="#1F2937" rx="2"/>
+                                                    <circle cx="20" cy="31" r="1.5" fill="#991020"/>
+                                                    <polygon points="43,27 85,31 43,35" fill="#CBD5E1"/>
+                                                </svg>
+                                            {% elseif item.icon == 'cooler' %}
+                                                <svg viewBox="0 0 100 60" width="120" height="72" class="product-image is-contain">
+                                                    <rect x="25" y="18" width="50" height="32" rx="3" fill="#A89F91"/>
+                                                    <rect x="23" y="16" width="54" height="6" rx="2" fill="#8C8375"/>
+                                                    <rect x="44" y="24" width="12" height="6" rx="1" fill="#FFFFFF"/>
+                                                    <rect x="29" y="20" width="4" height="8" rx="1" fill="#1F2937"/>
+                                                    <rect x="67" y="20" width="4" height="8" rx="1" fill="#1F2937"/>
+                                                </svg>
+                                            {% else %}
+                                                <svg viewBox="0 0 100 60" width="120" height="72" class="product-image is-contain">
+                                                    <rect x="10" y="26" width="80" height="6" fill="#1F2937" rx="1"/>
+                                                    <rect x="42" y="18" width="22" height="5" fill="#1F2937" rx="1"/>
+                                                    <rect x="10" y="24" width="20" height="12" fill="#8B4513" rx="2"/>
+                                                </svg>
+                                            {% endif %}
+                                        </div>
                                     </div>
-                                </div>
 
-                                {# Title #}
-                                <div class="z-card-title-wrap">
-                                    <span class="z-card-title-link">
-                                        {{ item.name }}
-                                    </span>
-                                </div>
+                                    <div class="product-info">
+                                        {# Title #}
+                                        <a href="#" title="{{ item.name }}" class="product-name">
+                                            {{ item.name }}
+                                        </a>
 
-                                {# Metadata #}
-                                <div class="z-card-meta-wrap">
-                                    <div class="z-meta-line">Item Number: <span>{{ item.itemNumber }}</span></div>
-                                    <div class="z-meta-line">UPC: <span>{{ item.upc }}</span></div>
-                                    <div class="z-meta-line">Available: <span>{{ item.available }}</span></div>
-                                </div>
+                                        {# Metadata #}
+                                        <div class="product-card-meta">
+                                            <div class="product-card-meta-item">
+                                                <span class="meta-label">Item Number:</span>
+                                                <span class="meta-value">{{ item.itemNumber }}</span>
+                                            </div>
+                                            <div class="product-card-meta-item">
+                                                <span class="meta-label">UPC:</span>
+                                                <span class="meta-value">{{ item.upc }}</span>
+                                            </div>
+                                            <div class="product-card-meta-item">
+                                                <span class="meta-label">Available:</span>
+                                                {% if item.available > 0 %}
+                                                    <span class="meta-value">{{ item.available }}</span>
+                                                {% else %}
+                                                    <span class="meta-value text-muted">Out of stock</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
 
-                                {# Pricing #}
-                                <div class="z-card-price-wrap">
-                                    <span class="z-card-price">{{ item.price }}</span>
-                                    <span class="z-card-msrp">MSRP : {{ item.msrp }}</span>
-                                </div>
+                                        {# Primary Price #}
+                                        <div class="product-card-price-primary">
+                                            <span class="primary-price-value">{{ item.price }}</span>
+                                        </div>
 
-                                {# Actions #}
-                                <div class="z-card-actions-wrap">
-                                    <button type="button" class="btn z-btn-add-to-cart flex-fill">
-                                        ADD TO CART
-                                    </button>
-                                    <button type="button" class="btn z-btn-compare" title="Add to compare" aria-label="Add to compare">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                            <path d="M7 21h10"/>
-                                            <path d="M12 3v18"/>
-                                            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
-                                        </svg>
-                                    </button>
+                                        <div class="product-action-wrapper">
+                                            <div class="product-card-form">
+                                                <div class="product-card-qty-row">
+                                                    <label for="alt-demo-qty-{{ loop.index }}" class="product-card-qty-label">Qty:</label>
+                                                    <input type="number" id="alt-demo-qty-{{ loop.index }}" class="form-control product-card-qty-input" value="1" min="1">
+                                                </div>
+
+                                                <div class="product-card-secondary-prices">
+                                                    <div class="price-col msrp-col">
+                                                        <span class="price-label">MSRP :</span>
+                                                        <span class="price-val">{{ item.msrp }}</span>
+                                                    </div>
+                                                    <div class="price-col map-col">
+                                                        <span class="price-label">MAP :</span>
+                                                        <span class="price-val">{{ item.msrp }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="product-card-action-icons">
+                                                    <button type="button" class="product-card-icon-btn" title="Add to Wishlist">
+                                                        <svg class="icon icon-heart" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                                        </svg>
+                                                    </button>
+                                                    <button type="button" class="product-card-icon-btn" title="Add to Compare">
+                                                        <svg class="icon icon-scale" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                                                            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                                                            <path d="M7 21h10"/>
+                                                            <path d="M12 3v18"/>
+                                                            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                                                        </svg>
+                                                    </button>
+                                                    <button type="button" class="product-card-icon-btn" title="Quick View">
+                                                        <svg class="icon icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                                            <circle cx="12" cy="12" r="3"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+
+                                                <div class="product-card-action-buttons">
+                                                    <button type="button" class="btn btn-primary product-card-btn-add">ADD TO CART</button>
+                                                    <button type="button" class="btn btn-primary product-card-btn-buy">BUY NOW</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -157,6 +157,11 @@ Zanders Product Compare Component Styling
     margin-top: 1.25rem;
     margin-bottom: 1rem;
 
+    &:empty {
+        display: none;
+        margin: 0;
+    }
+
     .alert {
         margin-bottom: 0.75rem;
 

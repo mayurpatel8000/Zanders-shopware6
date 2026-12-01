@@ -37,16 +37,18 @@
         </p>
 
         {# Center: Pagination #}
-        <div class="flex justify-center order-3 sm:order-2 w-full sm:w-auto zanders-toolbar-pagination-wrap">
-            {% sw_include '@Storefront/storefront/component/pagination.html.twig' with {
-                entities: searchResult,
-                fallbackUrl: paginationFallbackUrl,
-                paginationLocation: toolbarPosition|default('top'),
-            } %}
-        </div>
+        {% if total > limit %}
+            <div class="d-flex justify-content-center order-3 order-md-2 zanders-toolbar-pagination-wrap">
+                {% sw_include '@Storefront/storefront/component/pagination.html.twig' with {
+                    entities: searchResult,
+                    fallbackUrl: paginationFallbackUrl,
+                    paginationLocation: toolbarPosition|default('top'),
+                } %}
+            </div>
+        {% endif %}
 
         {# Right: Limiter #}
-        <div class="field limiter flex items-center order-2 col-span-2 justify-end zanders-toolbar-limiter">
+        <div class="field limiter d-flex align-items-center justify-content-end order-2 order-md-3 zanders-toolbar-limiter">
             <div class="control flex flex-wrap items-center">
                 <label class="text-sm label font-bold text-sm flex items-center gap-1.5 m-0">
                     <span aria-hidden="true" class="inline-block xl:pr-2">{{ lblShow }}</span>
@@ -98,9 +100,8 @@
                 </svg>
                 <span class="visually-hidden">List</span>
             </button>
-            <button type="button" class="modes-mode mode-simple" data-view-mode="simple" title="Simple" aria-label="Products view mode - Simple">
-                <svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+            <button type="button" class="modes-mode mode-simple" data-view-mode="simple" title="Simple" aria-label="Products view mode - Simple">                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                 </svg>
                 <span class="visually-hidden">Simple</span>
             </button>

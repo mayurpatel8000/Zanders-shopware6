@@ -9,24 +9,28 @@
 
     <div class="compare-page py-4">
         <div class="container">
-            {# Breadcrumb #}
-            <nav aria-label="breadcrumb" class="mb-3">
-                <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ path('frontend.home.page') }}" class="text-decoration-none text-muted">Home</a>
+            {# Breadcrumb (matches listing page) #}
+            <nav aria-label="breadcrumb" class="zanders-listing-breadcrumb compare-page-breadcrumb">
+                <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        <a href="{{ path('frontend.home.page') }}" class="breadcrumb-link" title="{{ 'general.homeLink'|trans|striptags }}" itemprop="item">
+                            <span class="breadcrumb-title" itemprop="name">{{ 'general.homeLink'|trans|striptags }}</span>
+                        </a>
+                        <meta itemprop="position" content="1">
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                        {{ lblTitle }}
+                    <li class="breadcrumb-item is-active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        <span class="breadcrumb-title" itemprop="name">{{ lblTitle }}</span>
+                        <meta itemprop="position" content="2">
                     </li>
                 </ol>
             </nav>
 
-            {# Page Header #}
-            <div class="compare-page-header pb-3 mb-4 border-bottom">
-                <h1 class="compare-page-title fs-2 fw-bold text-dark mb-1">
+            {# Page Header (matches listing page heading) #}
+            <div class="zanders-category-heading compare-page-header">
+                <h1 class="zanders-category-title compare-page-title">
                     {{ lblTitle }}
                 </h1>
-                <p class="compare-page-subtitle text-muted mb-0">
+                <p class="compare-page-subtitle mb-0">
                     {{ lblSubtitle }}
                 </p>
             </div>

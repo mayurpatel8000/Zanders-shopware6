@@ -11,10 +11,27 @@ Matches Zanders design:
 - Full-width dark crimson GO TO CART button
 */
 
+body:has(.offcanvas.cart-offcanvas.show, .offcanvas.cart-offcanvas.showing) {
+    .offcanvas-backdrop {
+        z-index: 1075 !important;
+    }
+}
+
+.offcanvas.offcanvas-end,
 .offcanvas.cart-offcanvas,
 .offcanvas.offcanvas-end.cart-offcanvas {
-    max-width: 420px;
-    width: 100%;
+    --bs-offcanvas-width: 420px;
+    --bs-offcanvas-zindex: 1080;
+    --bs-offcanvas-transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    width: min(420px, 100vw);
+    max-width: 100vw;
+    z-index: 1080 !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+}
+
+.offcanvas.cart-offcanvas,
+.offcanvas.offcanvas-end.cart-offcanvas {
     font-family: 'Poppins', sans-serif;
     background-color: #fcfcfc;
     box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
@@ -50,13 +67,15 @@ Matches Zanders design:
         padding: 20px 24px;
         display: flex;
         flex-direction: column;
+        flex: 1 1 auto;
+        overflow-y: auto;
         background-color: #fafafa;
 
         .offcanvas-cart {
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
-            min-height: 100%;
+            flex: 1 1 auto;
+            min-height: 0;
         }
     }
 }

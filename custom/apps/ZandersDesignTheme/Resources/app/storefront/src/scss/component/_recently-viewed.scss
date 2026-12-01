@@ -67,8 +67,9 @@ $charcoal-black: #343434;
                 .zanders-sidebar-recently-viewed-link {
                     display: block;
                     font-family: $roboto-font-stack;
-                    font-size: 12px;
-                    font-weight: 500;
+                    font-size: 14px;
+                    font-weight: 400;
+                    line-height: 1.4;
                     color: $charcoal-black;
                     text-transform: uppercase;
                     text-decoration: none;

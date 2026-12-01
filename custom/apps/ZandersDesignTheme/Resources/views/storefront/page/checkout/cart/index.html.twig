@@ -2,7 +2,7 @@
 
 {% block page_checkout_container %}
     {% set isCartEmpty = (page.cart.lineItems.count is same as(0)) %}
-    {% set isDemoMode = isCartEmpty and (app.request.get('empty') != '1') %}
+    {% set recommendations = page.extensions.cartRecommendations ?? null %}
 
     <div class="zanders-cart-page-wrapper">
         {# 1. Page Title #}
@@ -59,19 +59,21 @@
                                             <span class="z-itemno-val">{{ itemNumber }}</span>
                                         </div>
 
-                                        {# Column 3: Product Name & Prop 65 Warning #}
+                                        {# Column 3: Product Name & Optional Prop 65 Warning #}
                                         <div class="z-col-name">
                                             <a href="{{ lineItem.payload.productNumber ? seoUrl('frontend.detail.page', { productId: lineItem.referencedId }) : '#' }}" class="z-product-name-link">
                                                 {{ lineItem.label|upper }}
                                             </a>
-                                            <div class="z-prop65-warning">
-                                                <svg class="warning-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M12 2L1 21H23L12 2Z" fill="#F59E0B" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>
-                                                    <path d="M12 9V14" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
-                                                    <circle cx="12" cy="17.5" r="1.25" fill="#000000"/>
-                                                </svg>
-                                                <span><strong>WARNING:</strong> California Prop 65 Warning</span>
-                                            </div>
+                                            {% if lineItem.payload.customFields is defined and (lineItem.payload.customFields.prop65_warning ?? false) %}
+                                                <div class="z-prop65-warning">
+                                                    <svg class="warning-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 2L1 21H23L12 2Z" fill="#F59E0B" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>
+                                                        <path d="M12 9V14" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                                                        <circle cx="12" cy="17.5" r="1.25" fill="#000000"/>
+                                                    </svg>
+                                                    <span><strong>WARNING:</strong> California Prop 65 Warning</span>
+                                                </div>
+                                            {% endif %}
                                         </div>
 
                                         {# Column 4: Price #}
@@ -107,11 +109,34 @@
 
                                         {# Column 7: Actions (Wishlist + Delete) #}
                                         <div class="z-col-actions">
-                                            <button type="button" class="btn z-action-btn-wishlist" title="Add to Wishlist">
-                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                                                </svg>
-                                            </button>
+                                            {% if lineItem.referencedId %}
+                                                {% set wishlistOptions = {
+                                                    productId: lineItem.referencedId,
+                                                    router: {
+                                                        add: {
+                                                            afterLoginPath: path('frontend.wishlist.add.after.login', { productId: lineItem.referencedId }),
+                                                            path: path('frontend.wishlist.product.add', { productId: lineItem.referencedId }),
+                                                        },
+                                                        remove: {
+                                                            path: path('frontend.wishlist.product.remove', { productId: lineItem.referencedId }),
+                                                        }
+                                                    },
+                                                    texts: {
+                                                        add: 'listing.addToWishlist'|trans|sw_sanitize,
+                                                        remove: 'listing.removeFromWishlist'|trans|sw_sanitize
+                                                    }
+                                                } %}
+                                                <button type="button"
+                                                        class="btn z-action-btn-wishlist product-wishlist-btn product-wishlist-{{ lineItem.referencedId }} product-wishlist-not-added"
+                                                        data-add-to-wishlist="true"
+                                                        data-product-id="{{ lineItem.referencedId }}"
+                                                        data-add-to-wishlist-options="{{ wishlistOptions|json_encode }}"
+                                                        title="Add to Wishlist">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                                    </svg>
+                                                </button>
+                                            {% endif %}
 
                                             <form action="{{ path('frontend.checkout.line-item.delete', { id: lineItem.id }) }}"
                                                   method="post"
@@ -130,82 +155,11 @@
                                     </div>
                                 {% endfor %}
                             {% else %}
-                                {# Fallback Demo Mockup Items matching the reference image #}
-                                {% for i in 1..6 %}
-                                    <div class="zanders-cart-row demo-row" data-lineitem-id="demo-{{ i }}">
-                                        {# Column 1: Thumbnail #}
-                                        <div class="z-col-img">
-                                            <div class="zanders-cart-placeholder-box">
-                                                <svg viewBox="0 0 60 60" width="48" height="48">
-                                                    <rect x="5" y="10" width="50" height="40" rx="3" fill="#D32F2F"/>
-                                                    <rect x="15" y="16" width="30" height="28" fill="#FFFFFF" rx="2"/>
-                                                    <rect x="22" y="22" width="16" height="16" fill="#D32F2F"/>
-                                                </svg>
-                                            </div>
-                                        </div>
-
-                                        {# Column 2: Item Number #}
-                                        <div class="z-col-itemno">
-                                            <span class="z-mobile-label">Item Number:</span>
-                                            <span class="z-itemno-val">HDY35590</span>
-                                        </div>
-
-                                        {# Column 3: Product Name & Prop 65 Warning #}
-                                        <div class="z-col-name">
-                                            <a href="#" class="z-product-name-link">
-                                                HORNADY BULLETS 9MM .355 147GR XTP 100CT 25BX/CS
-                                            </a>
-                                            <div class="z-prop65-warning">
-                                                <svg class="warning-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M12 2L1 21H23L12 2Z" fill="#F59E0B" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>
-                                                    <path d="M12 9V14" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
-                                                    <circle cx="12" cy="17.5" r="1.25" fill="#000000"/>
-                                                </svg>
-                                                <span><strong>WARNING:</strong> California Prop 65 Warning</span>
-                                            </div>
-                                        </div>
-
-                                        {# Column 4: Price #}
-                                        <div class="z-col-price">
-                                            <span class="z-mobile-label">Price:</span>
-                                            <span class="z-price-val">$21.17</span>
-                                        </div>
-
-                                        {# Column 5: Quantity Input #}
-                                        <div class="z-col-qty">
-                                            <span class="z-mobile-label">Quantity:</span>
-                                            <input type="number"
-                                                   class="form-control z-cart-qty-input"
-                                                   min="1"
-                                                   max="100"
-                                                   value="1"
-                                                   aria-label="Quantity">
-                                        </div>
-
-                                        {# Column 6: Line Total #}
-                                        <div class="z-col-total">
-                                            <span class="z-mobile-label">Total:</span>
-                                            <span class="z-total-val">$4,444.44</span>
-                                        </div>
-
-                                        {# Column 7: Actions #}
-                                        <div class="z-col-actions">
-                                            <button type="button" class="btn z-action-btn-wishlist" title="Add to Wishlist">
-                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                                                </svg>
-                                            </button>
-                                            <button type="button"
-                                                    class="btn z-action-btn-delete js-demo-remove"
-                                                    title="Remove from cart"
-                                                    aria-label="Remove item">
-                                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
-                                                    <path d="M1 1L11 11M11 1L1 11"/>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-                                {% endfor %}
+                                <div class="p-4 text-center">
+                                    <p class="mb-0" style="font-size: 16px; color: #374151;">
+                                        {{ 'checkout.cartEmpty'|trans|default('Your shopping cart is currently empty.') }}
+                                    </p>
+                                </div>
                             {% endif %}
                         </div>
                     </div>
@@ -221,22 +175,26 @@
                             CONTINUE SHOPPING
                         </a>
 
-                        <button type="button" class="btn z-btn-clear-cart" id="btnZandersClearCart">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1">
-                                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>
-                            </svg>
-                            CLEAR SHOPPING CART
-                        </button>
+                        {% if not isCartEmpty %}
+                            <button type="button" class="btn z-btn-clear-cart" id="btnZandersClearCart">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1">
+                                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>
+                                </svg>
+                                CLEAR SHOPPING CART
+                            </button>
+                        {% endif %}
                     </div>
 
-                    <div class="zanders-btn-group-right">
-                        <button type="button" class="btn z-btn-update-cart" id="btnZandersUpdateCart">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1">
-                                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
-                            </svg>
-                            UPDATE SHOPPING CART
-                        </button>
-                    </div>
+                    {% if not isCartEmpty %}
+                        <div class="zanders-btn-group-right">
+                            <button type="button" class="btn z-btn-update-cart" id="btnZandersUpdateCart">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1">
+                                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+                                </svg>
+                                UPDATE SHOPPING CART
+                            </button>
+                        </div>
+                    {% endif %}
                 </div>
 
                 {# 4. Zanders Freight Policy Card #}
@@ -285,164 +243,109 @@
                     </div>
 
                     <div class="zanders-summary-body">
+                        {% set subtotal = page.cart.price.positionPrice|default(0) %}
+                        {% set freeShippingGap = (500 - subtotal > 0) ? (500 - subtotal) : 0 %}
+                        {% set shippingName = context.shippingMethod.translated.name|default('Standard') %}
+                        {% set shippingCost = page.cart.deliveries.first ? page.cart.deliveries.first.shippingCosts.totalPrice : 0 %}
+                        {% set taxAmount = page.cart.price.calculatedTaxes.amount|default(0) %}
+                        {% set orderTotal = page.cart.price.totalPrice|default(0) %}
+
+                        <div class="zanders-summary-row highlight-row">
+                            <span class="summary-label">Additional Amount Needed For Free Shipping</span>
+                            <span class="summary-value">{{ freeShippingGap|currency }}</span>
+                        </div>
+
+                        <div class="zanders-summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value">{{ subtotal|currency }}</span>
+                        </div>
+
+                        <div class="zanders-summary-row">
+                            <span class="summary-label">Shipping ({{ shippingName }})</span>
+                            <span class="summary-value">{{ shippingCost|currency }}</span>
+                        </div>
+
+                        <div class="zanders-summary-row">
+                            <span class="summary-label">Tax</span>
+                            <span class="summary-value">{{ taxAmount|currency }}</span>
+                        </div>
+
+                        <div class="zanders-summary-row total-row">
+                            <span class="summary-label">Order Total</span>
+                            <span class="summary-value">{{ orderTotal|currency }}</span>
+                        </div>
+
                         {% if not isCartEmpty %}
-                            {% set subtotal = page.cart.price.positionPrice %}
-                            {% set freeShippingGap = (500 - subtotal > 0) ? (500 - subtotal) : 0 %}
-                            
-                            <div class="zanders-summary-row highlight-row">
-                                <span class="summary-label">Additional Amount Needed For Free Shipping</span>
-                                <span class="summary-value">{{ freeShippingGap|currency }}</span>
-                            </div>
-
-                            <div class="zanders-summary-row">
-                                <span class="summary-label">Subtotal</span>
-                                <span class="summary-value">{{ subtotal|currency }}</span>
-                            </div>
-
-                            <div class="zanders-summary-row">
-                                <span class="summary-label">Shipping (Pick Up)</span>
-                                <span class="summary-value">{{ page.cart.deliveries.first ? page.cart.deliveries.first.shippingCosts.totalPrice|currency : '$0.00' }}</span>
-                            </div>
-
-                            <div class="zanders-summary-row">
-                                <span class="summary-label">Tax</span>
-                                <span class="summary-value">{{ page.cart.price.calculatedTaxes.amount|currency }}</span>
-                            </div>
-
-                            <div class="zanders-summary-row total-row">
-                                <span class="summary-label">Order Total</span>
-                                <span class="summary-value">{{ page.cart.price.totalPrice|currency }}</span>
-                            </div>
-                        {% else %}
-                            {# Fallback values matching reference mockup #}
-                            <div class="zanders-summary-row highlight-row">
-                                <span class="summary-label">Additional Amount Needed For Free Shipping</span>
-                                <span class="summary-value">$0</span>
-                            </div>
-
-                            <div class="zanders-summary-row">
-                                <span class="summary-label">Subtotal</span>
-                                <span class="summary-value">$6,504.90</span>
-                            </div>
-
-                            <div class="zanders-summary-row">
-                                <span class="summary-label">Shipping (Pick Up)</span>
-                                <span class="summary-value">$0.00</span>
-                            </div>
-
-                            <div class="zanders-summary-row">
-                                <span class="summary-label">Tax</span>
-                                <span class="summary-value">$536.65</span>
-                            </div>
-
-                            <div class="zanders-summary-row total-row">
-                                <span class="summary-label">Order Total</span>
-                                <span class="summary-value">$7,041.55</span>
+                            <div class="zanders-checkout-btn-wrap">
+                                <a href="{{ path('frontend.checkout.confirm.page') }}" class="btn z-btn-proceed-checkout">
+                                    PROCEED TO CHECKOUT
+                                </a>
                             </div>
                         {% endif %}
-
-                        <div class="zanders-checkout-btn-wrap">
-                            <a href="{{ path('frontend.checkout.confirm.page') }}" class="btn z-btn-proceed-checkout">
-                                PROCEED TO CHECKOUT
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
         {# 5. YOU MIGHT ALSO LIKE: Section #}
-        <div class="zanders-cart-cross-selling-section">
-            <div class="zanders-cs-header">
-                <h2 class="zanders-cs-title">YOU MIGHT ALSO LIKE:</h2>
-                <button type="button" class="btn z-btn-cs-stock-toggle" id="btnCartCsHideOos">
-                    HIDE OUT OF STOCK ITEMS
-                </button>
-            </div>
-            
-            <div class="zanders-cs-divider"></div>
+        {% if recommendations and recommendations|length > 0 %}
+            <div class="zanders-cart-cross-selling-section">
+                <div class="zanders-cs-header">
+                    <h2 class="zanders-cs-title">YOU MIGHT ALSO LIKE:</h2>
+                    <button type="button" class="btn z-btn-cs-stock-toggle" id="btnCartCsHideOos">
+                        HIDE OUT OF STOCK ITEMS
+                    </button>
+                </div>
 
-            <div class="zanders-cs-grid" id="zandersCartCsGrid">
-                {% for i in 1..4 %}
-                    <div class="zanders-cs-col" data-available="2">
-                        <div class="zanders-cs-card">
-                            {# Product Image #}
-                            <div class="cs-card-img-wrap">
-                                <svg viewBox="0 0 240 100" class="cs-vector-img">
-                                    <path d="M15 55 l45 -10 l45 7 h90 v6 h-90 l-45 3 z" fill="#8D5B4C"/>
-                                    <rect x="75" y="49" width="125" height="5" fill="#1a1a1a"/>
-                                    <rect x="95" y="38" width="55" height="9" fill="#111" rx="1"/>
-                                    <rect x="105" y="47" width="5" height="4" fill="#111"/>
-                                    <rect x="135" y="47" width="5" height="4" fill="#111"/>
-                                    <path d="M70 55 q5 10 10 8" stroke="#991020" stroke-width="2" fill="none"/>
-                                </svg>
-                            </div>
+                <div class="zanders-cs-divider"></div>
 
-                            {# Product Title #}
-                            <div class="cs-card-title-wrap">
-                                <a href="#" class="cs-card-title-link">
-                                    WEATHERBY VANGUARD BADLANDS 308 WIN 24" BRONZE/CAMO&lt;
-                                </a>
-                            </div>
+                {% set cartSliderOptions = {
+                    productboxMinWidth: '260px',
+                    slider: {
+                        controls: true,
+                        nav: false,
+                        mouseDrag: true,
+                        autoplay: false,
+                        gutter: 24,
+                        loop: false,
+                        rewind: true
+                    }
+                } %}
 
-                            {# Metadata #}
-                            <div class="cs-card-meta-wrap">
-                                <div class="cs-meta-row">Item Number: <span>GVAP308NR40BR</span></div>
-                                <div class="cs-meta-row">UPC: <span>747115436491</span></div>
-                                <div class="cs-meta-row">Available: <span class="text-success fw-bold">2</span></div>
+                <div class="base-slider product-slider has-nav has-nav-outside"
+                     data-product-slider="true"
+                     data-product-slider-options="{{ cartSliderOptions|json_encode }}"
+                     role="region"
+                     aria-label="You might also like">
+                    <div class="product-slider-container"
+                         id="zandersCartCsGrid"
+                         data-product-slider-container="true">
+                        {% for product in recommendations %}
+                            <div class="product-slider-item zanders-cs-col" data-available="{{ product.availableStock|default(0) }}">
+                                {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                    product: product,
+                                    layout: 'standard',
+                                    displayMode: 'contain'
+                                } %}
                             </div>
+                        {% endfor %}
+                    </div>
 
-                            {# Price #}
-                            <div class="cs-card-price-row">
-                                <span class="cs-price-val">$26.88</span>
-                            </div>
-
-                            {# Quantity Input #}
-                            <div class="cs-card-qty-row">
-                                <span class="cs-qty-label">Qty:</span>
-                                <input type="number" class="form-control cs-qty-input" value="0" min="0">
-                            </div>
-
-                            {# MSRP & MAP #}
-                            <div class="cs-card-msrp-row">
-                                <span class="cs-msrp">MSRP : $899.00</span>
-                                <span class="cs-map">MAP : $899.00</span>
-                            </div>
-
-                            {# Action Icons (Wishlist, Scale, Quickview) #}
-                            <div class="cs-card-icons-row">
-                                <button type="button" class="btn cs-icon-btn" title="Add to Wishlist">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                                    </svg>
-                                </button>
-                                <button type="button" class="btn cs-icon-btn" title="Add to Compare">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-                                        <path d="M7 21h10"/>
-                                        <path d="M12 3v18"/>
-                                        <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
-                                    </svg>
-                                </button>
-                                <button type="button" class="btn cs-icon-btn" title="Quick View">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                        <circle cx="12" cy="12" r="3"/>
-                                    </svg>
-                                </button>
-                            </div>
-
-                            {# Dual Action Buttons (Add to Cart & Buy Now) #}
-                            <div class="cs-card-buttons-row">
-                                <button type="button" class="btn z-btn-cs-add">ADD TO CART</button>
-                                <button type="button" class="btn z-btn-cs-buy">BUY NOW</button>
-                            </div>
+                    <div class="product-slider-controls-container">
+                        <div class="base-slider-controls" data-product-slider-controls="true" role="navigation">
+                            <button class="base-slider-controls-prev product-slider-controls-prev is-nav-prev-outside"
+                                    aria-label="{{ 'general.previous'|trans|striptags }}">
+                                {% sw_icon 'arrow-head-left' %}
+                            </button>
+                            <button class="base-slider-controls-next product-slider-controls-next is-nav-next-outside"
+                                    aria-label="{{ 'general.next'|trans|striptags }}">
+                                {% sw_icon 'arrow-head-right' %}
+                            </button>
                         </div>
                     </div>
-                {% endfor %}
+                </div>
             </div>
-        </div>
+        {% endif %}
     </div>
 
     {# Interactive JavaScript #}
@@ -471,52 +374,54 @@
                     });
                 }
 
-                // 2. Demo item deletion
-                var demoDeleteBtns = document.querySelectorAll('.js-demo-remove');
-                demoDeleteBtns.forEach(function(btn) {
-                    btn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        var row = btn.closest('.zanders-cart-row');
-                        if (row) {
-                            row.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-                            row.style.opacity = '0';
-                            row.style.transform = 'translateY(-10px)';
-                            setTimeout(function() { row.remove(); }, 200);
-                        }
-                    });
-                });
-
-                // 3. Clear Shopping Cart
+                // 2. Clear Shopping Cart (delete all line items sequentially via fetch)
                 var clearBtn = document.getElementById('btnZandersClearCart');
                 if (clearBtn) {
                     clearBtn.addEventListener('click', function(e) {
                         e.preventDefault();
-                        if (confirm('Are you sure you want to clear your shopping cart?')) {
-                            // Find any real remove forms or reload
-                            var removeForms = document.querySelectorAll('.zanders-cart-row form[action*="line-item.delete"]');
-                            if (removeForms.length > 0) {
-                                removeForms[0].submit();
-                            } else {
-                                var tbody = document.getElementById('zandersCartTableBody');
-                                if (tbody) {
-                                    tbody.innerHTML = '<div class="p-4 text-center text-muted">Your shopping cart has been cleared.</div>';
-                                }
-                            }
-                        }
+                        if (!confirm('Are you sure you want to clear your shopping cart?')) return;
+                        var removeForms = Array.from(document.querySelectorAll('.zanders-cart-row form[action*="line-item/delete"], .zanders-cart-row form[action*="line-item.delete"]'));
+                        if (removeForms.length === 0) return;
+
+                        clearBtn.disabled = true;
+                        removeForms.reduce(function(p, form) {
+                            return p.then(function() {
+                                return fetch(form.action, {
+                                    method: 'POST',
+                                    body: new FormData(form),
+                                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                                });
+                            });
+                        }, Promise.resolve()).then(function() {
+                            window.location.reload();
+                        }).catch(function() {
+                            removeForms[0].submit();
+                        });
                     });
                 }
 
-                // 4. Update Shopping Cart
+                // 3. Update Shopping Cart (submit all quantity forms via fetch)
                 var updateBtn = document.getElementById('btnZandersUpdateCart');
                 if (updateBtn) {
                     updateBtn.addEventListener('click', function(e) {
                         e.preventDefault();
-                        var forms = document.querySelectorAll('.zanders-qty-form');
-                        if (forms.length > 0) {
-                            forms.forEach(function(f) { f.submit(); });
-                        } else {
-                            alert('Shopping cart updated successfully.');
-                        }
+                        var forms = Array.from(document.querySelectorAll('.zanders-qty-form'));
+                        if (forms.length === 0) return;
+
+                        updateBtn.disabled = true;
+                        forms.reduce(function(p, form) {
+                            return p.then(function() {
+                                return fetch(form.action, {
+                                    method: 'POST',
+                                    body: new FormData(form),
+                                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                                });
+                            });
+                        }, Promise.resolve()).then(function() {
+                            window.location.reload();
+                        }).catch(function() {
+                            forms[0].submit();
+                        });
                     });
                 }
             }

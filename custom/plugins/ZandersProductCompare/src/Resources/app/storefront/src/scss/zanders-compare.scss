@@ -164,15 +164,91 @@ body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:n
     }
 }
 
-// Dedicated Comparison Page
+// Dedicated Comparison Page (aligned with Zanders Listing Page design)
 .compare-page {
     min-height: 60vh;
+    padding-top: 12px !important;
+
+    .compare-page-breadcrumb {
+        margin-bottom: 6px;
+
+        ol.breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 2px;
+            background: transparent;
+
+            .breadcrumb-item {
+                display: inline-flex;
+                align-items: center;
+                font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+                font-size: 13px;
+                line-height: 1.4;
+                color: #777777;
+
+                + .breadcrumb-item::before {
+                    content: '/';
+                    padding: 0 6px;
+                    color: #999999;
+                    font-weight: 400;
+                    margin-top: -1px;
+                }
+
+                a.breadcrumb-link {
+                    color: #222222;
+                    text-decoration: none;
+                    transition: color 0.15s ease;
+
+                    &:hover {
+                        color: #991020;
+                    }
+                }
+
+                &.is-active,
+                &.is-active .breadcrumb-title {
+                    color: #991020;
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+
+    .compare-page-header {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #000000;
+
+        .compare-page-title {
+            font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #000000;
+            text-transform: uppercase;
+            margin: 0 0 6px;
+            letter-spacing: 0.2px;
+
+            @media (max-width: 767.98px) {
+                font-size: 22px;
+            }
+        }
+
+        .compare-page-subtitle {
+            font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 14px;
+            color: #555555;
+        }
+    }
 }
 
 .compare-table-wrapper {
     background-color: #FFFFFF;
-    border: 1px solid #EAEAEA;
-    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    border-radius: 0;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
@@ -181,7 +257,7 @@ body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:n
 
     th, td {
         padding: 16px 20px;
-        border-color: #ECECEC;
+        border-color: #e5e5e5;
         vertical-align: middle;
     }
 
@@ -189,14 +265,61 @@ body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:n
         min-width: 220px;
         width: 220px;
         background-color: #FAFAFA;
-        border-right: 2px solid #E2E2E2;
+        border-right: 1px solid #d5d5d5;
+    }
+
+    .compare-header-actions {
+        .compare-count-badge {
+            display: inline-block;
+            background-color: #292d32;
+            color: #ffffff;
+            font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 2px;
+        }
+
+        .form-check-label {
+            font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 14px;
+            color: #222222;
+            cursor: pointer;
+        }
+
+        .compare-clear-all-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 120px;
+            min-height: 34px;
+            padding: 6px 16px;
+            font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #991020;
+            background-color: #ffffff;
+            border: 1px solid #991020;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+
+            &:hover {
+                background-color: #991020;
+                border-color: #991020;
+                color: #ffffff;
+            }
+        }
     }
 
     .compare-col-product {
         min-width: 250px;
         width: calc((100% - 220px) / 4);
         max-width: 320px;
-        border-right: 1px solid #ECECEC;
+        border-right: 1px solid #e5e5e5;
     }
 
     .compare-product-img-wrap {
@@ -213,21 +336,83 @@ body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:n
     }
 
     .compare-product-title {
-        font-size: 15px;
+        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
         line-height: 20px;
         min-height: 40px;
+        text-transform: uppercase;
+        color: #000000;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
 
-        a:hover {
-            color: #991020 !important;
+        a {
+            color: #000000 !important;
+            transition: color 0.15s ease;
+
+            &:hover {
+                color: #991020 !important;
+            }
+        }
+    }
+
+    .compare-price-val {
+        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #991020;
+    }
+
+    .compare-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        min-width: 148px;
+        max-width: 210px;
+        min-height: 36px;
+        padding: 8px 20px;
+        border-radius: 2px;
+        font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: 0.2px;
+        transition: all 0.15s ease;
+    }
+
+    .compare-add-to-cart-btn {
+        background-color: #991020;
+        border: 1px solid #991020;
+        color: #ffffff;
+
+        &:hover,
+        &:focus {
+            background-color: #7d0d1a;
+            border-color: #7d0d1a;
+            color: #ffffff;
+        }
+    }
+
+    .compare-view-details-btn {
+        background-color: #ffffff;
+        border: 1px solid #292d32;
+        color: #292d32;
+
+        &:hover,
+        &:focus {
+            background-color: #292d32;
+            border-color: #292d32;
+            color: #ffffff;
         }
     }
 
     .compare-remove-btn {
-        opacity: 0.6;
+        opacity: 0.65;
         transition: opacity 0.15s ease;
 
         &:hover {
@@ -237,18 +422,25 @@ body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:n
 
     .compare-section-header td {
         background-color: #F4F4F4;
-        color: #333333;
+        color: #000000;
+        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
         font-size: 13px;
-        letter-spacing: 0.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
     }
 
     .compare-label-cell {
         background-color: #FAFAFA;
-        border-right: 2px solid #E2E2E2;
+        border-right: 1px solid #d5d5d5;
+        font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
         font-size: 14px;
+        font-weight: 600;
+        color: #222222;
     }
 
     .compare-val-cell {
+        font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
         font-size: 14px;
         color: #222222;
     }

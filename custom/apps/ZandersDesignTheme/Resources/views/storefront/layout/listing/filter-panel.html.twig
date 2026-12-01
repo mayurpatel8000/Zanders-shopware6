@@ -37,7 +37,9 @@
     </div>
 
     {# Active filters container placed at the TOP under SHOPPING OPTIONS #}
-    <div class="filter-panel-active-container d-flex flex-wrap gap-2">
+    <div class="filter-panel-active-section">
+        <div class="filter-panel-active-heading">CURRENTLY SHOPPING BY:</div>
+        <div class="filter-panel-active-container"></div>
     </div>
 
     <div class="filter-panel-items-container" role="list">
@@ -69,45 +71,34 @@
                 {% endif %}
             {% endif %}
 
+            {% set categoryEntities = [] %}
             {% if categoryOptions and categoryOptions|length > 0 %}
+                {% for item in categoryOptions %}
+                    {% set catEntity = item.category ? item.category : item %}
+                    {% if catEntity.active and not catEntity.visible is same as(false) %}
+                        {% set categoryEntities = categoryEntities|merge([catEntity]) %}
+                    {% endif %}
+                {% endfor %}
+            {% elseif listing.aggregations.get('categories') and not listing.aggregations.get('categories').entities is empty %}
+                {% for catEntity in listing.aggregations.get('categories').entities %}
+                    {% if catEntity.id != activeId and catEntity.active and not catEntity.visible is same as(false) %}
+                        {% set categoryEntities = categoryEntities|merge([catEntity]) %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+            {% if categoryEntities|length > 0 %}
                 {% set catSnippet = 'zanders.listing.filterCategory'|trans %}
                 {% set catTitle = (catSnippet != 'zanders.listing.filterCategory') ? catSnippet : 'CATEGORY' %}
+                {% set categoryEntitiesSorted = categoryEntities|sort((a, b) => a.translated.name|lower <=> b.translated.name|lower) %}
 
-                <div class="filter-panel-item filter-category-item d-grid" role="listitem">
-                    <button class="filter-panel-item-toggle btn collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#filter-category-collapse"
-                            aria-expanded="false"
-                            aria-controls="filter-category-collapse">
-                        <span class="filter-category-title">{{ catTitle }}</span>
-                        <span class="icon icon-filter-panel-item-toggle" aria-hidden="true">
-                            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M13.5101 15.1999L15.4801 13.2299L18.6901 10.0199C19.3601 9.33993 18.8801 8.17993L11.6901 8.17993L6.08007 8.17993C5.12007 8.17993 4.64007 9.33993 5.32007 10.0199L10.5001 15.1999C11.3201 16.0299 12.6801 16.0299 13.5101 15.1999Z" fill="#292D32"/>
-                            </svg>
-                        </span>
-                    </button>
-                    <div class="filter-panel-item-dropdown collapse" id="filter-category-collapse">
-                        <ul class="filter-category-list">
-                            {% for item in categoryOptions %}
-                                {% set catEntity = item.category ? item.category : item %}
-                                {% if catEntity.active and not catEntity.visible is same as(false) %}
-                                    <li class="filter-category-list-item">
-                                        <a href="{{ seoUrl('frontend.navigation.page', { navigationId: catEntity.id }) }}"
-                                           class="filter-category-link{% if catEntity.id == activeId %} is-active{% endif %}">
-                                            <span class="filter-category-checkbox{% if catEntity.id == activeId %} is-checked{% endif %}" aria-hidden="true"></span>
-                                            <span class="filter-category-name">{{ catEntity.translated.name }}</span>
-                                            {% set catCount = catEntity.productCount ?? catEntity.extensions.productCount ?? (catEntity.childCount > 0 ? catEntity.childCount : null) %}
-                                            {% if catCount is not null %}
-                                                <span class="filter-category-count">({{ catCount }})</span>
-                                            {% endif %}
-                                        </a>
-                                    </li>
-                                {% endif %}
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
+                {% sw_include '@Storefront/storefront/component/listing/filter/filter-multi-select.html.twig' with {
+                    elements: categoryEntitiesSorted,
+                    sidebar: true,
+                    name: 'categories',
+                    displayName: catTitle,
+                    ariaLabel: catTitle
+                } %}
             {% endif %}
 
             {{ parent() }}

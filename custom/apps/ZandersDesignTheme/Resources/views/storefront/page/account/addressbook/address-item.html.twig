@@ -3,7 +3,7 @@
 {% block address_item_badge_content %}
     {% if defaultShipping or defaultBilling %}
         {% block address_item_badge %}
-            <div class="mt-auto d-flex flex-wrap justify-content-end gap-2">
+            <div class="mt-auto d-flex flex-wrap justify-content-start gap-2 address-item-badges-row">
                 {% if defaultShipping %}
                     <span class="address-item-default-badge address-badge-shipping">
                         {{ 'account.addressesTitleDefaultShippingAddress'|trans|sw_sanitize }}

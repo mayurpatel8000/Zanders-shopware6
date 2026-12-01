@@ -1,0 +1,74 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-form.html.twig' %}
+
+{% block element_form %}
+    {% if element.config.type.value is same as('contact') %}
+        {% set config = element.fieldConfig.elements %}
+        {% set formViolations = app.request.get('errors') %}
+
+        <div class="cms-element-{{ element.type }} zanders-contact-page">
+            <div class="zanders-contact-page-title">
+                <h1>
+                    <span>{{ page.header.navigation.active.translated.name ?: 'Contact Us' }}</span>
+                </h1>
+            </div>
+
+            <div class="zanders-contact-columns">
+                <div class="zanders-contact-form-box">
+                    <div class="zanders-contact-box-header text-center">
+                        <h2 class="zanders-contact-heading-dark">
+                            <span>Write Us</span>
+                        </h2>
+                        <p class="zanders-contact-subtitle">
+                            Jot us a note and we’ll get back to you as quickly as possible.
+                        </p>
+                    </div>
+
+                    {% block element_form_contact_form_form %}
+                        {% sw_include '@Storefront/storefront/element/cms-element-form/form-types/contact-form.html.twig' with {
+                            action: 'frontend.form.contact.send',
+                            submitText: 'contact.formSubmit'
+                        } %}
+                    {% endblock %}
+                </div>
+
+                <div class="zanders-contact-details-box">
+                    <div class="zanders-contact-box-header text-center">
+                        <h2 class="zanders-contact-heading-red">
+                            <span>Contact Details</span>
+                        </h2>
+                    </div>
+
+                    <h3 class="zanders-contact-company">Zanders Sporting Goods</h3>
+
+                    <address class="zanders-contact-address">
+                        801 Bradbury Lane<br>
+                        Sparta<br>
+                        62286
+                    </address>
+
+                    <ul class="zanders-contact-details-list">
+                        <li>
+                            <span class="zanders-contact-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </span>
+                            <a href="tel:8008514373">800-851-4373</a>
+                        </li>
+                        <li>
+                            <span class="zanders-contact-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                </svg>
+                            </span>
+                            <a href="mailto:sales-support@gzanders.com">sales-support@gzanders.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

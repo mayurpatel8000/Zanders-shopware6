@@ -7,9 +7,28 @@ $roboto-font-stack: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Seg
 $zanders-red: #991020;
 $zanders-red-hover: #7f0d1b;
 
+.is-active-route-frontend-navigation-page {
+    .container-main {
+        padding-top: 0;
+    }   
+
+    .cms-section-default {
+        padding-top: 16px;
+
+        @include media-breakpoint-down(md) {
+            padding-top: 12px;
+        }
+    }
+
+    .cms-block-image-text:not(:has(img)):not(:has(.cms-element-text *)) {
+        display: none;
+    }
+}
+
 // -----------------------------------------------------------------------------
 // Listing Page Columns Layout (Main Listing + Right Additional Sidebar)
 // -----------------------------------------------------------------------------
+.cms-block-sidebar-filter,
 .cms-block-product-listing {
     .cms-block-container {
         padding-top: 0 !important;
@@ -195,6 +214,16 @@ body:has(.zanders-listing-columns-layout) {
         // Pagination Wrap
         .zanders-toolbar-pagination-wrap {
             margin: 0;
+            display: flex;
+            justify-content: center;
+
+            &:not(:has(*)) {
+                display: none;
+            }
+
+            @include media-breakpoint-up(md) {
+                order: 2;
+            }
 
             @include media-breakpoint-down(md) {
                 order: 3;
@@ -289,6 +318,11 @@ body:has(.zanders-listing-columns-layout) {
             display: flex;
             align-items: center;
             margin: 0;
+            order: 2;
+
+            @include media-breakpoint-up(md) {
+                order: 3;
+            }
 
             .label {
                 font-family: $roboto-font-stack;
@@ -376,8 +410,8 @@ body:has(.zanders-listing-columns-layout) {
                 transition: color 0.15s ease;
 
                 svg {
-                    width: 18px;
-                    height: 18px;
+                    min-width: 18px;
+                    min-height: 18px;
                 }
 
                 span,

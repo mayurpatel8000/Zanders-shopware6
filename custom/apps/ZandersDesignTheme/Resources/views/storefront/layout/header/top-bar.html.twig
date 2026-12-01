@@ -20,7 +20,7 @@
     <div class="container">
         <div class="top-bar-inner d-flex align-items-center justify-content-between w-100">
             {% block layout_header_top_bar_left %}
-            <div class="top-bar-left d-flex align-items-center gap-6">
+            <div class="top-bar-left d-flex align-items-center">
                 {% block layout_header_top_bar_phone %}
                 <a href="tel:{{ lblPhone|striptags }}" class="top-bar-item top-bar-phone" title="{{ lblPhoneTitle|striptags }}">
                     {% block layout_header_top_bar_phone_icon %}

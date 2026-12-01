@@ -11,6 +11,20 @@
     font-size: 16px;
     line-height: 19px;
 
+    .top-bar-inner {
+        gap: 16px;
+    }
+
+    .top-bar-left {
+        gap: 32px;
+        min-width: 0;
+    }
+
+    .top-bar-right {
+        gap: 20px;
+        flex-shrink: 0;
+    }
+
     // Common item styles
     .top-bar-item {
         display: inline-flex;
@@ -33,10 +47,6 @@
         }
     }
 
-    .top-bar-phone {
-        min-width: 216px;
-    }
-
     // Icon circle wrapper (matching the circular badge from the reference design)
     .top-bar-icon-wrap {
         display: inline-flex;
@@ -49,7 +59,7 @@
         border: 1px solid #fff;
         color: #ffffff;
         padding: 8px;
-        margin-right: 16px;
+        margin-right: 14px;
 
         svg,
         .top-bar-icon {
@@ -97,7 +107,7 @@
                 transition: opacity 0.15s ease-in-out;
                 color: #ffffff;
                 font-weight: 400;
-                margin-right: 24px;
+                margin-right: 0;
 
                 &:hover,
                 &:focus,
@@ -146,9 +156,11 @@
 
     // Welcome message (shown when not logged in)
     .top-bar-welcome {
-
         white-space: nowrap;
-        margin-right: 0.5rem;
+        margin-right: 0;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     // Login item (shown when not logged in)
@@ -164,8 +176,16 @@
         font-size: 14px;
         line-height: 18px;
 
-        .top-bar-phone {
-            min-width: auto;
+        .top-bar-left {
+            gap: 20px;
+        }
+
+        .top-bar-right {
+            gap: 14px;
+        }
+
+        .top-bar-welcome {
+            max-width: 240px;
         }
 
         .top-bar-icon-wrap {
@@ -179,10 +199,6 @@
                 width: 18px;
                 height: 18px;
             }
-        }
-
-        .top-bar-account .account-menu .account-menu-btn.top-bar-btn {
-            margin-right: 16px;
         }
     }
 
@@ -198,11 +214,12 @@
         .top-bar-left {
             gap: 14px;
             flex-wrap: nowrap;
+            flex: 1 1 auto;
             min-width: 0;
         }
 
         .top-bar-right {
-            gap: 10px;
+            gap: 12px;
             flex-shrink: 0;
         }
 
@@ -236,7 +253,6 @@
         }
 
         .top-bar-account .account-menu .account-menu-btn.top-bar-btn {
-            margin-right: 10px;
             font-size: 12px;
         }
 
@@ -247,51 +263,49 @@
         }
     }
 
+    @include media-breakpoint-down(md) {
+        .top-bar-hours {
+            display: none;
+        }
+    }
+
     @include media-breakpoint-down(sm) {
         padding: 6px 0;
-        font-size: clamp(9px, 2.7vw, 11px);
+        font-size: 11px;
         line-height: 14px;
 
         .top-bar-inner {
-            gap: clamp(4px, 1.5vw, 8px);
+            gap: 8px;
         }
 
         .top-bar-left {
-            gap: clamp(5px, 2.2vw, 10px);
+            gap: 8px;
             overflow: hidden;
         }
 
         .top-bar-right {
-            gap: 6px;
+            gap: 10px;
         }
 
         .top-bar-icon-wrap {
-            margin-right: clamp(3px, 1vw, 5px);
+            margin-right: 4px;
 
             svg,
             .top-bar-icon {
-                width: clamp(10px, 3.1vw, 13px);
-                height: clamp(10px, 3.1vw, 13px);
+                width: 13px;
+                height: 13px;
             }
         }
 
-        .top-bar-phone .top-bar-phone-text {
-            font-size: clamp(9px, 2.7vw, 11px);
+        .top-bar-phone .top-bar-phone-text,
+        .top-bar-account .account-menu .account-menu-btn.top-bar-btn,
+        .top-bar-logout .top-bar-text,
+        .top-bar-login .top-bar-text {
+            font-size: 11px;
         }
 
-        .top-bar-hours .top-bar-hours-text {
-            font-size: clamp(9px, 2.7vw, 11px);
-            gap: clamp(2px, 0.8vw, 4px);
-        }
-        .top-bar-hours .top-bar-hours-days,
-        .top-bar-hours .top-bar-hours-time {
-            font-size: clamp(9px, 2.7vw, 11px);
-        }
-
-        .top-bar-account .account-menu .account-menu-btn.top-bar-btn {
-            margin-right: 6px;
-
-            .top-bar-text {
+        @media (max-width: 359.98px) {
+            .top-bar-account .account-menu .account-menu-btn.top-bar-btn .top-bar-text {
                 display: none;
             }
         }

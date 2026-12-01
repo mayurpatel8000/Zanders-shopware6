@@ -322,7 +322,11 @@
                     </button>
 
                     <a href="{{ detailUrl }}" class="qv-view-detail-link">
-                        {{ 'listing.boxProductDetails'|trans|default('View Full Details') }} &rarr;
+                        <span>{{ 'listing.boxProductDetails'|trans|default('View Full Details') }}</span>
+                        <svg class="qv-detail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+                        </svg>
                     </a>
                 </div>
             </div>

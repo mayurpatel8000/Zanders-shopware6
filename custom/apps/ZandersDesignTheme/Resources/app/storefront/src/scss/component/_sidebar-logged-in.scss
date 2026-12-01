@@ -67,8 +67,9 @@ $charcoal-black: #343434;
                     flex: 1;
                     min-width: 0;
                     font-family: $roboto-font-stack;
-                    font-size: 12px;
-                    font-weight: 500;
+                    font-size: 14px;
+                    font-weight: 400;
+                    line-height: 1.4;
                     color: $charcoal-black;
                     text-transform: uppercase;
                     text-decoration: none;
@@ -112,8 +113,8 @@ $charcoal-black: #343434;
 
             .zanders-sidebar-compare-clear {
                 font-family: $roboto-font-stack;
-                font-size: 12px;
-                font-weight: 600;
+                font-size: 14px;
+                font-weight: 500;
                 color: $zanders-red;
                 text-transform: uppercase;
                 text-decoration: none;
@@ -133,11 +134,11 @@ $charcoal-black: #343434;
                 border-radius: 0;
                 color: #ffffff;
                 font-family: $roboto-font-stack;
-                font-size: 12px;
-                font-weight: 600;
+                font-size: 14px;
+                font-weight: 500 !important;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
-                padding: 7px 18px;
+                padding: 8px 18px;
                 line-height: 1.4;
                 transition: background-color 0.15s ease, border-color 0.15s ease;
 
@@ -167,11 +168,12 @@ $charcoal-black: #343434;
         background-color: $charcoal-black; // bg-jet #343434
         color: #ffffff;
         font-family: $roboto-font-stack;
-        font-size: 13px;
+        font-size: 16px;
         font-weight: 500;
+        line-height: 20px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        padding: 11px 16px;
+        padding: 12px 16px;
         border-radius: 0;
         border: none;
         box-shadow: none;
@@ -179,7 +181,7 @@ $charcoal-black: #343434;
         transition: background-color 0.2s ease, color 0.2s ease;
 
         @include media-breakpoint-down(md) {
-            font-size: 12px;
+            font-size: 14px;
             padding: 10px 14px;
         }
 

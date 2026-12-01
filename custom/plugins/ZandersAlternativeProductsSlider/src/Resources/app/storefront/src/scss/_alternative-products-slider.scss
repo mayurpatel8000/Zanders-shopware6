@@ -120,174 +120,23 @@ $zanders-text-muted: #6B7280;
         display: flex;
         gap: 20px;
         transition: transform 0.3s ease;
-        padding-bottom: 4px;
+        padding: 6px 4px 16px;
     }
 
-    // 4. Product Cards
+    // 4. Product Cards (Styled via theme .product-box component)
     .z-alt-slider-card-col {
         flex: 0 0 calc(25% - 15px);
         min-width: calc(25% - 15px);
         box-sizing: border-box;
+        display: flex;
         transition: opacity 0.3s ease, transform 0.3s ease;
+
+        > .product-box {
+            width: 100%;
+        }
 
         &.is-hidden-stock {
             display: none !important;
-        }
-    }
-
-    .z-alt-product-card {
-        background: #FFFFFF;
-        border: 1px solid $zanders-border-grey;
-        padding: 22px 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-        min-height: 420px;
-        transition: box-shadow 0.2s ease, border-color 0.2s ease;
-
-        &:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            border-color: #D1D5DB;
-        }
-
-        .z-card-img-wrap {
-            height: 140px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-
-            .z-card-img-link {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                height: 100%;
-            }
-
-            .z-card-img {
-                max-height: 130px;
-                max-width: 100%;
-                object-fit: contain;
-                transition: transform 0.25s ease;
-
-                &:hover {
-                    transform: scale(1.04);
-                }
-            }
-
-            .z-card-placeholder-img {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                height: 100%;
-            }
-        }
-
-        .z-card-title-wrap {
-            min-height: 52px;
-            margin-bottom: 12px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-
-            .z-card-title-link {
-                font-size: 13.5px;
-                font-weight: 700;
-                color: $zanders-text-dark;
-                text-transform: uppercase;
-                line-height: 1.35;
-                text-decoration: none;
-                transition: color 0.2s ease;
-
-                &:hover {
-                    color: $zanders-red;
-                }
-            }
-        }
-
-        .z-card-meta-wrap {
-            font-size: 12px;
-            color: $zanders-text-muted;
-            margin-bottom: 14px;
-            line-height: 1.5;
-
-            .z-meta-line {
-                margin-bottom: 2px;
-
-                span {
-                    color: $zanders-text-dark;
-                    font-weight: 600;
-                }
-            }
-        }
-
-        .z-card-price-wrap {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 16px;
-
-            .z-card-price {
-                font-size: 16px;
-                font-weight: 700;
-                color: $zanders-red;
-            }
-
-            .z-card-msrp {
-                font-size: 12px;
-                color: $zanders-text-muted;
-                font-weight: 500;
-            }
-        }
-
-        .z-card-actions-wrap {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-
-            .z-btn-add-to-cart {
-                background-color: $zanders-red;
-                color: #FFFFFF;
-                font-size: 13px;
-                font-weight: 700;
-                padding: 10px 14px;
-                border-radius: 0;
-                border: none;
-                text-decoration: none;
-                letter-spacing: 0.5px;
-                text-transform: uppercase;
-                transition: background-color 0.2s ease;
-
-                &:hover {
-                    background-color: $zanders-red-hover;
-                    color: #FFFFFF;
-                }
-            }
-
-            .z-btn-compare {
-                width: 42px;
-                height: 42px;
-                border: 1px solid #D1D5DB;
-                background-color: #FFFFFF;
-                color: #4B5563;
-                border-radius: 0;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                padding: 0;
-                transition: all 0.2s ease;
-                flex-shrink: 0;
-
-                &:hover {
-                    border-color: $zanders-red;
-                    color: $zanders-red;
-                    background-color: #FFF;
-                }
-            }
         }
     }
 

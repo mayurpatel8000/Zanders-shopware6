@@ -58,6 +58,34 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             min-width: 0;
         }
     }
+    // Search Results Page: 280px left sidebar + main listing beside it
+    .cms-page.search-page:has(.cms-element-sidebar-filter):has(.cms-element-product-listing-wrapper) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+
+        .cms-element-sidebar-filter {
+            width: 280px;
+            min-width: 280px;
+            max-width: 280px;
+            margin-right: 24px;
+            align-self: flex-start;
+        }
+
+        .cms-element-product-listing-wrapper {
+            flex: 1;
+            min-width: 0;
+            width: calc(100% - 304px);
+        }
+    }
+}
+
+.cms-page.search-page {
+    padding-top: 8px;
+
+    > .search-headline {
+        display: none;
+    }
 }
 
 // Outer CMS Element
@@ -354,6 +382,9 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                 svg {
                     width: 24px;
                     height: 24px;
+                    display: block;
+                    top: 0 !important;
+                    transform: none !important;
                     transition: transform 0.3s ease;
 
                     @include media-breakpoint-down(md) {
@@ -376,7 +407,7 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
 
                 .icon-filter-panel-item-toggle,
                 .icon {
-                    transform: none; // Points DOWN ▼
+                    transform: rotate(0deg); // Points DOWN ▼
 
                     .chevron-icon path,
                     svg path {
@@ -874,75 +905,129 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
     }
 
     // ==========================================================================
-    // 10. ACTIVE FILTER CHIPS & CLEAR ALL
+    // 10. ACTIVE FILTER LIST ("CURRENTLY SHOPPING BY:") & CLEAR ALL
     // ==========================================================================
+
+    .filter-panel-active-section {
+        display: none;
+        width: 100%;
+
+        &:has(.filter-active) {
+            display: block;
+        }
+    }
+
+    .filter-panel-active-heading {
+        padding: 14px 16px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #000000;
+        font-family: $roboto-font-stack;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.3;
+        text-transform: uppercase;
+        color: #000000;
+    }
 
     .filter-panel-active-container {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
-        padding: 12px 16px;
-        background-color: #ffffff;
-        border-bottom: 1px solid $charcoal-black;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+        border-bottom: 1px solid #000000;
 
-        &:empty {
+        &:not(:has(*)) {
             display: none !important;
             padding: 0;
             border: none;
         }
 
         .filter-active {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            font-size: 12px;
-            font-weight: 500;
-            color: $zanders-red;
-            background-color: #ffffff;
-            border: 1px solid $zanders-red;
-            border-radius: 2px;
-            padding: 4px 8px;
+            justify-content: flex-start;
+            width: 100%;
+            text-align: left;
+            font-family: $roboto-font-stack;
+            font-size: 14px;
+            font-weight: 400;
+            color: #222222;
+            background-color: #f5f5f5;
+            border: none;
+            border-bottom: 1px solid #d5d5d5;
+            border-radius: 0;
+            padding: 12px 16px;
+            margin: 0;
             line-height: 1.4;
-            transition: all 0.15s ease;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
 
+            .filter-active-group {
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #000000;
+                margin-right: 6px;
+                flex-shrink: 0;
+            }
+
+            .filter-active-preview {
+                margin-right: 6px;
+                flex-shrink: 0;
+            }
+
+            > span:last-child,
             .icon {
-                margin-left: 6px;
-                color: $zanders-red;
+                margin-left: auto !important;
+                padding-left: 12px;
+                color: #222222;
+                font-size: 20px;
+                font-weight: 400;
+                line-height: 1;
+                flex-shrink: 0;
 
                 svg {
-                    width: 10px;
-                    height: 10px;
-                    fill: $zanders-red;
+                    width: 12px;
+                    height: 12px;
+                    fill: #222222;
                 }
             }
 
             &:hover {
-                background-color: $zanders-red;
-                color: #ffffff;
+                background-color: #ebebeb;
+                color: #000000;
 
+                > span:last-child,
                 .icon,
                 .icon svg {
-                    color: #ffffff;
-                    fill: #ffffff;
+                    color: #000000;
+                    fill: #000000;
                 }
             }
         }
 
         .filter-reset-all {
-            display: inline-block;
-            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+            font-family: $roboto-font-stack;
+            font-size: 14px;
             font-weight: 600;
             color: $zanders-red;
             text-decoration: underline;
-            background: none;
+            background-color: #f5f5f5;
             border: none;
-            padding: 4px 6px;
+            border-radius: 0;
+            padding: 12px 16px;
+            margin: 0;
             cursor: pointer;
-            transition: color 0.15s ease;
-            margin-left: auto;
+            transition: color 0.15s ease, background-color 0.15s ease;
 
             &:hover {
                 color: $zanders-red-hover;
+                background-color: #ebebeb;
             }
         }
     }

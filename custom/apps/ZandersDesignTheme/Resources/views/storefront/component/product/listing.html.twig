@@ -36,6 +36,11 @@
                                     <meta itemprop="position" content="{{ loop.index + 1 }}">
                                 </li>
                             {% endfor %}
+                        {% elseif page.searchTerm is defined and page.searchTerm %}
+                            <li class="breadcrumb-item is-active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <span class="breadcrumb-title" itemprop="name">Search</span>
+                                <meta itemprop="position" content="2">
+                            </li>
                         {% elseif page.header.navigation.active.translated.name or page.category.translated.name %}
                             {% set catName = page.header.navigation.active.translated.name ?: page.category.translated.name %}
                             <li class="breadcrumb-item is-active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
@@ -48,7 +53,11 @@
 
                 <div class="zanders-category-heading">
                     <h1 class="zanders-category-title">
-                        {{ page.header.navigation.active.translated.name ?: (page.category.translated.name ?: 'Catalog') }}
+                        {% if page.searchTerm is defined and page.searchTerm %}
+                            Search results for: '{{ page.searchTerm }}'
+                        {% else %}
+                            {{ page.header.navigation.active.translated.name ?: (page.category.translated.name ?: 'Catalog') }}
+                        {% endif %}
                     </h1>
                 </div>
             </div>

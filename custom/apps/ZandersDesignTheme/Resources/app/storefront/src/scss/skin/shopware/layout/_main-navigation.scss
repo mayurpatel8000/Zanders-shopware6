@@ -1,5 +1,7 @@
 .main-navigation-menu {
     padding: 0;
+    --bs-navbar-active-color: #ffffff;
+    --bs-navbar-hover-color: #ffffff;
 
     .dropdown-toggle {
         background-color: #6D6D6D;
@@ -66,6 +68,13 @@
             left: 0;
             background-color: transparent;
             transition: all 0.3s;
+        }
+
+        &.active,
+        &.show,
+        &:hover,
+        &:focus {
+            color: #ffffff;
         }
 
         &:hover {
