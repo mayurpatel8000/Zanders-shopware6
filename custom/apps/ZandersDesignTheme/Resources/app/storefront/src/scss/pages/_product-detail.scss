@@ -6,6 +6,10 @@
         padding-top: 0;
     }
 
+    .zanders-breadcrumb-nav {
+        margin-bottom: 0;
+    }
+
     // Hide default full-width heading block because title is in right column (Buy Box)
     .cms-block-product-heading {
         display: none !important;
@@ -52,15 +56,19 @@
         padding-right: 0;
     }
 
+    .cms-breadcrumb {
+        margin-bottom: 0;
+    }
+
     // On Desktop (>= 1024px), offset breadcrumb and gallery/buybox beside the open Catalog menu (280px)
     // Note: .cms-block-gallery-buybox is inside .cms-section-default.boxed (which already has 14px left padding)
     @include media-breakpoint-up(lg) {
         .cms-breadcrumb {
-            padding-left: 300px;
+            padding-left: 320px;
         }
 
         .cms-block-gallery-buybox {
-            padding-left: 286px;
+            padding-left: 300px;
             .cms-block-container {
                 .cms-block-container-row {
                     margin-left: 0 !important;
@@ -142,6 +150,7 @@
     }
 
     .zanders-pdp-gallery-col {
+        position: relative;
         padding: 0;
         width: 100%;
         max-width: 100%;
@@ -161,7 +170,93 @@
 }
 
 // Media Gallery (Left Column)
+.gallery-slider-thumbnails-container.is-underneath {
+    .tns-inner {
+        margin: 0 !important;
+    }
+} 
 .zanders-pdp-gallery-col {
+    position: relative;
+
+    .zanders-pdp-gallery-actions {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        @include media-breakpoint-down(md) {
+            top: 12px;
+            right: 12px;
+            gap: 8px;
+        }
+    }
+
+    .zanders-pdp-gallery-action-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: #F9FAFB;
+        border: 1px solid #F3F4F6;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        color: #4b5563;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+        line-height: 1;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+
+        @include media-breakpoint-down(md) {
+            width: 38px;
+            height: 38px;
+        }
+
+        svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            pointer-events: none;
+        }
+
+        svg.icon-heart-fill {
+            fill: $zanders-red;
+            stroke: $zanders-red;
+        }
+
+        .icon-wishlist-added {
+            display: none;
+        }
+
+        .icon-wishlist-not-added {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &.product-wishlist-added {
+            .icon-wishlist-added {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .icon-wishlist-not-added {
+                display: none;
+            }
+        }
+
+        &:hover {
+            background-color: rgba(153, 16, 32, 0.08);
+            border-color: rgba(153, 16, 32, 0.25);
+            color: $zanders-red;
+        }
+    }
+
     .cms-element-image-gallery {
         width: 100%;
 
@@ -174,81 +269,184 @@
             padding: 0;
             width: 100%;
             max-width: 100%;
-        }
 
-        .base-slider {
-            width: 100%;
-            display: block;
-        }
-
-        .gallery-slider-single-image,
-        .gallery-slider-item-container {
-            background-color: #ffffff;
-            border: 1px solid #E5E7EB;
-            padding: 24px;
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            min-height: 440px;
-            width: 100% !important;
-            box-sizing: border-box;
-
-            @include media-breakpoint-between(lg, xl) {
-                padding: 16px;
-                min-height: 360px;
-            }
-
-            @include media-breakpoint-down(md) {
-                padding: 12px;
-                min-height: 260px;
-            }
-
-            img.gallery-slider-image {
-                max-height: 480px;
-                width: auto;
-                max-width: 100%;
-                height: auto;
-                object-fit: contain;
+            .base-slider,
+            .gallery-slider {
+                width: 100%;
                 display: block;
-                margin: 0 auto;
+            }
+
+            .gallery-slider-controls,
+            .tns-nav,
+            .base-slider-dots {
+                display: none !important;
+            }
+
+            .gallery-slider,
+            .gallery-slider-single-image {
+                background-color: #ffffff;
+                border: 1px solid #E5E7EB;
+                box-sizing: border-box;
+            }
+
+            .gallery-slider-single-image,
+            .gallery-slider-item {
+                background-color: #ffffff;
+                border: 0;
+                padding: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: auto !important;
+                min-height: 430px;
+                box-sizing: border-box;
+
+                @include media-breakpoint-between(lg, xl) {
+                    padding: 20px;
+                    min-height: 360px;
+                }
 
                 @include media-breakpoint-down(md) {
-                    max-height: 300px;
+                    padding: 16px;
+                    min-height: 260px;
+                }
+
+                &.is-cover,
+                &.is-contain {
+                    height: auto !important;
+
+                    .gallery-slider-image {
+                        position: static !important;
+                        inset: auto !important;
+                        width: auto !important;
+                        max-width: 100% !important;
+                        height: auto !important;
+                        max-height: 420px !important;
+                        object-fit: contain !important;
+                        display: block;
+                        margin: 0 auto;
+
+                        @include media-breakpoint-down(md) {
+                            max-height: 280px !important;
+                        }
+                    }
+                }
+
+                img.gallery-slider-image {
+                    position: static !important;
+                    inset: auto !important;
+                    max-height: 420px !important;
+                    width: auto !important;
+                    max-width: 100% !important;
+                    height: auto !important;
+                    object-fit: contain !important;
+                    display: block;
+                    margin: 0 auto;
+
+                    @include media-breakpoint-down(md) {
+                        max-height: 280px !important;
+                    }
                 }
             }
         }
 
-        // Thumbnails Strip
+        // Thumbnails Strip (2 per row grid matching live site)
         .gallery-slider-thumbnails-col {
-            margin-top: 16px;
+            margin-top: 20px;
             padding: 0;
             width: 100%;
-        }
-
-        .gallery-slider-thumbnails-item {
-            border: 1px solid #E5E7EB;
-            padding: 4px;
-            cursor: pointer;
-            transition: border-color 0.15s ease;
-            background: #ffffff;
-            width: 80px;
-            height: 80px;
 
             @include media-breakpoint-down(md) {
-                width: 60px;
-                height: 60px;
+                margin-top: 16px;
             }
 
-            &:hover,
-            &.is-nav-selected,
-            &.is-active {
-                border: 2px solid $zanders-red;
+            .gallery-slider-thumbnails-controls {
+                display: none !important;
             }
 
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
+            .gallery-slider-thumbnails-container {
+                .tns-outer,
+                .tns-ovh {
+                    overflow: visible !important;
+                    width: 100% !important;
+                }
+
+                .tns-outer {
+                    margin: 0 auto;
+                }
+            }
+
+            .gallery-slider-thumbnails,
+            .gallery-slider-thumbnails.is-underneath {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+                width: 100% !important;
+                transform: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+
+                @include media-breakpoint-between(lg, xl) {
+                    gap: 16px;
+                }
+
+                @include media-breakpoint-down(lg) {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+
+                @include media-breakpoint-down(md) {
+                    gap: 12px;
+                }
+            }
+
+            .gallery-slider-thumbnails-item {
+                border: 1px solid #E5E7EB;
+                padding: 16px !important;
+                cursor: pointer;
+                transition: border-color 0.15s ease;
+                background: #ffffff;
+                width: 100% !important;
+                min-width: 0 !important;
+                height: 190px;
+                margin: 0 !important;
+                box-sizing: border-box;
+
+                @include media-breakpoint-between(lg, xl) {
+                    height: 150px;
+                    padding: 12px !important;
+                }
+
+                @include media-breakpoint-down(md) {
+                    height: 110px;
+                    padding: 8px !important;
+                }
+
+                &:hover,
+                &.tns-nav-active,
+                &.is-nav-selected,
+                &.is-active {
+                    border-color: $zanders-red;
+                }
+
+                .gallery-slider-thumbnails-item-inner {
+                    border: 0 !important;
+                    border-radius: 0 !important;
+                    padding: 0 !important;
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    width: auto;
+                    height: auto;
+                    object-fit: contain;
+                }
             }
         }
     }
@@ -258,25 +456,24 @@
 .zanders-pdp-buybox {
     // 1. Product Title
     .zanders-pdp-title {
-        font-family: $font-family-base;
-        font-size: 24px;
+        font-size: 30px;
         line-height: 1.25;
-        font-weight: 800;
+        font-weight: 500;
         color: #111827;
         text-transform: uppercase;
         letter-spacing: -0.2px;
         margin: 0 0 10px 0;
 
         @include media-breakpoint-between(lg, xl) {
-            font-size: 20px;
+            font-size: 24px;
         }
 
         @include media-breakpoint-down(lg) {
-            font-size: 22px;
+            font-size: 24px;
         }
 
         @include media-breakpoint-down(md) {
-            font-size: 19px;
+            font-size: 20px;
         }
     }
 
@@ -288,12 +485,16 @@
         .zanders-pdp-meta-row {
             display: flex;
             align-items: center;
-            font-size: 14px;
-            line-height: 1.4;
+            font-size: 16px;
+            line-height: 1.45;
             margin-bottom: 4px;
 
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
+
             &.item-number-row {
-                font-weight: 700;
+                font-weight: 400;
                 color: #111827;
 
                 .zanders-pdp-meta-label {
@@ -309,7 +510,7 @@
                 margin-bottom: 12px;
 
                 .zanders-pdp-stock-val {
-                    font-weight: 800;
+                    font-weight: 500;
                     text-transform: uppercase;
                     letter-spacing: 0.3px;
 
@@ -336,33 +537,33 @@
         margin-bottom: 18px;
 
         .zanders-pdp-current-price {
-            font-size: 26px;
-            font-weight: 800;
+            font-size: 28px;
+            font-weight: 500;
             color: $zanders-red;
             line-height: 1;
 
             @include media-breakpoint-between(lg, xl) {
-                font-size: 22px;
+                font-size: 24px;
             }
 
             @include media-breakpoint-down(md) {
-                font-size: 22px;
+                font-size: 24px;
             }
         }
 
         .zanders-pdp-msrp-price {
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 18px;
+            font-weight: 400;
             color: $zanders-red;
             text-transform: uppercase;
             line-height: 1;
 
             @include media-breakpoint-between(lg, xl) {
-                font-size: 14px;
+                font-size: 15px;
             }
 
             @include media-breakpoint-down(md) {
-                font-size: 14px;
+                font-size: 15px;
             }
         }
     }
@@ -379,7 +580,7 @@
 
             .zanders-qty-label {
                 font-size: 15px;
-                font-weight: 600;
+                font-weight: 400;
                 color: #111827;
                 margin: 0;
             }
@@ -391,7 +592,7 @@
                 border-radius: 0;
                 text-align: center;
                 font-size: 16px;
-                font-weight: 600;
+                font-weight: 400;
                 color: #111827;
                 padding: 0 4px;
 
@@ -409,7 +610,7 @@
                 border: none !important;
                 color: #ffffff !important;
                 font-size: 14px;
-                font-weight: 700;
+                font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
                 border-radius: 0;
@@ -421,6 +622,19 @@
                 &:hover,
                 &:focus {
                     background-color: darken($zanders-red, 8%) !important;
+                }
+            }
+
+            .zanders-pdp-backorder-action {
+                flex: 1;
+                min-width: 0;
+
+                .zanders-back-order-btn {
+                    height: 46px;
+                    border-radius: 0 !important;
+                    font-size: 14px;
+                    font-weight: 600;
+                    letter-spacing: 0.5px;
                 }
             }
         }
@@ -437,20 +651,36 @@
         }
 
         .zanders-pdp-card-title {
-            font-size: 13px;
-            font-weight: 800;
+            font-size: 18px;
+            font-weight: 600;
             color: #111827;
             text-transform: uppercase;
             letter-spacing: 0.3px;
             margin-bottom: 10px;
+
+            @include media-breakpoint-down(xl) {
+                font-size: 16px;
+            }
+
+            @include media-breakpoint-down(md) {
+                font-size: 15px;
+            }
         }
 
         .zanders-pdp-card-content {
-            font-size: 13.5px;
-            line-height: 1.55;
+            font-size: 16px;
+            line-height: 1.6;
             color: #374151;
             overflow-wrap: anywhere;
             word-break: break-word;
+
+            @include media-breakpoint-down(xl) {
+                font-size: 15px;
+            }
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+            }
 
             p {
                 margin-bottom: 8px;
@@ -467,9 +697,17 @@
 
                 li {
                     margin-bottom: 5px;
-                    line-height: 1.55;
+                    line-height: 1.6;
                     color: #374151;
-                    font-size: 13.5px;
+                    font-size: 16px;
+
+                    @include media-breakpoint-down(xl) {
+                        font-size: 15px;
+                    }
+
+                    @include media-breakpoint-down(md) {
+                        font-size: 14px;
+                    }
 
                     &:last-child {
                         margin-bottom: 0;
@@ -495,8 +733,8 @@
             background-color: #2B3136 !important;
             border: none !important;
             color: #ffffff !important;
-            font-size: 12px;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             border-radius: 0;
@@ -527,8 +765,12 @@
         padding: 10px 16px;
         margin-bottom: 24px;
         color: #111827;
-        font-size: 13px;
+        font-size: 15px;
         text-align: center;
+
+        @include media-breakpoint-down(md) {
+            font-size: 14px;
+        }
 
         .warning-icon {
             display: flex;
@@ -577,7 +819,7 @@
     .zanders-pdp-slider-header {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        align-items: flex-end;
         margin-bottom: 12px;
         flex-wrap: wrap;
         gap: 12px;
@@ -593,18 +835,16 @@
             }
         }
 
-        .zanders-pdp-slider-title {
-            font-family: $font-family-base;
-            font-size: 26px;
-            line-height: 1.2;
-            font-weight: 800;
-            color: $zanders-red;
+        .zanders-pdp-slider-title {            
+            font-size: 28px !important;
+            line-height: 1.3;
+            font-weight: 600 !important;
+            color: $zanders-red !important;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin: 0;
+            margin: 0 !important;
 
             @include media-breakpoint-down(md) {
-                font-size: 20px;
+                font-size: 20px !important;
             }
         }
 
@@ -618,9 +858,8 @@
                 background-color: $zanders-red !important;
                 border: none !important;
                 color: #ffffff !important;
-                font-family: $font-family-base;
                 font-size: 12px;
-                font-weight: 700;
+                font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
                 padding: 0 18px;
@@ -805,7 +1044,6 @@
             text-align: center;
 
             .card-title-link {
-                font-family: $font-family-base;
                 font-size: 13.5px;
                 line-height: 1.35;
                 font-weight: 700;
@@ -872,8 +1110,7 @@
                 height: 40px;
                 background-color: $zanders-red !important;
                 border: none !important;
-                color: #ffffff !important;
-                font-family: $font-family-base;
+                color: #ffffff !important;                
                 font-size: 12px;
                 font-weight: 700;
                 text-transform: uppercase;
@@ -887,6 +1124,19 @@
                 &:hover,
                 &:focus {
                     background-color: darken($zanders-red, 8%) !important;
+                }
+            }
+
+            .zanders-pdp-backorder-action {
+                flex: 1;
+                min-width: 0;
+
+                .zanders-back-order-btn {
+                    height: 46px;
+                    border-radius: 0 !important;
+                    font-size: 14px;
+                    font-weight: 600;
+                    letter-spacing: 0.5px;
                 }
             }
 
@@ -982,17 +1232,22 @@
         display: flex;
         align-items: center;
         border-bottom: 2px solid $zanders-red !important;
-        padding-top: 16px;
+        padding-top: 36px;
         padding-bottom: 12px;
+        margin-top: 16px;
         margin-bottom: 24px;
         width: 100% !important;
         max-width: 100% !important;
+
+        @include media-breakpoint-down(md) {
+            padding-top: 24px;
+            margin-top: 8px;
+        }
     }
 
     .zanders-pdp-tab-title,
     h2.title-font,
-    .product-detail-description-title {
-        font-family: $font-family-base;
+    .product-detail-description-title {        
         font-size: 28px !important;
         line-height: 1.3;
         font-weight: 600 !important;
@@ -1053,7 +1308,7 @@
             display: block !important;
             background-color: #F8F9FA !important;
             color: #111111 !important;
-            font-size: 15px !important;
+            font-size: 17px !important;
             font-weight: 600 !important;
             text-transform: uppercase !important;
             text-align: left !important;
@@ -1066,7 +1321,7 @@
             border: 0 !important;
 
             @include media-breakpoint-down(xl) {
-                font-size: 14px !important;
+                font-size: 15px !important;
                 padding: 12px 14px !important;
                 width: 220px !important;
                 min-width: 180px !important;
@@ -1076,7 +1331,7 @@
             @include media-breakpoint-down(md) {
                 width: 100% !important;
                 max-width: 100% !important;
-                font-size: 13px !important;
+                font-size: 14px !important;
                 padding: 10px 14px 4px 14px !important;
                 border-bottom: 0 !important;
             }
@@ -1088,7 +1343,7 @@
             display: block !important;
             background-color: #FFFFFF !important;
             color: #111111 !important;
-            font-size: 15px !important;
+            font-size: 17px !important;
             font-weight: 400 !important;
             text-align: left !important;
             padding: 14px 18px !important;

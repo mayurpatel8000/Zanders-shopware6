@@ -264,7 +264,8 @@
     }
 
     @include media-breakpoint-down(md) {
-        .top-bar-hours {
+        .top-bar-hours,
+        .top-bar-right {
             display: none;
         }
     }

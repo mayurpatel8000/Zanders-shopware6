@@ -1,10 +1,7 @@
 // =============================================================================
 // Zanders Catalog Listing Additional Sidebar: Logged-In Customer Layout
-// Compare Products Card + Quick Action Buttons (Open Order, Wishlist)
-// Matches https://shop2.gzanders.com/firearms.html
 // =============================================================================
 
-$roboto-font-stack: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 $zanders-red: #991020;
 $zanders-red-hover: #7f0d1b;
 $charcoal-black: #343434;
@@ -21,7 +18,6 @@ $charcoal-black: #343434;
     .zanders-sidebar-compare-title {
         background-color: $charcoal-black; // bg-jet #343434
         color: #ffffff;
-        font-family: $roboto-font-stack;
         font-size: 16px;
         font-weight: 500;
         line-height: 20px;
@@ -66,7 +62,6 @@ $charcoal-black: #343434;
                     display: block;
                     flex: 1;
                     min-width: 0;
-                    font-family: $roboto-font-stack;
                     font-size: 14px;
                     font-weight: 400;
                     line-height: 1.4;
@@ -112,7 +107,6 @@ $charcoal-black: #343434;
             background-color: #ffffff;
 
             .zanders-sidebar-compare-clear {
-                font-family: $roboto-font-stack;
                 font-size: 14px;
                 font-weight: 500;
                 color: $zanders-red;
@@ -133,7 +127,6 @@ $charcoal-black: #343434;
                 border: 1px solid $zanders-red;
                 border-radius: 0;
                 color: #ffffff;
-                font-family: $roboto-font-stack;
                 font-size: 14px;
                 font-weight: 500 !important;
                 text-transform: uppercase;
@@ -167,7 +160,6 @@ $charcoal-black: #343434;
         text-align: center;
         background-color: $charcoal-black; // bg-jet #343434
         color: #ffffff;
-        font-family: $roboto-font-stack;
         font-size: 16px;
         font-weight: 500;
         line-height: 20px;

@@ -1,9 +1,7 @@
 // =============================================================================
 // Zanders Catalog Listing Additional Sidebar: Customer Login Block
-// Matches https://shop2.gzanders.com/zandersexclusive.html
 // =============================================================================
 
-$roboto-font-stack: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 $zanders-red: #991020;
 $zanders-red-hover: #7f0d1b;
 
@@ -24,7 +22,6 @@ $zanders-red-hover: #7f0d1b;
         .zanders-sidebar-login-title {
             background-color: #343434; // bg-jet
             color: #ffffff;
-            font-family: $roboto-font-stack;
             font-size: 16px;
             font-weight: 500;
             line-height: 20px;
@@ -54,7 +51,6 @@ $zanders-red-hover: #7f0d1b;
                 background-color: #e3e3e3; // bg-platinum
                 border: 1px solid #d5d5d5;
                 border-radius: 0;
-                font-family: $roboto-font-stack;
                 font-size: 14px;
                 color: #222222;
                 height: 42px;
@@ -78,7 +74,6 @@ $zanders-red-hover: #7f0d1b;
                 border: 1px solid $zanders-red;
                 border-radius: 0;
                 color: #ffffff;
-                font-family: $roboto-font-stack;
                 font-size: 14px;
                 font-weight: 600;
                 line-height: 20px;

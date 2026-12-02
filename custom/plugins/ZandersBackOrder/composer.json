@@ -1,0 +1,32 @@
+{
+    "name": "zanders/back-order",
+    "description": "Reusable Back Order & Back-In-Stock Notification plugin for Zanders Sporting Goods",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Zanders Team"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.6.0 || ~6.7.0",
+        "shopware/storefront": "~6.6.0 || ~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "Zanders\\BackOrder\\ZandersBackOrder",
+        "label": {
+            "de-DE": "Zanders Nachbestellung & Benachrichtigung",
+            "en-GB": "Zanders Back Order & Stock Notification"
+        },
+        "description": {
+            "de-DE": "Ermöglicht Nachbestellungen und Benachrichtigungen bei Wiederverfügbarkeit im gesamten Shop.",
+            "en-GB": "Provides reusable Back Order and Back-In-Stock Notification actions across PDP, Listing, Wishlist, and My Account."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Zanders\\BackOrder\\": "src/"
+        }
+    }
+}

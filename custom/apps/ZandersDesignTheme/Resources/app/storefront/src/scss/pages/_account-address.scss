@@ -30,7 +30,7 @@ $zanders-charcoal-hover: #1f2327 !default;
 
 .address-item-default-badge {
     font-family: $font-family-base;
-    font-size: 11.5px !important;
+    font-size: 14px !important;
     line-height: 1.2;
     font-weight: 700 !important;
     text-transform: uppercase;
@@ -46,7 +46,7 @@ $zanders-charcoal-hover: #1f2327 !default;
     user-select: none;
 
     @include media-breakpoint-down(sm) {
-        font-size: 10.5px !important;
+        font-size: 14px !important;
         padding: 5px 10px !important;
     }
 
@@ -76,7 +76,7 @@ a.address-manager-modal-address-form.btn:not(.dropdown-item) {
     border: 1.5px solid $zanders-red !important;
     color: $zanders-red !important;
     font-family: $font-family-base;
-    font-size: 13px !important;
+    font-size: 14px !important;
     font-weight: 700 !important;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -297,7 +297,7 @@ a.address-manager-modal-address-form.btn:not(.dropdown-item) {
         border: 1px solid $zanders-red !important;
         color: #ffffff !important;
         font-family: $font-family-base;
-        font-size: 13px !important;
+        font-size: 14px !important;
         font-weight: 700 !important;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -324,7 +324,7 @@ a.address-manager-modal-address-form.btn:not(.dropdown-item) {
         border: 1.5px solid $zanders-charcoal !important;
         color: $zanders-charcoal !important;
         font-family: $font-family-base;
-        font-size: 13px !important;
+        font-size: 14px !important;
         font-weight: 700 !important;
         text-transform: uppercase;
         letter-spacing: 0.5px;

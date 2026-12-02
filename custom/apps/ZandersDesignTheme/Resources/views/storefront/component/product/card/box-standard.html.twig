@@ -162,7 +162,7 @@
         {% set msrpVal = price.unitPrice %}
     {% endif %}
 
-    {% set mapVal = (product.translated.customFields.map or product.customFields.map) %}
+    {% set mapVal = product.translated.customFields.map ?: product.customFields.map %}
     {% if not mapVal %}
         {% set mapVal = msrpVal %}
     {% endif %}

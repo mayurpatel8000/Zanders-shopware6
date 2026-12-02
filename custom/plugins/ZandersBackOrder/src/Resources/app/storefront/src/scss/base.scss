@@ -1,0 +1,53 @@
+.zanders-back-order-widget {
+    width: 100%;
+    text-align: center;
+
+    .zanders-back-order-btn {
+        background-color: #991020 !important;
+        border: 1px solid #991020 !important;
+        border-radius: 2px !important;
+        color: #ffffff !important;
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0;
+        padding: 10px 8px;
+        line-height: 100%;
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        &:hover,
+        &:focus {
+            background-color: #7f0d1b !important;
+            color: #ffffff !important;
+        }
+    }
+
+    .zanders-back-order-oos {
+        font-size: 14px;
+        font-weight: 600;
+        color: #991020;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .zanders-back-order-notify-link {
+        font-size: 14px;
+        color: #111827 !important;
+        text-decoration: underline !important;
+
+        &:hover {
+            color: #991020 !important;
+        }
+    }
+
+    .zanders-back-order-status {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 1.35;
+        color: #111827;
+    }
+}

@@ -1,6 +1,5 @@
 // ==============================================================================
 // ZANDERS SPORTING GOODS - PRODUCT CARD COMPONENT
-// Complete responsive design matching live reference site (shop2.gzanders.com)
 // Breakpoints: Desktop (>= 1025px), Tablet (768px - 1024px), Mobile (< 768px)
 // ==============================================================================
 
@@ -17,7 +16,6 @@ $input-bg:            #efefef;  // Light neutral input background
 $tool-btn-bg:         #efefef;  // Circular tool icon background
 $tool-btn-border:     transparent;
 $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-$roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 
 // ==============================================================================
 // 1. PRODUCT CARD CONTAINER & ELEVATION
@@ -119,7 +117,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
     // 3. PRODUCT TITLE
     // ==========================================================================
     .product-name {
-        font-family: $roboto-font-stack;
         font-size: 20px;
         font-weight: 400;
         color: $charcoal-black;
@@ -159,7 +156,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         width: 100%;
 
         .product-card-meta-item {
-            font-family: $roboto-font-stack;
             font-size: 16px;
             line-height: 19px;
             font-weight: 400;
@@ -192,7 +188,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         width: 100%;
 
         .primary-price-value {
-            font-family: $roboto-font-stack;
             font-size: 16px;
             font-weight: 400;
             color: $zanders-red;
@@ -276,7 +271,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
         width: 100%;
         margin-bottom: 16px;
         padding: 0 4px;
-        font-family: $roboto-font-stack;
         font-size: 16px;
         line-height: 19px;
         font-weight: 400;
@@ -432,7 +426,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             background-color: $zanders-red;
             border: 1px solid $zanders-red;
             color: #ffffff;
-            font-family: $roboto-font-stack;
             font-size: 16px;
             font-weight: 500;
             text-transform: uppercase;
@@ -755,7 +748,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
             min-width: 0 !important;
 
             .product-name {
-                font-family: $roboto-font-stack !important;
                 font-size: 20px !important;
                 font-weight: 400 !important;
                 text-transform: uppercase !important;
@@ -798,7 +790,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
                 .product-card-meta-item {
                     display: flex !important;
                     align-items: center !important;
-                    font-family: $roboto-font-stack !important;
                     font-size: 16px !important;
                     line-height: 19px !important;
                     font-weight: 400 !important;
@@ -956,7 +947,6 @@ $roboto-font-stack:   'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "S
                         background-color: $zanders-red !important;
                         border: 1px solid $zanders-red !important;
                         color: #ffffff !important;
-                        font-family: $roboto-font-stack !important;
                         font-size: 16px !important;
                         font-weight: 500 !important;
                         line-height: 100% !important;

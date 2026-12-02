@@ -1,0 +1,42 @@
+{% if config('ZandersBackOrder.config.enabled') is not same as(false) %}
+    {% set boAvailableStock = product.availableStock ?? 0 %}
+    {% if boAvailableStock <= 0 %}
+        {% set boMode = mode|default('auto') %}
+        {% set isBackOrderable = (boMode == 'back_order') or (boMode == 'auto' and not product.isCloseout) %}
+        {% set boType = isBackOrderable ? 'back_order' : 'notify' %}
+
+        <div class="zanders-back-order-widget"
+             data-zanders-back-order-widget="true"
+             data-product-id="{{ product.id }}"
+             data-status-url="{{ path('frontend.zanders.back_order.status') }}">
+            {% if isBackOrderable %}
+                <button type="button"
+                        class="btn zanders-back-order-btn"
+                        data-zanders-back-order-btn="true"
+                        data-product-id="{{ product.id }}"
+                        data-product-name="{{ product.translated.name|escape('html_attr') }}"
+                        data-type="back_order"
+                        data-subscribe-url="{{ path('frontend.zanders.back_order.subscribe') }}"
+                        data-qty-selector="{{ qtySelector|default('') }}">
+                    BACK ORDER
+                </button>
+            {% else %}
+                <div class="zanders-back-order-oos">OUT OF STOCK</div>
+                <button type="button"
+                        class="btn btn-link p-0 zanders-back-order-notify-link"
+                        data-zanders-back-order-btn="true"
+                        data-product-id="{{ product.id }}"
+                        data-product-name="{{ product.translated.name|escape('html_attr') }}"
+                        data-type="notify"
+                        data-subscribe-url="{{ path('frontend.zanders.back_order.subscribe') }}"
+                        data-qty-selector="{{ qtySelector|default('') }}">
+                    Notify Me, When Back In Stock
+                </button>
+            {% endif %}
+
+            <div class="zanders-back-order-status d-none">
+                You Will Be Notified When This Item Is Back In Stock
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

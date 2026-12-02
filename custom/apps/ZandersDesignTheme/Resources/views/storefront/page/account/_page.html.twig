@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{% block page_account %}
+    <div class="account account-content row zanders-account-layout">
+        {% block page_account_sidebar %}
+            <div class="account-content-aside col-12 col-lg-3">
+                {% if context.customer and not context.customer.guest %}
+                    {% sw_include '@Storefront/storefront/page/account/sidebar.html.twig' %}
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% block page_account_main %}
+            <div class="account-content-main col-12 col-lg-9">
+                {% block page_account_main_content %}{% endblock %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

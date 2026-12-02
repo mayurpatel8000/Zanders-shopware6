@@ -1,14 +1,6 @@
 /*
 Cart Drawer / Offcanvas Design
 ==================================================
-Matches Zanders design:
-- Header: Bold "My Cart" on left, Close "×" on right
-- Line Item Cards: Clean white card with soft shadow
-- Product image contained on left
-- Uppercase title, 1 X $price
-- Circular action buttons (dark edit, crimson remove)
-- Light grey summary container (Subtotal, Free Shipping threshold)
-- Full-width dark crimson GO TO CART button
 */
 
 body:has(.offcanvas.cart-offcanvas.show, .offcanvas.cart-offcanvas.showing) {

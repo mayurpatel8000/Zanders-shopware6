@@ -1,0 +1,175 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_body_inner %}
+    {{ parent() }}
+
+    <div class="modal fade" id="zandersBackOrderEmailModal" tabindex="-1" aria-labelledby="zandersBackOrderEmailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title text-uppercase" id="zandersBackOrderEmailModalLabel">Back In Stock Notification</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="zandersBackOrderGuestForm">
+                    <div class="modal-body">
+                        <p class="mb-2" id="zandersBackOrderProductName" style="font-size: 14px; font-weight: 600;"></p>
+                        <label for="zandersBackOrderGuestEmail" class="form-label" style="font-size: 14px;">
+                            Enter your email address to be notified when this item is back in stock:
+                        </label>
+                        <input type="email" class="form-control rounded-0" id="zandersBackOrderGuestEmail" required placeholder="you@example.com">
+                        <div class="text-danger mt-2 d-none" id="zandersBackOrderGuestError" style="font-size: 14px;"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary rounded-0" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn rounded-0 text-white" style="background-color: #991020;">Notify Me</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block base_body_script %}
+    {{ parent() }}
+    <script>
+        (function() {
+            var pendingPayload = null;
+
+            function markSubscribed(productId) {
+                var widgets = document.querySelectorAll('.zanders-back-order-widget[data-product-id="' + productId + '"]');
+                for (var i = 0; i < widgets.length; i++) {
+                    var w = widgets[i];
+                    var statusEl = w.querySelector('.zanders-back-order-status');
+                    var notifyLink = w.querySelector('.zanders-back-order-notify-link');
+                    if (statusEl) statusEl.classList.remove('d-none');
+                    if (notifyLink) notifyLink.classList.add('d-none');
+                }
+            }
+
+            function submitSubscribe(btn, email) {
+                var productId = btn.getAttribute('data-product-id');
+                var type = btn.getAttribute('data-type') || 'notify';
+                var url = btn.getAttribute('data-subscribe-url');
+                var qtySelector = btn.getAttribute('data-qty-selector');
+                var qty = 1;
+                if (qtySelector) {
+                    var qtyEl = document.querySelector(qtySelector);
+                    if (qtyEl && parseInt(qtyEl.value, 10) > 0) qty = parseInt(qtyEl.value, 10);
+                }
+
+                var body = new URLSearchParams();
+                body.append('productId', productId);
+                body.append('type', type);
+                body.append('quantity', String(qty));
+                if (email) body.append('email', email);
+
+                return fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                    },
+                    body: body.toString()
+                }).then(function(r) {
+                    return r.json().then(function(data) {
+                        return { ok: r.ok, data: data };
+                    });
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                var btn = e.target.closest('[data-zanders-back-order-btn="true"]');
+                if (btn) {
+                    e.preventDefault();
+                    submitSubscribe(btn, '').then(function(res) {
+                        if (res.ok && res.data && res.data.success) {
+                            markSubscribed(btn.getAttribute('data-product-id'));
+                        } else if (res.data && res.data.requiresEmail) {
+                            pendingPayload = btn;
+                            var nameEl = document.getElementById('zandersBackOrderProductName');
+                            var errEl = document.getElementById('zandersBackOrderGuestError');
+                            if (nameEl) nameEl.textContent = btn.getAttribute('data-product-name') || '';
+                            if (errEl) errEl.classList.add('d-none');
+                            var modalEl = document.getElementById('zandersBackOrderEmailModal');
+                            if (modalEl && window.bootstrap && window.bootstrap.Modal) {
+                                window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                            }
+                        }
+                    });
+                    return;
+                }
+
+                var cancelBtn = e.target.closest('[data-zanders-back-order-cancel="true"]');
+                if (cancelBtn) {
+                    e.preventDefault();
+                    var productId = cancelBtn.getAttribute('data-product-id');
+                    var url = cancelBtn.getAttribute('data-unsubscribe-url');
+                    var body = new URLSearchParams();
+                    body.append('productId', productId);
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                        },
+                        body: body.toString()
+                    }).then(function(r) { return r.json(); }).then(function(data) {
+                        if (data && data.success) {
+                            window.location.reload();
+                        }
+                    });
+                }
+            });
+
+            var guestForm = document.getElementById('zandersBackOrderGuestForm');
+            if (guestForm) {
+                guestForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!pendingPayload) return;
+                    var emailInput = document.getElementById('zandersBackOrderGuestEmail');
+                    var errEl = document.getElementById('zandersBackOrderGuestError');
+                    submitSubscribe(pendingPayload, emailInput ? emailInput.value : '').then(function(res) {
+                        if (res.ok && res.data && res.data.success) {
+                            markSubscribed(pendingPayload.getAttribute('data-product-id'));
+                            var modalEl = document.getElementById('zandersBackOrderEmailModal');
+                            if (modalEl && window.bootstrap && window.bootstrap.Modal) {
+                                window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+                            }
+                            pendingPayload = null;
+                        } else if (errEl) {
+                            errEl.textContent = (res.data && res.data.message) || 'Unable to subscribe.';
+                            errEl.classList.remove('d-none');
+                        }
+                    });
+                });
+            }
+
+            function syncStatuses() {
+                var widgets = document.querySelectorAll('.zanders-back-order-widget[data-product-id]');
+                if (!widgets.length) return;
+                var ids = [];
+                var statusUrl = widgets[0].getAttribute('data-status-url');
+                for (var i = 0; i < widgets.length; i++) {
+                    var pid = widgets[i].getAttribute('data-product-id');
+                    if (pid && ids.indexOf(pid) === -1) ids.push(pid);
+                }
+                if (!statusUrl || !ids.length) return;
+                fetch(statusUrl + '?productIds=' + encodeURIComponent(ids.join(',')), {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                }).then(function(r) { return r.json(); }).then(function(data) {
+                    if (data && data.subscribedProductIds) {
+                        for (var j = 0; j < data.subscribedProductIds.length; j++) {
+                            markSubscribed(data.subscribedProductIds[j]);
+                        }
+                    }
+                }).catch(function() {});
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', syncStatuses);
+            } else {
+                syncStatuses();
+            }
+        })();
+    </script>
+{% endblock %}

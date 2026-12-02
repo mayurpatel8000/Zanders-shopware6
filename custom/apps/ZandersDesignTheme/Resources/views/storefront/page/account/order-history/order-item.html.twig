@@ -1,0 +1,65 @@
+{% sw_extends '@Storefront/storefront/page/account/order-history/order-item.html.twig' %}
+
+{% block page_account_order_item_overview %}
+    {% set states = [
+        ORDER_TRANSACTION_STATE_FAILED,
+        ORDER_TRANSACTION_STATE_REMINDED,
+        ORDER_TRANSACTION_STATE_UNCONFIRMED,
+        ORDER_TRANSACTION_STATE_CANCELLED
+    ] %}
+    {% set orderState = order.stateMachineState.technicalName %}
+    {% if feature('v6.8.0.0') %}
+        {% set orderPaymentState = order.primaryOrderTransaction.stateMachineState.technicalName %}
+        {% set orderPaymentStateName = order.primaryOrderTransaction.stateMachineState.translated.name %}
+    {% else %}
+        {% set orderPaymentState = order.transactions.last.stateMachineState.technicalName %}
+        {% set orderPaymentStateName = order.transactions.last.stateMachineState.translated.name %}
+    {% endif %}
+    {% set isPaymentNeeded = orderPaymentState in states and orderState != ORDER_STATE_CANCELLED %}
+
+    <article class="order-wrapper zanders-order-wrapper" aria-label="{{ 'account.orderItemAriaLabel'|trans({ '%order_number%': order.orderNumber }) }}">
+        <div class="order-item-header zanders-order-row">
+            <div class="zanders-order-cell" data-label="{{ 'account.orderNumber'|trans|replace({':': ''})|striptags }}">
+                {{ order.orderNumber|sw_sanitize }}
+            </div>
+
+            <div class="zanders-order-cell" data-label="{{ 'account.orderHeadline'|trans|replace({':': ''})|striptags }}">
+                {{ order.orderDateTime|format_date('medium', locale=app.request.locale) }}
+            </div>
+
+            <div class="zanders-order-cell" data-label="{{ 'account.orderStatus'|trans|replace({':': ''})|striptags }}">
+                {{ order.stateMachineState.translated.name }}
+            </div>
+
+            <div class="zanders-order-cell" data-label="{{ 'account.orderPaymentStatus'|trans|striptags }}">
+                {% if isPaymentNeeded %}
+                    <a href="{{ path('frontend.account.edit-order.page', { orderId: order.id }) }}"
+                       class="zanders-order-pay-link">
+                        {{ 'account.orderStatusActionCompletePayment'|trans|sw_sanitize }}
+                    </a>
+                {% else %}
+                    {{ orderPaymentStateName }}
+                {% endif %}
+            </div>
+
+            <div class="zanders-order-cell" data-label="{{ 'account.orderItemTotal'|trans|replace({':': ''})|striptags }}">
+                {{ order.amountTotal|currency(order.currency.isoCode) }}
+            </div>
+
+            <div class="zanders-order-cell zanders-order-actions-cell">
+                <button class="btn btn-link p-0 zanders-view-order-btn order-hide-btn collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#order{{ order.orderNumber }}"
+                        aria-expanded="false"
+                        aria-controls="order{{ order.orderNumber }}">
+                    {{ 'account.orderActionView'|trans|sw_sanitize ?: 'VIEW ORDER' }}
+                </button>
+            </div>
+        </div>
+
+        {% block page_account_order_item_detail %}
+            {% sw_include '@Storefront/storefront/page/account/order-history/order-detail.html.twig' %}
+        {% endblock %}
+    </article>
+{% endblock %}

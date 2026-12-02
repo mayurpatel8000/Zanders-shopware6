@@ -1,63 +1,193 @@
 /*
 Search Suggest Popover
 ==================================================
-Zanders Search Suggest Dropdown:
-- Positioned popover container with shadow and custom scrollbar
-- Image container sizing and search term highlight badge
+Zanders Search Suggest Popup:
+- Two-column popup (Categories + Products) with red headers
+- Matches In category pills, Quick Add to Cart button, and close trigger
 */
 
 .search-suggest {
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
-    width: 100%;
-    z-index: 1050;
-    margin-top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(980px, 94vw);
+    z-index: 1055;
+    margin-top: 6px;
     background: transparent;
+
+    @include media-breakpoint-down(lg) {
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        margin-top: 2px;
+    }
 }
 
-.search-suggest-container {
+.search-suggest-container.zanders-search-popup {
     position: relative !important;
     top: auto !important;
     left: auto !important;
     right: auto !important;
     transform: none !important;
     width: 100%;
-    border: 1px solid #dcdcdc !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
-    max-height: 520px !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
+    background-color: #ffffff;
+    border: 1px solid #DCDCDC !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
 
-    // Remove Shopware default triangle arrow
     &::after {
         display: none !important;
     }
+}
 
-    // Slim, clean scrollbar
-    scrollbar-width: thin;
-    scrollbar-color: #999999 #f1f1f1;
+.zanders-search-popup-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #E5E7EB;
 
-    &::-webkit-scrollbar {
-        width: 6px;
+    .zanders-search-popup-term {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        color: #111827;
     }
 
-    &::-webkit-scrollbar-track {
-        background: #f1f1f1;
+    .zanders-search-popup-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    &::-webkit-scrollbar-thumb {
-        background: #999999;
-        border-radius: 3px;
+    .zanders-search-popup-close {
+        background: transparent;
+        border: 0;
+        font-size: 24px;
+        line-height: 1;
+        color: #111827;
+        cursor: pointer;
+        padding: 0 4px;
 
         &:hover {
-            background: #777777;
+            color: $zanders-red;
         }
     }
 }
 
-// Product row styling
+.zanders-search-popup-body {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    max-height: 460px;
+
+    &.is-single-col {
+        grid-template-columns: 1fr;
+    }
+
+    @include media-breakpoint-down(md) {
+        grid-template-columns: 1fr;
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+}
+
+.zanders-search-col-header {
+    background-color: $zanders-red;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 10px 16px;
+}
+
+.zanders-search-categories-col {
+    border-right: 1px solid #E5E7EB;
+    background-color: #ffffff;
+    overflow-y: auto;
+
+    @include media-breakpoint-down(md) {
+        border-right: 0;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .zanders-search-categories-list li {
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .zanders-search-category-link {
+        display: block;
+        padding: 11px 16px;
+        font-size: 14px;
+        color: #111827;
+        text-decoration: none;
+
+        &:hover {
+            background-color: #F9FAFB;
+            color: $zanders-red;
+        }
+    }
+}
+
+.zanders-search-products-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .zanders-search-products-list {
+        overflow-y: auto;
+        max-height: 416px;
+        scrollbar-width: thin;
+        scrollbar-color: #999999 #f1f1f1;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #999999;
+            border-radius: 3px;
+        }
+    }
+}
+
+.search-suggest-matches-bar {
+    background-color: #FDF2F4;
+    border-bottom: 1px solid #F6DDE1;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+
+    .matches-bar-label {
+        color: #111827;
+        font-weight: 500;
+    }
+
+    .matches-bar-pill {
+        background-color: $zanders-red;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+}
+
 .search-suggest-product {
     border-bottom: 1px solid #ECECEC;
     transition: background-color 0.15s ease;
@@ -70,10 +200,35 @@ Zanders Search Suggest Dropdown:
         background-color: #FAFAFA;
     }
 
+    .search-suggest-product-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+
+        @include media-breakpoint-down(sm) {
+            flex-direction: column;
+        }
+    }
+
+    .search-suggest-product-link {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        flex: 1;
+        min-width: 0;
+        text-decoration: none;
+        color: inherit;
+    }
+
     .search-suggest-product-image-container {
         width: 90px;
         min-width: 90px;
         height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
         .search-suggest-product-image {
             max-width: 100%;
@@ -84,37 +239,101 @@ Zanders Search Suggest Dropdown:
         }
     }
 
-    // Highlight search term matches
-    .search-highlight {
-        background-color: $primary;
-        color: #ffffff;
-        font-weight: 700;
-        padding: 0 3px;
-        border-radius: 2px;
-        display: inline;
+    .search-suggest-product-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .search-suggest-product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #111827;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+    }
+
+    .search-suggest-product-meta {
+        font-size: 13px;
+        line-height: 1.45;
+        color: #4B5563;
+
+        .meta-label {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .zanders-search-price-val {
+            color: $zanders-red;
+            font-weight: 600;
+        }
+    }
+
+    .zanders-search-product-action {
+        flex-shrink: 0;
+        align-self: flex-start;
+
+        @include media-breakpoint-down(sm) {
+            width: 100%;
+        }
+    }
+
+    .zanders-quick-add-btn {
+        background-color: $zanders-red !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        color: #ffffff !important;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding: 9px 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+
+        &:hover,
+        &:focus {
+            background-color: $zanders-red-hover !important;
+            color: #ffffff !important;
+        }
     }
 }
 
-.search-suggest-matches-bar {
-    background-color: #FDF2F4;
-    border-bottom: 1px solid #F6DDE1;
+.search-suggest-container .search-highlight {
+    background-color: $zanders-red;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 2px;
+    display: inline;
+}
+
+.search-suggest-no-result {
+    padding: 20px 18px;
+    font-size: 14px;
+    color: #4B5563;
 }
 
 .search-suggest-total {
+    border-top: 1px solid #E5E7EB;
+    background-color: #F9FAFB;
+    padding: 10px 18px;
+    font-size: 14px;
+
     .search-suggest-total-link {
+        color: $zanders-red;
+        font-weight: 600;
+        text-decoration: none;
+
         &:hover {
-            color: darken($primary, 10%) !important;
+            color: $zanders-red-hover !important;
             text-decoration: underline !important;
         }
+    }
 
-        .icon {
-            color: $primary;
-            fill: $primary;
-
-            svg {
-                fill: $primary;
-            }
-        }
+    .search-suggest-total-count {
+        color: #6B7280;
+        font-size: 13px;
     }
 }
-

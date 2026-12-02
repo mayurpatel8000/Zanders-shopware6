@@ -82,6 +82,27 @@
                     </button>
                 </div>
             </form>
+        {% else %}
+            <div class="zanders-pdp-buy-form">
+                <div class="zanders-pdp-purchase-row">
+                    <span class="zanders-qty-label">Qty:</span>
+                    <input type="number"
+                           id="pdp-backorder-qty-{{ product.id }}"
+                           class="form-control zanders-qty-input"
+                           min="{{ product.minPurchase ?: 1 }}"
+                           max="{{ product.calculatedMaxPurchase ?: 100 }}"
+                           step="{{ product.purchaseSteps ?: 1 }}"
+                           value="{{ product.minPurchase ?: 1 }}"
+                           aria-label="Quantity">
+                    <div class="zanders-pdp-backorder-action">
+                        {% sw_include '@ZandersBackOrder/storefront/component/back-order/actions.html.twig' ignore missing with {
+                            product: product,
+                            mode: 'auto',
+                            qtySelector: '#pdp-backorder-qty-' ~ product.id
+                        } %}
+                    </div>
+                </div>
+            </div>
         {% endif %}
 
         {# 5. Quick Overview Box #}

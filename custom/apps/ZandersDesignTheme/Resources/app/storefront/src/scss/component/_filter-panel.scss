@@ -1,6 +1,5 @@
 // ==============================================================================
 // ZANDERS SPORTING GOODS - SIDEBAR FILTER PANEL ("SHOPPING OPTIONS")
-// Complete responsive design matching live reference site (shop2.gzanders.com)
 // Breakpoints: Mobile (< 768px), Tablet (768px - 1024px), Desktop (>= 1025px)
 // ==============================================================================
 
@@ -12,7 +11,6 @@ $charcoal-black: #000000;
 $slate-gray: #1f2937;
 $border-light: #efefef;
 $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
-$roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
 // ==============================================================================
 // 1. PAGE LAYOUT INTEGRATION (Desktop 280px left column, Tablet/Mobile inline)
@@ -102,7 +100,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
         border: none;
         border-bottom: 1px solid $border-light;
         border-radius: 0;
-        font-family: $roboto-font-stack;
         font-weight: 500;
         text-transform: uppercase;
         align-items: center;
@@ -198,7 +195,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
 
         .filter-panel-offcanvas-title {
             color: #ffffff;
-            font-family: $roboto-font-stack;
             font-size: 16px;
             font-weight: 500;
             text-transform: uppercase;
@@ -248,7 +244,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
     border: none;
     border-radius: 0;
     margin-bottom: 24px;
-    font-family: $roboto-font-stack;
 
     // Desktop Box Shadow (>= 1025px)
     @include media-breakpoint-up(lg) {
@@ -266,7 +261,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
         color: #ffffff;
         text-align: center;
         padding: 16px;
-        font-family: $roboto-font-stack;
         font-size: 18px;
         font-weight: 500;
         text-transform: uppercase;
@@ -326,7 +320,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             padding: 16px;
             background-color: #ffffff;
             color: $charcoal-black;
-            font-family: $roboto-font-stack;
             font-size: 16px;
             font-weight: 500;
             text-transform: uppercase;
@@ -875,7 +868,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
                 line-height: 1.2 !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                font-family: $roboto-font-stack;
                 font-size: 14px;
                 font-weight: 500;
                 text-transform: uppercase;
@@ -921,7 +913,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
         padding: 14px 16px;
         background-color: #ffffff;
         border-bottom: 1px solid #000000;
-        font-family: $roboto-font-stack;
         font-size: 15px;
         font-weight: 500;
         line-height: 1.3;
@@ -950,7 +941,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             justify-content: flex-start;
             width: 100%;
             text-align: left;
-            font-family: $roboto-font-stack;
             font-size: 14px;
             font-weight: 400;
             color: #222222;
@@ -1012,7 +1002,6 @@ $roboto-font-stack: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Rob
             align-items: center;
             justify-content: flex-end;
             width: 100%;
-            font-family: $roboto-font-stack;
             font-size: 14px;
             font-weight: 600;
             color: $zanders-red;

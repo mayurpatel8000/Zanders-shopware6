@@ -1,0 +1,176 @@
+// =============================================================================
+// Mobile Bottom Navigation Bar (< 768px)
+// =============================================================================
+
+@include media-breakpoint-down(md) {
+    body {
+        padding-bottom: 68px;
+    }
+}
+
+.zanders-mobile-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background-color: #ffffff;
+    border-top: 1px solid #E5E7EB;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    min-height: 64px;
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+
+    @include media-breakpoint-up(md) {
+        display: none !important;
+    }
+
+    .zanders-mobile-bottom-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        text-decoration: none;
+        color: #6B7280;
+        padding: 2px 4px;
+        min-width: 0;
+        transition: color 0.15s ease;
+
+        &:hover,
+        &:focus,
+        &.is-active {
+            color: $zanders-red;
+
+            .zanders-mobile-bottom-icon-circle {
+                border-color: $zanders-red;
+                color: $zanders-red;
+            }
+        }
+    }
+
+    .zanders-mobile-bottom-icon-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #6B7280;
+        color: #4B5563;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        transition: border-color 0.15s ease, color 0.15s ease;
+
+        svg {
+            display: block;
+        }
+    }
+
+    .zanders-mobile-bottom-label {
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 400;
+        color: inherit;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    .zanders-mobile-bottom-cart {
+        padding: 0;
+    }
+
+    .zanders-mobile-bottom-cart-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #6B7280;
+        padding: 2px 4px;
+
+        .zanders-cart-trigger-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .zanders-cart-icon-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-cart-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #6B7280 !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+
+            svg {
+                width: 16px;
+                height: 16px;
+
+                path {
+                    fill: #4B5563;
+                }
+            }
+        }
+
+        .header-cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -7px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background-color: $zanders-red !important;
+            color: #ffffff !important;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 18px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zanders-cart-caption {
+            display: block !important;
+            font-size: 11px;
+            line-height: 1.2;
+            font-weight: 400;
+            color: #6B7280;
+        }
+
+        .header-cart-total {
+            display: none !important;
+        }
+
+        &:hover,
+        &:focus {
+            .header-cart-icon {
+                border-color: $zanders-red !important;
+
+                svg path {
+                    fill: $zanders-red;
+                }
+            }
+
+            .zanders-cart-caption {
+                color: $zanders-red;
+            }
+        }
+    }
+}

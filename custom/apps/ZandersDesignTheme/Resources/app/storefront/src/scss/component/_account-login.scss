@@ -1,15 +1,7 @@
 // =============================================================================
 // Zanders Account Login & Register Page Styles
-// Exact replication of live reference (https://shop2.gzanders.com/customer/account/login/)
-// Typography: Roboto font stack as per theme standards
-// Breakpoint Hierarchy:
-//   - Large Desktop (>= 1464px / 2xl): 49px (3rem)
-//   - Desktop / Laptop (1025px - 1463px / lg): 34px
-//   - Tablet (768px - 1024px / md): 30px (1.875rem)
-//   - Mobile (< 768px): 18px (1.125rem)
 // =============================================================================
 
-$roboto-font-stack: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 $zanders-red: #991020;
 $zanders-red-hover: #7f0d1b;
 $zanders-red-focus: rgba(153, 16, 32, 0.18);
@@ -21,7 +13,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 // Mixin: 4-Tier Responsive Heading
 // -----------------------------------------------------------------------------
 @mixin zanders-responsive-heading {
-    font-family: $roboto-font-stack;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -61,8 +52,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 // Page Header: "LOGIN OR CREATE AN ACCOUNT"
 // -----------------------------------------------------------------------------
 .account-register .zanders-account-header,
-.zanders-account-header {
-    font-family: $roboto-font-stack;
+.zanders-account-header {    
     margin-bottom: 22px;
 
     @include media-breakpoint-up(md) {
@@ -91,8 +81,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 // Main Login Container & Grid
 // -----------------------------------------------------------------------------
 .account-register .zanders-account-login-row,
-.zanders-account-login-row {
-    font-family: $roboto-font-stack;
+.zanders-account-login-row {    
 
     // Mobile / Tablet reordering: Login Form (Registered Customers) first, New Dealers second (m-lg:order-2)
     @include media-breakpoint-down(lg) {
@@ -166,8 +155,7 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             margin: 0 auto;
         }
 
-        .zanders-new-dealers-desc {
-            font-family: $roboto-font-stack;
+        .zanders-new-dealers-desc {            
             color: #333333;
             max-width: 480px;
             margin: 0 auto 32px auto;
@@ -200,7 +188,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             background-color: $zanders-red;
             border: 1px solid $zanders-red;
             color: #ffffff;
-            font-family: $roboto-font-stack;
             font-size: 15px;
             font-weight: 600;
             text-transform: uppercase;
@@ -269,7 +256,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         }
 
         .zanders-registered-subtitle {
-            font-family: $roboto-font-stack;
             color: #4b5563;
             text-align: center;
             line-height: 1.5;
@@ -296,7 +282,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         }
 
         .zanders-form-label {
-            font-family: $roboto-font-stack;
             font-size: 15px;
             font-weight: 500;
             color: #222222;
@@ -309,7 +294,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 
         input.form-control.zanders-form-input,
         .zanders-form-input {
-            font-family: $roboto-font-stack;
             background-color: #fafafa;
             border: 1px solid #d1d5db;
             border-radius: 4px;
@@ -364,7 +348,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             }
 
             .zanders-check-label {
-                font-family: $roboto-font-stack;
                 font-size: 14px;
                 color: #444444;
                 font-weight: 400;
@@ -387,7 +370,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 
         // Required Fields Note
         .zanders-required-note {
-            font-family: $roboto-font-stack;
             color: #6b7280;
             font-size: 14px;
             margin-bottom: 32px;
@@ -411,7 +393,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
                 background-color: $zanders-red;
                 border: 1px solid $zanders-red;
                 color: #ffffff;
-                font-family: $roboto-font-stack;
                 font-size: 15px;
                 font-weight: 600;
                 text-transform: uppercase;
@@ -442,7 +423,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
             }
 
             .zanders-link-recover {
-                font-family: $roboto-font-stack;
                 color: #222222;
                 font-weight: 400;
                 text-decoration: none;
@@ -467,7 +447,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 // -----------------------------------------------------------------------------
 .account-register .zanders-register-collapse-wrapper,
 .zanders-register-collapse-wrapper {
-    font-family: $roboto-font-stack;
 
     .card.register-card {
         border: 1px solid #e5e7eb;
@@ -481,7 +460,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
 
         .card-title {
             color: $zanders-red;
-            font-family: $roboto-font-stack;
             font-weight: 700;
             text-transform: uppercase;
             font-size: 20px;
@@ -492,7 +470,6 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         .btn-primary {
             background-color: $zanders-red;
             border: 1px solid $zanders-red;
-            font-family: $roboto-font-stack;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;

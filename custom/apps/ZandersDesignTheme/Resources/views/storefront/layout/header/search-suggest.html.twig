@@ -2,10 +2,10 @@
 
 {% block layout_search_suggest_container %}
     {% set lblProductsTitle = 'zanders.search.productsTitle'|trans({'%count%': page.searchResult.total}) %}
-    {% if 'zanders.' in lblProductsTitle|lower %}{% set lblProductsTitle = 'Products (' ~ page.searchResult.total ~ ')' %}{% endif %}
+    {% if 'zanders.' in lblProductsTitle|lower %}{% set lblProductsTitle = 'PRODUCTS (' ~ page.searchResult.total ~ ')' %}{% endif %}
 
     {% set lblMatchesIn = 'zanders.search.matchesIn'|trans %}
-    {% if 'zanders.' in lblMatchesIn|lower or lblMatchesIn == '' %}{% set lblMatchesIn = 'Matches in' %}{% endif %}
+    {% if 'zanders.' in lblMatchesIn|lower or lblMatchesIn == '' %}{% set lblMatchesIn = 'Matches In' %}{% endif %}
 
     {% set lblItemNumber = 'zanders.search.itemNumber'|trans %}
     {% if 'zanders.' in lblItemNumber|lower or lblItemNumber == '' %}{% set lblItemNumber = 'Item Number' %}{% endif %}
@@ -14,177 +14,234 @@
     {% if 'zanders.' in lblUpc|lower or lblUpc == '' %}{% set lblUpc = 'UPC' %}{% endif %}
 
     {% set lblMfgNumber = 'zanders.search.manufacturerNumber'|trans %}
-    {% if 'zanders.' in lblMfgNumber|lower or lblMfgNumber == '' %}{% set lblMfgNumber = 'Mfg Number' %}{% endif %}
+    {% if 'zanders.' in lblMfgNumber|lower or lblMfgNumber == '' %}{% set lblMfgNumber = 'Manufacturer Number' %}{% endif %}
 
     {% set lblMsrp = 'zanders.search.msrp'|trans %}
     {% if 'zanders.' in lblMsrp|lower or lblMsrp == '' %}{% set lblMsrp = 'MSRP' %}{% endif %}
 
-    <ul class="search-suggest-container"
-        id="search-suggest-listbox"
-        aria-label="{{ 'header.searchDropdownTitle'|trans|striptags }}">
+    {% set term = page.searchTerm|trim %}
+    {% set termUpper = term|upper %}
+    {% set termLower = term|lower %}
+    {% set termCap = term|capitalize %}
 
-        {% block layout_search_suggest_results %}
-            {% if page.searchResult.total > 0 %}
-                <li class="search-suggest-header" aria-hidden="true">
-                    <span class="search-suggest-header-title">
-                        {{ lblProductsTitle }}
-                    </span>
-                </li>
+    {% set matchingCategories = page.extensions.matchingCategories ? page.extensions.matchingCategories.all : [] %}
+    {% set hasMatchedCategories = matchingCategories|length > 0 %}
+
+    <div class="search-suggest-container zanders-search-popup"
+         id="search-suggest-listbox"
+         aria-label="{{ 'header.searchDropdownTitle'|trans|striptags }}">
+
+        <div class="zanders-search-popup-top">
+            <div class="zanders-search-popup-term">
+                <span class="zanders-search-popup-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.4874 1.64844C5.1644 1.64844 1.6499 5.16294 1.6499 9.48594C1.6499 13.8089 5.1644 17.3234 9.4874 17.3234C13.8104 17.3234 17.3249 13.8089 17.3249 9.48594C17.3249 5.16294 13.8104 1.64844 9.4874 1.64844ZM9.4874 11.3422H7.0124C6.67415 11.3422 6.39365 11.0617 6.39365 10.7234C6.39365 10.3852 6.67415 10.1047 7.0124 10.1047H9.4874C9.82565 10.1047 10.1062 10.3852 10.1062 10.7234C10.1062 11.0617 9.82565 11.3422 9.4874 11.3422ZM11.9624 8.86719H7.0124C6.67415 8.86719 6.39365 8.58669 6.39365 8.24844C6.39365 7.91019 6.67415 7.62969 7.0124 7.62969H11.9624C12.3007 7.62969 12.5812 7.91019 12.5812 8.24844C12.5812 8.58669 12.3007 8.86719 11.9624 8.86719Z" fill="#292D32"/>
+                        <path d="M17.5729 18.1482C17.4244 18.1482 17.2759 18.0904 17.1686 17.9832L15.6341 16.4487C15.4114 16.2259 15.4114 15.8629 15.6341 15.6319C15.8569 15.4092 16.2199 15.4092 16.4509 15.6319L17.9854 17.1664C18.2081 17.3892 18.2081 17.7522 17.9854 17.9832C17.8699 18.0904 17.7214 18.1482 17.5729 18.1482Z" fill="#292D32"/>
+                    </svg>
+                </span>
+                <span class="zanders-search-popup-term-text">{{ page.searchTerm }}</span>
+            </div>
+            <button type="button"
+                    class="zanders-search-popup-close"
+                    data-zanders-search-close="true"
+                    aria-label="Close search results">
+                &times;
+            </button>
+        </div>
+
+        <div class="zanders-search-popup-body{% if not hasMatchedCategories %} is-single-col{% endif %}">
+            {% if hasMatchedCategories %}
+                <aside class="zanders-search-categories-col">
+                    <div class="zanders-search-col-header">CATEGORIES</div>
+                    <ul class="list-unstyled m-0 zanders-search-categories-list">
+                        {% for cat in matchingCategories %}
+                            <li>
+                                <a href="{{ seoUrl('frontend.navigation.page', { navigationId: cat.id }) }}"
+                                   class="zanders-search-category-link">
+                                    {% if term|length > 0 %}
+                                        {{ cat.name
+                                            |replace({
+                                                (termUpper): '<span class="search-highlight">' ~ termUpper ~ '</span>',
+                                                (termLower): '<span class="search-highlight">' ~ termLower ~ '</span>',
+                                                (termCap): '<span class="search-highlight">' ~ termCap ~ '</span>'
+                                            })|raw }}
+                                    {% else %}
+                                        {{ cat.name }}
+                                    {% endif %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </aside>
             {% endif %}
 
-            {% for product in page.searchResult.entities %}
-                {% block layout_search_suggest_result_product %}
-                    {% set productCategories = page.extensions.productCategories ? page.extensions.productCategories.all[product.id] : [] %}
-                    {% set categoryKey = productCategories ? productCategories|join(' > ') : '' %}
-                    {% set prevIndex = loop.index0 - 1 %}
-                    {% set prevProduct = prevIndex >= 0 ? page.searchResult.entities[prevIndex] : null %}
-                    {% set prevCategories = (prevProduct and page.extensions.productCategories) ? page.extensions.productCategories.all[prevProduct.id] : [] %}
-                    {% set prevKey = prevCategories ? prevCategories|join(' > ') : '' %}
+            <div class="zanders-search-products-col">
+                <div class="zanders-search-col-header">
+                    {{ lblProductsTitle }}
+                </div>
 
-                    {% if categoryKey and (loop.first or categoryKey != prevKey) %}
-                        <li class="search-suggest-matches-bar" aria-hidden="true">
-                            <span class="matches-bar-label">{{ lblMatchesIn }}:</span>
-                            {% for crumb in productCategories %}
-                                <span class="matches-bar-pill">{{ crumb }}</span>
-                            {% endfor %}
-                        </li>
-                    {% endif %}
+                <ul class="list-unstyled m-0 zanders-search-products-list">
+                    {% block layout_search_suggest_results %}
+                        {% for product in page.searchResult.entities %}
+                            {% block layout_search_suggest_result_product %}
+                                {% set productCategories = page.extensions.productCategories ? page.extensions.productCategories.all[product.id] : [] %}
+                                {% set categoryKey = productCategories ? productCategories|join(' > ') : '' %}
+                                {% set prevIndex = loop.index0 - 1 %}
+                                {% set prevProduct = prevIndex >= 0 ? page.searchResult.entities[prevIndex] : null %}
+                                {% set prevCategories = (prevProduct and page.extensions.productCategories) ? page.extensions.productCategories.all[prevProduct.id] : [] %}
+                                {% set prevKey = prevCategories ? prevCategories|join(' > ') : '' %}
 
-                    <li class="search-suggest-product js-result">
-                        {% block layout_search_suggest_result_link %}
-                            <a href="{{ seoUrl('frontend.detail.page', {productId: product.id}) }}"
-                               title="{{ product.translated.name }}"
-                               class="search-suggest-product-link">
-                                <div class="search-suggest-product-row">
-                                    {% block layout_search_suggest_result_image %}
-                                        <div class="search-suggest-product-image-container">
-                                            {% set altAttribute = product.cover.media.translated.alt ?: product.translated.name %}
-                                            {% set titleAttribute = altAttribute ? (product.cover.media.translated.title ?: product.translated.name) : '' %}
-                                            {% set attributes = {
-                                                class: 'search-suggest-product-image',
-                                                title: titleAttribute,
-                                                alt: altAttribute
-                                            } %}
+                                {% if categoryKey and (loop.first or categoryKey != prevKey) %}
+                                    <li class="search-suggest-matches-bar" aria-hidden="true">
+                                        <span class="matches-bar-label">{{ lblMatchesIn }}:</span>
+                                        {% for crumb in productCategories %}
+                                            <span class="matches-bar-pill">{{ crumb }}</span>
+                                        {% endfor %}
+                                    </li>
+                                {% endif %}
 
-                                            {% if product.cover.media.url and product.cover.media.isSpatialObject() == false %}
-                                                {% sw_thumbnails 'search-suggest-product-image-thumbnails' with {
-                                                    media: product.cover.media,
-                                                    sizes: {
-                                                        default: '120px'
-                                                    },
-                                                    attributes: attributes
+                                {% set price = product.calculatedPrice %}
+                                {% if product.calculatedPrices.count > 0 %}
+                                    {% set price = product.calculatedPrices.last %}
+                                {% endif %}
+                                {% if product.variantListingConfig.displayParent and product.parentId === null %}
+                                    {% set price = product.calculatedCheapestPrice %}
+                                {% endif %}
+                                {% set msrpVal = (product.translated.customFields.msrp ?: product.customFields.msrp) ?: (price.listPrice ? price.listPrice.price : price.unitPrice) %}
+                                {% set inStock = (product.availableStock ?? 0) > 0 %}
+
+                                <li class="search-suggest-product js-result">
+                                    <div class="search-suggest-product-row">
+                                        <a href="{{ seoUrl('frontend.detail.page', {productId: product.id}) }}"
+                                           title="{{ product.translated.name }}"
+                                           class="search-suggest-product-link">
+                                            <div class="search-suggest-product-image-container">
+                                                {% set altAttribute = product.cover.media.translated.alt ?: product.translated.name %}
+                                                {% set titleAttribute = altAttribute ? (product.cover.media.translated.title ?: product.translated.name) : '' %}
+                                                {% set attributes = {
+                                                    class: 'search-suggest-product-image',
+                                                    title: titleAttribute,
+                                                    alt: altAttribute
                                                 } %}
-                                            {% else %}
-                                                {% sw_icon 'placeholder' style {
-                                                    size: 'lg'
-                                                } %}
-                                            {% endif %}
-                                        </div>
-                                    {% endblock %}
 
-                                    <div class="search-suggest-product-info">
-                                        {% block layout_search_suggest_result_name %}
-                                            <div class="search-suggest-product-name">
-                                                {% set term = page.searchTerm|trim %}
-                                                {% if term|length > 0 %}
-                                                    {% set termUpper = term|upper %}
-                                                    {% set termLower = term|lower %}
-                                                    {% set termCap = term|capitalize %}
-                                                    {{ product.translated.name
-                                                        |replace({
-                                                            (termUpper): '<span class="search-highlight">' ~ termUpper ~ '</span>',
-                                                            (termLower): '<span class="search-highlight">' ~ termLower ~ '</span>',
-                                                            (termCap): '<span class="search-highlight">' ~ termCap ~ '</span>'
-                                                        })|raw }}
+                                                {% if product.cover.media.url and product.cover.media.isSpatialObject() == false %}
+                                                    {% sw_thumbnails 'search-suggest-product-image-thumbnails' with {
+                                                        media: product.cover.media,
+                                                        sizes: { default: '120px' },
+                                                        attributes: attributes
+                                                    } %}
                                                 {% else %}
-                                                    {{ product.translated.name }}
+                                                    {% sw_icon 'placeholder' style { size: 'lg' } %}
                                                 {% endif %}
                                             </div>
-                                        {% endblock %}
 
-                                        <div class="search-suggest-product-meta">
-                                            {% if product.productNumber %}
-                                                <div class="search-suggest-meta-item">
-                                                    <span class="meta-label">{{ lblItemNumber }}:</span>
-                                                    <span class="meta-value">{{ product.productNumber }}</span>
+                                            <div class="search-suggest-product-info">
+                                                <div class="search-suggest-product-name">
+                                                    {% if term|length > 0 %}
+                                                        {{ product.translated.name
+                                                            |replace({
+                                                                (termUpper): '<span class="search-highlight">' ~ termUpper ~ '</span>',
+                                                                (termLower): '<span class="search-highlight">' ~ termLower ~ '</span>',
+                                                                (termCap): '<span class="search-highlight">' ~ termCap ~ '</span>'
+                                                            })|raw }}
+                                                    {% else %}
+                                                        {{ product.translated.name }}
+                                                    {% endif %}
                                                 </div>
+
+                                                <div class="search-suggest-product-meta">
+                                                    {% if product.productNumber %}
+                                                        <div class="search-suggest-meta-item">
+                                                            <span class="meta-label">{{ lblItemNumber }}:</span>
+                                                            <span class="meta-value">{{ product.productNumber }}</span>
+                                                        </div>
+                                                    {% endif %}
+
+                                                    {% if product.ean %}
+                                                        <div class="search-suggest-meta-item">
+                                                            <span class="meta-label">{{ lblUpc }}:</span>
+                                                            <span class="meta-value">{{ product.ean }}</span>
+                                                        </div>
+                                                    {% endif %}
+
+                                                    {% if product.manufacturerNumber %}
+                                                        <div class="search-suggest-meta-item">
+                                                            <span class="meta-label">{{ lblMfgNumber }}:</span>
+                                                            <span class="meta-value">{{ product.manufacturerNumber }}</span>
+                                                        </div>
+                                                    {% endif %}
+
+                                                    <div class="search-suggest-meta-item zanders-search-price-val">
+                                                        {{ price.unitPrice|currency }}
+                                                    </div>
+
+                                                    <div class="search-suggest-meta-item">
+                                                        <span class="meta-label">{{ lblMsrp }}:</span>
+                                                        <span class="meta-value">{{ msrpVal|currency }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+
+                                        <div class="zanders-search-product-action">
+                                            {% if inStock %}
+                                                <form action="{{ path('frontend.checkout.line-item.add') }}"
+                                                      method="post"
+                                                      class="m-0"
+                                                      data-add-to-cart="true">
+                                                    <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas">
+                                                    <input type="hidden" name="lineItems[{{ product.id }}][id]" value="{{ product.id }}">
+                                                    <input type="hidden" name="lineItems[{{ product.id }}][referencedId]" value="{{ product.id }}">
+                                                    <input type="hidden" name="lineItems[{{ product.id }}][type]" value="product">
+                                                    <input type="hidden" name="lineItems[{{ product.id }}][stackable]" value="1">
+                                                    <input type="hidden" name="lineItems[{{ product.id }}][removable]" value="1">
+                                                    <input type="hidden" name="lineItems[{{ product.id }}][quantity]" value="{{ product.minPurchase ?: 1 }}">
+                                                    <button type="submit" class="btn zanders-quick-add-btn">
+                                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                                                        </svg>
+                                                        <span>QUICK ADD TO CART</span>
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <a href="{{ seoUrl('frontend.detail.page', {productId: product.id}) }}"
+                                                   class="btn zanders-quick-add-btn">
+                                                    <span>VIEW PRODUCT</span>
+                                                </a>
                                             {% endif %}
-
-                                            {% if product.ean %}
-                                                <div class="search-suggest-meta-item">
-                                                    <span class="meta-label">{{ lblUpc }}:</span>
-                                                    <span class="meta-value">{{ product.ean }}</span>
-                                                </div>
-                                            {% endif %}
-
-                                            {% if product.manufacturerNumber %}
-                                                <div class="search-suggest-meta-item">
-                                                    <span class="meta-label">{{ lblMfgNumber }}:</span>
-                                                    <span class="meta-value">{{ product.manufacturerNumber }}</span>
-                                                </div>
-                                            {% endif %}
-
-                                            {% block layout_search_suggest_result_price %}
-                                                <div class="search-suggest-meta-item">
-                                                    <span class="meta-label">{{ lblMsrp }}:</span>
-                                                    <span class="meta-value">
-                                                        {% set price = product.calculatedPrice %}
-                                                        {% if product.calculatedPrices.count > 0 %}
-                                                            {% set price = product.calculatedPrices.last %}
-                                                        {% endif %}
-
-                                                        {% if product.variantListingConfig.displayParent and product.parentId === null %}
-                                                            {% set price = product.calculatedCheapestPrice %}
-                                                        {% endif %}
-
-                                                        {{ (price.listPrice ? price.listPrice.price : price.unitPrice)|currency }}
-                                                    </span>
-                                                </div>
-                                            {% endblock %}
                                         </div>
                                     </div>
-                                </div>
-                            </a>
-                        {% endblock %}
-                    </li>
-                {% endblock %}
-            {% endfor %}
-        {% endblock %}
+                                </li>
+                            {% endblock %}
+                        {% endfor %}
+                    {% endblock %}
+                </ul>
+            </div>
+        </div>
 
         {% block layout_search_suggest_result_total %}
             {% if page.searchResult.total == 0 %}
-                {% block layout_search_suggest_no_result %}
-                    <li class="search-suggest-no-result" id="search-suggest-result-info">
-                        {{ 'header.searchNoResult'|trans|sw_sanitize }}
-                    </li>
-                {% endblock %}
+                <div class="search-suggest-no-result" id="search-suggest-result-info">
+                    {{ 'header.searchNoResult'|trans|sw_sanitize }}
+                </div>
             {% else %}
-                {% block layout_search_suggest_result_total_result %}
-                    <li class="js-result search-suggest-total">
-                        <div class="row align-items-center g-0">
-                            {% block layout_search_suggest_result_total_link %}
-                                <div class="col">
-                                    <a href="{{ path('frontend.search.page') }}?search={{ page.searchTerm }}"
-                                       title="{{ 'header.searchAllResults'|trans|striptags }}"
-                                       aria-label="{{ 'header.searchAllResults'|trans|striptags }}"
-                                       class="search-suggest-total-link">
-                                        {% sw_icon 'arrow-head-right' style { size: 'sm' } %}
-                                        {{ 'header.searchAllResults'|trans|sw_sanitize }}
-                                    </a>
-                                </div>
-                            {% endblock %}
-
-                            {% block layout_search_suggest_result_total_count %}
-                                <div class="col-auto search-suggest-total-count" id="search-suggest-result-info">
-                                    {{ 'header.searchResults'|trans({
-                                        '%count%': page.searchResult.total,
-                                    })|sw_sanitize }}
-                                </div>
-                            {% endblock %}
+                <div class="js-result search-suggest-total">
+                    <div class="row align-items-center g-0">
+                        <div class="col">
+                            <a href="{{ path('frontend.search.page') }}?search={{ page.searchTerm }}"
+                               title="{{ 'header.searchAllResults'|trans|striptags }}"
+                               aria-label="{{ 'header.searchAllResults'|trans|striptags }}"
+                               class="search-suggest-total-link">
+                                {% sw_icon 'arrow-head-right' style { size: 'sm' } %}
+                                {{ 'header.searchAllResults'|trans|sw_sanitize }}
+                            </a>
                         </div>
-                    </li>
-                {% endblock %}
+                        <div class="col-auto search-suggest-total-count" id="search-suggest-result-info">
+                            {{ 'header.searchResults'|trans({ '%count%': page.searchResult.total })|sw_sanitize }}
+                        </div>
+                    </div>
+                </div>
             {% endif %}
         {% endblock %}
-    </ul>
+    </div>
 {% endblock %}

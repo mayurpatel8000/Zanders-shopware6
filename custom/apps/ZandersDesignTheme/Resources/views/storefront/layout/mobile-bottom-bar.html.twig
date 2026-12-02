@@ -1,0 +1,61 @@
+{% set isLoggedIn = context.customer and not context.customer.guest %}
+{% set isAccountActive = activeRoute starts with('frontend.account') and activeRoute is not same as('frontend.account.logout.page') and activeRoute is not same as('frontend.account.login.page') %}
+{% set offcanvasCartOptions = {
+    autoFocus: true
+} %}
+
+<nav class="zanders-mobile-bottom-bar d-md-none" aria-label="Mobile quick navigation">
+    <a href="{{ isLoggedIn ? path('frontend.account.home.page') : path('frontend.account.login.page') }}"
+       class="zanders-mobile-bottom-item{% if isAccountActive %} is-active{% endif %}"
+       title="{{ 'account.myAccount'|trans|striptags }}"
+       {% if isAccountActive %}aria-current="page"{% endif %}>
+        <span class="zanders-mobile-bottom-icon-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </span>
+        <span class="zanders-mobile-bottom-label">{{ 'account.myAccount'|trans|sw_sanitize }}</span>
+    </a>
+
+    <div class="zanders-mobile-bottom-item zanders-mobile-bottom-cart"
+         data-off-canvas-cart="true"
+         data-off-canvas-cart-options="{{ offcanvasCartOptions|json_encode }}">
+        <a class="zanders-mobile-bottom-cart-link"
+           href="{{ path('frontend.checkout.cart.page') }}"
+           data-cart-widget="true"
+           title="{{ 'checkout.cartTitle'|trans|striptags }}"
+           aria-label="{{ 'checkout.cartTitle'|trans|striptags }}"
+           aria-haspopup="dialog">
+            {% sw_include '@Storefront/storefront/layout/header/actions/cart-widget.html.twig' %}
+        </a>
+    </div>
+
+    {% if isLoggedIn %}
+        <a href="{{ path('frontend.account.logout.page') }}"
+           class="zanders-mobile-bottom-item"
+           title="{{ 'account.logout'|trans|striptags }}">
+            <span class="zanders-mobile-bottom-icon-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </span>
+            <span class="zanders-mobile-bottom-label">{{ 'account.logout'|trans|sw_sanitize }}</span>
+        </a>
+    {% else %}
+        <a href="{{ path('frontend.account.login.page') }}"
+           class="zanders-mobile-bottom-item{% if activeRoute is same as('frontend.account.login.page') %} is-active{% endif %}"
+           title="{{ 'account.loginSubmit'|trans|striptags }}">
+            <span class="zanders-mobile-bottom-icon-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <polyline points="10 17 15 12 10 7"/>
+                    <line x1="15" y1="12" x2="3" y2="12"/>
+                </svg>
+            </span>
+            <span class="zanders-mobile-bottom-label">{{ 'account.loginSubmit'|trans|sw_sanitize }}</span>
+        </a>
+    {% endif %}
+</nav>

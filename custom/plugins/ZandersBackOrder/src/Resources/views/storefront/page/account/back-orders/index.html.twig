@@ -1,0 +1,72 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{% block page_account_main_content %}
+    <div class="account-orders zanders-account-back-orders">
+        <div class="account-welcome">
+            <h1>MY BACK ORDER LIST</h1>
+            <p>View and manage your back-order requests and back-in-stock notifications.</p>
+        </div>
+
+        <div class="zanders-account-panel">
+            {% if subscriptions|length == 0 %}
+                <div class="alert alert-info mb-0" role="alert">
+                    You do not have any active back-order requests or stock notifications.
+                </div>
+            {% else %}
+                <div class="zanders-orders-table-wrap">
+                    <div class="zanders-orders-table-header d-none d-md-grid">
+                        <div>Product</div>
+                        <div>Item Number</div>
+                        <div>Qty</div>
+                        <div>Type</div>
+                        <div>Status</div>
+                        <div class="text-end">Actions</div>
+                    </div>
+
+                    <ul class="account-orders-overview list-unstyled zanders-orders-list">
+                        {% for sub in subscriptions %}
+                            <li class="order-table zanders-order-table-item" data-back-order-row="{{ sub.productId }}">
+                                <div class="zanders-order-row">
+                                    <div class="zanders-order-cell" data-label="Product">
+                                        {% if sub.product %}
+                                            <a href="{{ seoUrl('frontend.detail.page', { productId: sub.productId }) }}" class="text-decoration-none text-dark fw-semibold">
+                                                {{ sub.product.translated.name }}
+                                            </a>
+                                        {% else %}
+                                            {{ sub.productId }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="zanders-order-cell" data-label="Item Number">
+                                        {{ sub.product ? sub.product.productNumber : '-' }}
+                                    </div>
+                                    <div class="zanders-order-cell" data-label="Qty">
+                                        {{ sub.requestedQty }}
+                                    </div>
+                                    <div class="zanders-order-cell" data-label="Type">
+                                        {{ sub.type == 'back_order' ? 'Back Order' : 'Notify Me' }}
+                                    </div>
+                                    <div class="zanders-order-cell text-capitalize" data-label="Status">
+                                        {{ sub.status }}
+                                    </div>
+                                    <div class="zanders-order-cell zanders-order-actions-cell">
+                                        {% if sub.status == 'pending' %}
+                                            <button type="button"
+                                                    class="btn btn-link p-0 zanders-view-order-btn"
+                                                    data-zanders-back-order-cancel="true"
+                                                    data-product-id="{{ sub.productId }}"
+                                                    data-unsubscribe-url="{{ path('frontend.zanders.back_order.unsubscribe') }}">
+                                                Cancel
+                                            </button>
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

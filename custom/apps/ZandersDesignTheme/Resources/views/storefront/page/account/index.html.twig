@@ -1,0 +1,136 @@
+{% sw_extends '@Storefront/storefront/page/account/index.html.twig' %}
+
+{% block page_account_overview %}
+    <div class="account-overview zanders-account-overview">
+        {{ block('page_account_overview_shipping_warning') }}
+        {{ block('page_account_overview_request_group_info') }}
+
+        {% block page_account_overview_welcome %}
+            <div class="account-welcome">
+                <h1>{{ 'account.overviewTitle'|trans|sw_sanitize }}</h1>
+
+                <p class="zanders-account-greeting">
+                    {{ 'account.greetings'|trans|sw_sanitize }}
+                    {{ context.customer.firstName }} {{ context.customer.lastName }} !
+                </p>
+
+                {% block page_account_overview_welcome_intro %}
+                    <p class="zanders-account-intro">{{ 'account.overviewInfo'|trans|sw_sanitize }}</p>
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        <div class="zanders-account-panel">
+            <h2 class="zanders-account-section-title">
+                {{ 'account.overviewProfileHeader'|trans|sw_sanitize }}
+            </h2>
+
+            {% block page_account_overview_main %}
+                <div class="row zanders-account-cards-row">
+                    {% block page_account_overview_profile %}
+                        <div class="col-lg-6 card-col account-overview-card account-overview-profile">
+                            {% block page_account_overview_profile_card %}
+                                <div class="card zanders-account-inner-card">
+                                    <div class="card-body">
+                                        <div class="zanders-account-card-head">
+                                            <span class="zanders-account-card-avatar" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                    <circle cx="12" cy="7" r="4"/>
+                                                </svg>
+                                            </span>
+                                            <div class="zanders-account-card-meta">
+                                                {% block page_account_overview_profile_title %}
+                                                    <h3 class="card-title">
+                                                        Contact Information
+                                                    </h3>
+                                                {% endblock %}
+
+                                                {% block page_account_overview_profile_content %}
+                                                    <p class="mb-1">
+                                                        {% if context.customer.salutation and context.customer.salutation.salutationKey != 'not_specified' %}
+                                                            {{ context.customer.salutation.translated.displayName }}
+                                                        {% endif %}
+                                                        {% if context.customer.title %}
+                                                            {{ context.customer.title }}
+                                                        {% endif %}
+                                                        {{ context.customer.firstName }} {{ context.customer.lastName }}
+                                                    </p>
+                                                {% endblock %}
+
+                                                {% block page_account_overview_profile_company %}
+                                                    {% sw_include '@Storefront/storefront/component/account/customer-overview-personal-company.html.twig' with {
+                                                        customer: context.customer,
+                                                    } %}
+                                                {% endblock %}
+
+                                                {% block page_account_overview_profile_email %}
+                                                    <p class="mb-2">
+                                                        {{ context.customer.email|decodeIdnEmail }}
+                                                    </p>
+                                                {% endblock %}
+
+                                                {% block page_account_overview_profile_actions %}
+                                                    <div class="card-actions zanders-account-card-links">
+                                                        {% block page_account_overview_profile_actions_content %}
+                                                            <a href="{{ path('frontend.account.profile.page') }}" class="zanders-account-arrow-link">
+                                                                <span>{{ 'global.default.edit'|trans|sw_sanitize ?: 'Edit' }}</span>
+                                                                <svg class="zanders-account-arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                                                    <polyline points="12 5 19 12 12 19"/>
+                                                                </svg>
+                                                            </a>
+                                                            <a href="{{ path('frontend.account.profile.page') }}#profilePasswordForm" class="zanders-account-arrow-link">
+                                                                <span>{{ 'account.profileChangePassword'|trans|sw_sanitize }}</span>
+                                                                <svg class="zanders-account-arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                                                    <polyline points="12 5 19 12 12 19"/>
+                                                                </svg>
+                                                            </a>
+                                                        {% endblock %}
+                                                    </div>
+                                                {% endblock %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    <div class="col-lg-6 card-col account-overview-card account-overview-customer-info">
+                        <div class="card zanders-account-inner-card">
+                            <div class="card-body">
+                                <div class="zanders-account-card-head">
+                                    <span class="zanders-account-card-avatar" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </span>
+                                    <div class="zanders-account-card-meta">
+                                        <h3 class="card-title">Customer Info</h3>
+                                        <p class="mb-0">
+                                            Customer Number : {{ context.customer.customerNumber }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+
+            <h2 class="zanders-account-section-title mt-4">
+                {{ 'account.addressModalTitle'|trans|sw_sanitize }}
+            </h2>
+
+            {% block page_account_overview_addresses_include %}
+                {% sw_include '@Storefront/storefront/page/account/address.html.twig' %}
+            {% endblock %}
+
+            {{ block('page_account_overview_newsletter') }}
+            {{ block('page_account_overview_newest_order') }}
+        </div>
+    </div>
+{% endblock %}

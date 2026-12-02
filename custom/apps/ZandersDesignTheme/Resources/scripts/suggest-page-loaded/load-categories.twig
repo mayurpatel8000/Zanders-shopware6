@@ -30,12 +30,10 @@
             {% for catId in product.categoryTree %}
                 {% set lvl = catLevels[catId] ?? 0 %}
                 {% set name = catMap[catId] ?? null %}
-                {# Filter out root navigation categories (level 1 or name = 'zanders' / 'Catalog') if deeper categories exist #}
                 {% if name and lvl > 2 %}
                     {% set crumbs = crumbs|merge([name]) %}
                 {% endif %}
             {% endfor %}
-            {# If crumbs is empty (no level > 2), fallback to level 2 (e.g. Zanders Exclusive, On Sale) #}
             {% if crumbs|length == 0 %}
                 {% for catId in product.categoryTree %}
                     {% set lvl = catLevels[catId] ?? 0 %}
@@ -50,4 +48,23 @@
     {% endfor %}
     
     {% do hook.page.addArrayExtension('productCategories', productCategories) %}
+{% endif %}
+
+{% set searchTerm = hook.page.searchTerm|trim %}
+{% if searchTerm|length > 0 %}
+    {% set matchedCatsResult = services.repository.search('category', {
+        'filter': [
+            { 'type': 'equals', 'field': 'active', 'value': true },
+            { 'type': 'contains', 'field': 'name', 'value': searchTerm }
+        ],
+        'limit': 12
+    }) %}
+    {% set matchingCategories = [] %}
+    {% for cat in matchedCatsResult %}
+        {% set catName = cat.translated.name %}
+        {% if cat.level > 1 and catName != 'Catalog' %}
+            {% set matchingCategories = matchingCategories|merge([{ 'id': cat.id, 'name': catName }]) %}
+        {% endif %}
+    {% endfor %}
+    {% do hook.page.addArrayExtension('matchingCategories', matchingCategories) %}
 {% endif %}

@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults public="true"/>
+
+        <service id="Zanders\BackOrder\Core\Content\BackOrder\BackOrderSubscriptionDefinition">
+            <tag name="shopware.entity.definition" entity="zanders_back_order_subscription"/>
+        </service>
+
+        <service id="Zanders\BackOrder\Service\BackOrderService">
+            <argument type="service" id="zanders_back_order_subscription.repository"/>
+        </service>
+
+        <service id="Zanders\BackOrder\Service\BackInStockNotifierService">
+            <argument type="service" id="zanders_back_order_subscription.repository"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Mail\Service\MailService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="Zanders\BackOrder\Subscriber\ProductStockUpdatedSubscriber">
+            <argument type="service" id="Zanders\BackOrder\Service\BackInStockNotifierService"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="Zanders\BackOrder\Storefront\Controller\BackOrderController" public="true">
+            <argument type="service" id="Zanders\BackOrder\Service\BackOrderService"/>
+            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+    </services>
+</container>

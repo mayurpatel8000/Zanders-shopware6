@@ -1,0 +1,31 @@
+{% sw_extends '@Storefront/storefront/page/account/sidebar.html.twig' %}
+
+{% block page_account_sidebar_header %}
+    {% if not headerWidget %}
+        <div class="card-header account-aside-header">
+            {{ 'account.myAccount'|trans|sw_sanitize }}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block page_account_sidebar_menu_inner %}
+    {{ parent() }}
+
+    {% if config('core.cart.wishlistEnabled') %}
+        <a href="{{ path('frontend.wishlist.page') }}"
+           title="{{ 'header.wishlist'|trans|striptags }}"
+           class="list-group-item list-group-item-action account-aside-item{% if activeRoute is same as('frontend.wishlist.page') %} is-active{% endif %}"
+           {% if activeRoute is same as('frontend.wishlist.page') %} aria-current="page"{% endif %}>
+            {{ 'header.wishlist'|trans|sw_sanitize }}
+        </a>
+    {% endif %}
+
+    {% if config('ZandersBackOrder.config.enabled') is not same as(false) %}
+        <a href="{{ path('frontend.account.back_orders.page') }}"
+           title="My Back Order List"
+           class="list-group-item list-group-item-action account-aside-item{% if activeRoute is same as('frontend.account.back_orders.page') %} is-active{% endif %}"
+           {% if activeRoute is same as('frontend.account.back_orders.page') %} aria-current="page"{% endif %}>
+            My Back Order List
+        </a>
+    {% endif %}
+{% endblock %}

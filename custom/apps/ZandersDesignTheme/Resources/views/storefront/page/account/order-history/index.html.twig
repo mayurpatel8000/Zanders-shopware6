@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/page/account/order-history/index.html.twig' %}
+
+{% block page_account_orders_overview %}
+    <div class="zanders-orders-table-wrap">
+        <div class="zanders-orders-table-header d-none d-md-grid">
+            <div>{{ 'account.orderNumber'|trans|replace({':': ''})|sw_sanitize }}</div>
+            <div>{{ 'account.orderHeadline'|trans|replace({':': ''})|sw_sanitize }}</div>
+            <div>{{ 'account.orderStatus'|trans|replace({':': ''})|sw_sanitize }}</div>
+            <div>{{ 'account.orderPaymentStatus'|trans|sw_sanitize }}</div>
+            <div>{{ 'account.orderItemTotal'|trans|replace({':': ''})|sw_sanitize }}</div>
+            <div class="text-end">{{ 'account.orderActions'|trans|sw_sanitize }}</div>
+        </div>
+
+        <ul class="account-orders-overview list-unstyled zanders-orders-list">
+            {% block page_account_orders_table %}
+                {% block page_account_orders_table_body %}
+                    {% for order in page.orders.entities %}
+                        <li class="order-table zanders-order-table-item" data-order-detail-loader="true">
+                            {% sw_include '@Storefront/storefront/page/account/order-history/order-item.html.twig' %}
+                        </li>
+                    {% endfor %}
+                {% endblock %}
+            {% endblock %}
+        </ul>
+    </div>
+{% endblock %}

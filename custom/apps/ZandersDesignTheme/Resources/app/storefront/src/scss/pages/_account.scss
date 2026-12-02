@@ -1,0 +1,1165 @@
+// =============================================================================
+// Zanders My Account Pages Redesign
+// =============================================================================
+
+.zanders-account-layout {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    padding-bottom: 40px;
+    align-items: flex-start;
+
+    // 1. Left Sidebar
+    .account-content-aside {
+        @include media-breakpoint-down(lg) {
+            margin-bottom: 24px;
+        }
+
+        .account-aside {
+            .account-menu-inner {
+                background-color: #ffffff;
+                border: 0;
+                border-radius: 0;
+                box-shadow: 0 2px 14px rgba(0, 0, 0, 0.10);
+                overflow: hidden;
+            }
+
+            .account-aside-header {
+                background-color: $zanders-red;
+                color: #ffffff;
+                text-transform: uppercase;
+                text-align: center;
+                font-size: 16px;
+                font-weight: 500;
+                letter-spacing: 0.4px;
+                padding: 16px 20px;
+                border: 0;
+                border-radius: 0;
+            }
+
+            .account-aside-list-group {
+                .account-aside-item {
+                    background-color: #ffffff;
+                    color: #111827;
+                    font-size: 14px;
+                    line-height: 1.4;
+                    font-weight: 400;
+                    text-transform: uppercase;
+                    letter-spacing: 0.3px;
+                    padding: 15px 20px;
+                    border: 0;
+                    border-bottom: 1px solid #9CA3AF;
+                    border-radius: 0;
+                    transition: color 0.15s ease, background-color 0.15s ease;
+
+                    &:hover,
+                    &:focus {
+                        color: $zanders-red;
+                        background-color: #ffffff;
+                    }
+
+                    &.is-active {
+                        color: #111827;
+                        font-weight: 700;
+                        background-color: #ffffff;
+                    }
+                }
+            }
+
+            .account-aside-footer {
+                background-color: #ffffff;
+                border: 0;
+                padding: 15px 20px;
+                border-radius: 0;
+
+                .account-aside-btn {
+                    color: $zanders-red !important;
+                    font-size: 14px;
+                    line-height: 1.4;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    letter-spacing: 0.3px;
+                    padding: 0;
+                    text-decoration: none;
+                    display: block;
+                    width: 100%;
+                    text-align: left;
+
+                    .icon {
+                        display: none;
+                    }
+
+                    &:hover {
+                        color: darken($zanders-red, 8%) !important;
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. Main Content Header & Typography
+    .account-content-main {
+        .account-welcome h1,
+        > h1.account-welcome,
+        .account-address-form h1.account-welcome,
+        .account-orders .account-welcome h1,
+        .account-profile .account-welcome h1 {
+            color: $zanders-red;
+            font-size: 32px;
+            line-height: 1.2;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid $zanders-red;
+            margin: 0 0 18px 0;
+
+            @include media-breakpoint-between(lg, xl) {
+                font-size: 26px;
+            }
+
+            @include media-breakpoint-down(md) {
+                font-size: 22px;
+            }
+        }
+
+        .zanders-account-greeting {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0 0 6px 0;
+        }
+
+        .zanders-account-intro,
+        .account-welcome p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #374151;
+            margin-bottom: 20px;
+        }
+    }
+
+    // 3. White Elevated Content Panel
+    .zanders-account-panel,
+    .account-address-form > .card,
+    .account-profile .account-profile-personal,
+    .account-profile .account-profile-credentials,
+    .account-profile .profile-content .card {
+        background-color: #ffffff;
+        border: 1px solid #F3F4F6;
+        border-radius: 0;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+        padding: 28px 32px;
+
+        @include media-breakpoint-down(md) {
+            padding: 18px 16px;
+        }
+    }
+
+    .account-profile {
+        .account-profile-mail-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-right: 6px;
+        }
+
+        .account-profile-mail {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .account-profile-change {
+            font-size: 14px;
+            font-weight: 600;
+            color: $zanders-red;
+            text-decoration: underline;
+
+            &:hover {
+                color: darken($zanders-red, 8%);
+            }
+        }
+    }
+
+    .zanders-account-section-title,
+    .account-profile .card-title {
+        font-size: 18px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        color: #111827;
+        padding-bottom: 8px;
+        border-bottom: 1.5px solid #4B5563;
+        margin: 0 0 18px 0;
+
+        @include media-breakpoint-down(md) {
+            font-size: 16px;
+        }
+    }
+
+    .zanders-account-cards-row + .zanders-account-section-title {
+        margin-top: 36px;
+
+        @include media-breakpoint-down(md) {
+            margin-top: 28px;
+        }
+    }
+
+    // 4. Dashboard & Address Book Inner Cards
+    .zanders-account-cards-row,
+    .js-account-overview-addresses {
+        row-gap: 20px;
+    }
+
+    .account-overview-card {
+        margin-bottom: 0;
+
+        .card,
+        .zanders-account-inner-card {
+            background-color: #ffffff;
+            border: 1px solid #F3F4F6;
+            border-radius: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            height: 100%;
+
+            .card-body {
+                padding: 20px 24px;
+
+                @include media-breakpoint-down(md) {
+                    padding: 16px;
+                }
+            }
+
+            .card-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #111827;
+                border-bottom: 0;
+                padding-bottom: 0;
+                text-transform: none;
+                margin-bottom: 8px;
+            }
+
+            p,
+            .address {
+                font-size: 15px;
+                line-height: 1.6;
+                color: #6B7280;
+            }
+        }
+    }
+
+    .zanders-account-card-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .zanders-account-card-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: #F3F4F6;
+        color: #6B7280;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .zanders-account-card-meta {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .zanders-account-card-links {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 16px;
+        width: 100%;
+    }
+
+    .zanders-account-arrow-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        max-width: none;
+        color: $zanders-red;
+        font-size: 14px;
+        line-height: 1.3;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: color 0.15s ease;
+
+        .zanders-account-arrow-icon {
+            flex-shrink: 0;
+            display: block;
+        }
+
+        &:hover,
+        &:focus {
+            color: darken($zanders-red, 8%);
+            text-decoration: underline;
+        }
+    }
+
+    .account-overview-newsletter,
+    .account-overview-newest-order {
+        margin-top: 24px;
+    }
+
+    // 5. Orders Flat Zebra Table (My Open Orders)
+    .zanders-orders-table-wrap {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .zanders-orders-table-header {
+        grid-template-columns: 1.1fr 1.1fr 1fr 1.1fr 0.9fr 0.9fr;
+        gap: 12px;
+        align-items: center;
+        background-color: #F3F4F6;
+        border-bottom: 2px solid $zanders-red;
+        padding: 12px 14px;
+        font-size: 15px;
+        font-weight: 600;
+        color: $zanders-red;
+    }
+
+    .zanders-orders-list {
+        margin: 0;
+
+        .zanders-order-table-item {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+
+            &:nth-child(odd) .zanders-order-row {
+                background-color: #ffffff;
+            }
+
+            &:nth-child(even) .zanders-order-row {
+                background-color: #F9FAFB;
+            }
+        }
+    }
+
+    .zanders-order-wrapper {
+        border: 0;
+        margin: 0;
+    }
+
+    .zanders-order-row {
+        display: grid;
+        grid-template-columns: 1.1fr 1.1fr 1fr 1.1fr 0.9fr 0.9fr;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        font-size: 14px;
+        color: #111827;
+        border-bottom: 1px solid #F3F4F6;
+
+        @include media-breakpoint-down(md) {
+            grid-template-columns: 1fr;
+            gap: 6px;
+            padding: 14px;
+            border: 1px solid #E5E7EB;
+            margin-bottom: 10px;
+        }
+    }
+
+    .zanders-order-cell {
+        min-width: 0;
+        word-break: break-word;
+
+        @include media-breakpoint-down(md) {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            &::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: $zanders-red;
+                font-size: 14px;
+            }
+        }
+    }
+
+    .zanders-order-actions-cell {
+        text-align: right;
+
+        @include media-breakpoint-down(md) {
+            text-align: left;
+            justify-content: flex-end;
+
+            &::before {
+                display: none;
+            }
+        }
+    }
+
+    .zanders-view-order-btn,
+    .zanders-order-pay-link {
+        color: $zanders-red !important;
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: underline;
+
+        &:hover {
+            color: darken($zanders-red, 8%) !important;
+        }
+    }
+
+    // Order Details Expandable Panel
+    .order-item-detail {
+        .order-detail-content {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            border-top: 2px solid $zanders-red;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 14px;
+        }
+
+        .order-detail-content-header {
+            background-color: #F3F4F6;
+            border-bottom: 1.5px solid $zanders-red;
+            padding: 12px 18px;
+
+            .order-detail-content-header-cell {
+                font-size: 14px;
+                font-weight: 600;
+                color: $zanders-red;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+        }
+
+        .order-detail-content-body {
+            padding: 0;
+        }
+
+        .order-detail-content-row {
+            padding: 16px 18px;
+            margin: 0;
+            border-bottom: 1px solid #F3F4F6;
+            font-size: 14px;
+            color: #111827;
+
+            @include media-breakpoint-down(md) {
+                padding: 14px;
+            }
+
+            &:last-child {
+                border-bottom: 0;
+            }
+
+            .order-item-detail-image,
+            .line-item-img-container {
+                width: 64px;
+                height: 64px;
+                border: 1px solid #E5E7EB;
+                padding: 4px;
+                background-color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    width: auto;
+                    height: auto;
+                    object-fit: contain;
+                }
+            }
+
+            .order-item-detail-label,
+            .line-item-label {
+                font-size: 15px;
+                font-weight: 600;
+                color: #111827;
+                text-decoration: none;
+
+                &:hover {
+                    color: $zanders-red;
+                }
+            }
+
+            .line-item-details-characteristics,
+            .line-item-ordernumber,
+            .product-wishlist-btn {
+                font-size: 14px;
+                color: #6B7280;
+            }
+
+            .product-wishlist-btn:hover {
+                color: $zanders-red;
+            }
+
+            .order-item-detail-total-price,
+            .line-item-total-price {
+                font-weight: 600;
+                color: #111827;
+            }
+        }
+
+        .order-item-detail-footer {
+            background-color: #F9FAFB;
+            border-top: 1px solid #E5E7EB;
+            padding: 18px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #111827;
+
+            dt {
+                color: #4B5563;
+                font-weight: 500;
+            }
+
+            dd {
+                color: #111827;
+            }
+
+            .order-item-detail-summary-total,
+            dd:last-of-type {
+                color: $zanders-red;
+                font-size: 16px;
+                font-weight: 700;
+            }
+        }
+    }
+
+    // 6. Forms & Buttons inside Account Pages
+    .account-profile,
+    .account-address-form,
+    .address-manager-list-base {
+        .form-label,
+        .address-required-info {
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 0;
+            border: 1px solid #D1D5DB;
+            font-size: 14px;
+
+            &:focus {
+                border-color: $zanders-red;
+                box-shadow: 0 0 0 1px $zanders-red;
+            }
+        }
+
+        .btn-primary,
+        .profile-form-submit,
+        .address-form-submit {
+            background-color: $zanders-red !important;
+            border-color: $zanders-red !important;
+            color: #ffffff !important;
+            border-radius: 0 !important;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 14px !important;
+            letter-spacing: 0.4px;
+            padding: 10px 24px !important;
+            line-height: 1.4;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+
+            &:hover,
+            &:focus {
+                background-color: darken($zanders-red, 8%) !important;
+                border-color: darken($zanders-red, 8%) !important;
+                color: #ffffff !important;
+            }
+        }
+
+        .account-address-back {
+            background-color: transparent !important;
+            border: 1.5px solid #2B3136 !important;
+            color: #2B3136 !important;
+            border-radius: 0 !important;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 14px !important;
+            letter-spacing: 0.4px;
+            padding: 9px 22px !important;
+            line-height: 1.4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+
+            .icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+                color: currentColor;
+
+                > svg {
+                    top: 0 !important;
+                    position: static !important;
+                    display: block;
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+
+            &:hover,
+            &:focus {
+                background-color: #2B3136 !important;
+                color: #ffffff !important;
+            }
+        }
+    }
+}
+
+// Wishlist Page Heading & Panel Styling
+.wishlist-page {
+    .zanders-account-layout .account-content-main .account-welcome h1.wishlist-headline {
+        color: $zanders-red;
+        font-size: 32px;
+        font-weight: 500;
+        text-transform: uppercase;
+        padding-bottom: 10px;
+        border-bottom: 2px solid $zanders-red;
+        margin-bottom: 24px;
+
+        @include media-breakpoint-between(lg, xl) {
+            font-size: 26px;
+        }
+
+        @include media-breakpoint-down(md) {
+            font-size: 22px;
+        }
+    }
+
+    .zanders-wishlist-panel {
+        padding: 24px 28px;
+
+        @include media-breakpoint-down(md) {
+            padding: 16px;
+        }
+    }
+
+    .zanders-wishlist-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 16px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #E5E7EB;
+        font-size: 14px;
+        color: #374151;
+
+        .zanders-wishlist-count {
+            font-size: 14px;
+            color: #374151;
+        }
+    }
+
+    .zanders-wishlist-limiter {
+        font-size: 14px;
+        flex-shrink: 0;
+        white-space: nowrap;
+
+        label,
+        span {
+            white-space: nowrap;
+        }
+
+        .zanders-wishlist-limit-select {
+            width: auto;
+            min-width: 72px;
+            font-size: 14px;
+            border-radius: 0;
+            border: 1px solid #D1D5DB;
+
+            &:focus {
+                border-color: $zanders-red;
+                box-shadow: 0 0 0 1px $zanders-red;
+            }
+        }
+    }
+
+    .zanders-wishlist-grid {
+        row-gap: 24px;
+    }
+
+    .zanders-wishlist-bottombar {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #E5E7EB;
+    }
+
+    .zanders-wishlist-actions-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1.5px solid #4B5563;
+    }
+
+    .zanders-wishlist-go-back {
+        font-size: 14px;
+        font-weight: 500;
+        color: #111827;
+        text-transform: uppercase;
+        text-decoration: underline;
+
+        &:hover {
+            color: $zanders-red;
+        }
+    }
+
+    .zanders-wishlist-bulk-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .zanders-wishlist-bulk-btn {
+        background-color: $zanders-red !important;
+        border: 1px solid $zanders-red !important;
+        border-radius: 0 !important;
+        color: #ffffff !important;
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding: 10px 20px;
+        line-height: 1.2;
+        white-space: nowrap;
+
+        &:hover,
+        &:focus {
+            background-color: $zanders-red-hover !important;
+            border-color: $zanders-red-hover !important;
+            color: #ffffff !important;
+        }
+    }
+
+    .zanders-wishlist-bottom-controls {
+        margin-top: 16px;
+        font-size: 14px;
+        color: #111827;
+
+        .zanders-wishlist-bottom-row-1 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #4B5563;
+        }
+
+        .zanders-wishlist-bottom-row-2 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 14px;
+        }
+
+        .zanders-wishlist-view-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .zanders-wishlist-view-btn {
+            color: #9CA3AF !important;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            &.is-active,
+            &:hover {
+                color: $zanders-red !important;
+            }
+        }
+
+        .zanders-wishlist-hide-oos-btn {
+            font-size: 14px;
+            font-weight: 500;
+            color: $zanders-red !important;
+            text-transform: uppercase;
+            text-decoration: underline !important;
+            margin-left: 8px;
+        }
+    }
+
+    .zanders-wishlist-grid.is-view-list {
+        .cms-listing-col {
+            width: 100%;
+            max-width: 100%;
+            flex: 0 0 100%;
+        }
+
+        .zanders-wishlist-card {
+            @include media-breakpoint-up(md) {
+                flex-direction: row;
+                align-items: center;
+                gap: 24px;
+                padding: 20px 24px;
+
+                .product-image-wrapper {
+                    width: 180px;
+                    height: 150px;
+                    flex-shrink: 0;
+                    margin-bottom: 0;
+                    align-self: center;
+                }
+
+                .zanders-wishlist-card-info {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) 260px;
+                    column-gap: 28px;
+                    row-gap: 8px;
+                    align-items: start;
+                    text-align: left;
+                    width: 100%;
+
+                    .product-name {
+                        grid-column: 1;
+                        grid-row: 1;
+                        margin-bottom: 4px;
+                    }
+
+                    .zanders-wishlist-meta {
+                        grid-column: 1;
+                        grid-row: 2;
+                        margin-bottom: 6px;
+                    }
+
+                    .zanders-wishlist-comment-wrap {
+                        grid-column: 1;
+                        grid-row: 3 / span 2;
+                        max-width: 520px;
+                        margin-bottom: 0;
+
+                        .zanders-wishlist-comment {
+                            min-height: 72px;
+                        }
+                    }
+
+                    .zanders-wishlist-price-row,
+                    .zanders-wishlist-qty-row,
+                    .zanders-wishlist-icon-actions,
+                    .zanders-wishlist-cta-area {
+                        grid-column: 2;
+                        border-left: 1px solid #F3F4F6;
+                        padding-left: 24px;
+                    }
+
+                    .zanders-wishlist-price-row {
+                        grid-row: 1;
+                        margin-bottom: 6px;
+                    }
+
+                    .zanders-wishlist-qty-row {
+                        grid-row: 2;
+                        justify-content: flex-start;
+                        margin-bottom: 8px;
+                    }
+
+                    .zanders-wishlist-icon-actions {
+                        grid-row: 3;
+                        justify-content: flex-start;
+                        margin-bottom: 10px;
+                    }
+
+                    .zanders-wishlist-cta-area {
+                        grid-row: 4;
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+    // Wishlist Card Design
+    .product-box {
+        border: 1px solid #E5E7EB;
+        border-radius: 0;
+        background-color: #ffffff;
+        height: 100%;
+    }
+
+    .zanders-wishlist-card {
+        display: flex;
+        flex-direction: column;
+        padding: 18px 16px;
+        height: 100%;
+
+        .product-image-wrapper {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+
+            .product-image-link,
+            .product-image {
+                max-height: 140px;
+                width: auto;
+                max-width: 100%;
+                object-fit: contain;
+            }
+        }
+
+        .zanders-wishlist-card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            flex: 1;
+            width: 100%;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 15px;
+            line-height: 1.35;
+            font-weight: 500;
+            color: #111827;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-bottom: 8px;
+            display: block;
+
+            &:hover {
+                color: $zanders-red;
+            }
+        }
+
+        .zanders-wishlist-meta {
+            font-size: 14px;
+            line-height: 1.45;
+            color: #6B7280;
+            margin-bottom: 10px;
+
+            .meta-value {
+                color: #111827;
+                font-weight: 600;
+            }
+        }
+
+        .zanders-wishlist-qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+
+            .zanders-wishlist-qty-label {
+                font-size: 14px;
+                color: #4B5563;
+                margin: 0;
+            }
+
+            .zanders-wishlist-qty-input {
+                width: 60px;
+                height: 32px;
+                border: 0;
+                border-bottom: 1px solid #4B5563;
+                border-radius: 0;
+                background-color: #F3F4F6;
+                text-align: center;
+                font-size: 14px;
+                color: #111827;
+                padding: 2px 6px;
+            }
+        }
+
+        .zanders-wishlist-price-row {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 14px;
+            font-size: 14px;
+
+            @include media-breakpoint-down(sm) {
+                flex-wrap: wrap;
+            }
+
+            .zanders-wishlist-price-left {
+                display: inline-flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .zanders-wishlist-list-price {
+                color: #6B7280;
+                font-size: 14px;
+                text-decoration: line-through;
+                white-space: nowrap;
+            }
+
+            .zanders-wishlist-unit-price {
+                color: $zanders-red;
+                font-size: 15px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+
+            .zanders-wishlist-msrp {
+                color: $zanders-red;
+                font-size: 14px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+        }
+
+        .zanders-wishlist-comment-wrap {
+            width: 100%;
+            margin-bottom: 14px;
+
+            .zanders-wishlist-comment {
+                width: 100%;
+                min-height: 82px;
+                border: 1px solid #9CA3AF;
+                border-radius: 0;
+                padding: 8px 10px;
+                font-size: 14px;
+                color: #111827;
+                resize: vertical;
+
+                &:focus {
+                    border-color: $zanders-red;
+                    box-shadow: none;
+                    outline: none;
+                }
+            }
+        }
+
+        .zanders-wishlist-icon-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+
+            .product-wishlist-form {
+                margin: 0;
+                display: inline-flex;
+            }
+        }
+
+        .zanders-wishlist-circle-btn {
+            position: static;
+            margin: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 0;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+
+        .zanders-wishlist-edit-btn {
+            background-color: #2B3136;
+        }
+
+        .zanders-wishlist-remove-btn {
+            background-color: $zanders-red;
+        }
+
+        .zanders-wishlist-cta-area {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .zanders-wishlist-btn-pair {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .zanders-wishlist-cta-btn {
+            flex: 1 1 0;
+            background-color: $zanders-red !important;
+            border: 1px solid $zanders-red !important;
+            border-radius: 2px !important;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            padding: 10px 8px;
+            line-height: 100%;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+
+            &:hover,
+            &:focus {
+                background-color: $zanders-red-hover !important;
+                border-color: $zanders-red-hover !important;
+                color: #ffffff !important;
+            }
+        }
+
+        .zanders-wishlist-oos-block {
+            padding-top: 4px;
+
+            .zanders-wishlist-oos-label {
+                font-size: 14px;
+                font-weight: 600;
+                color: $zanders-red;
+                text-transform: uppercase;
+                margin-bottom: 10px;
+            }
+
+            .zanders-wishlist-notify-link {
+                font-size: 14px;
+                color: #111827;
+                text-decoration: underline;
+
+                &:hover {
+                    color: $zanders-red;
+                }
+            }
+        }
+    }
+}

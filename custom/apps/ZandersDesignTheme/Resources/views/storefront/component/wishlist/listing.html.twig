@@ -1,0 +1,202 @@
+{% sw_extends '@Storefront/storefront/component/wishlist/listing.html.twig' %}
+
+{% block element_product_listing_wrapper_content %}
+    <div class="cms-element-product-listing zanders-wishlist-listing">
+        {% if searchResult.total > 0 %}
+            {% set total = searchResult.total %}
+            {% set page = searchResult.page %}
+            {% set limit = searchResult.limit ?: 24 %}
+            {% set startItem = total > 0 ? (((page - 1) * limit) + 1) : 0 %}
+            {% set endItem = min(page * limit, total) %}
+
+            <div class="zanders-wishlist-topbar">
+                <p class="zanders-wishlist-count m-0">
+                    Items <strong>{{ startItem }}</strong> - <strong>{{ endItem }}</strong> of <strong>{{ total }}</strong>
+                </p>
+
+                {% if total > limit %}
+                    <div class="zanders-wishlist-pagination">
+                        {% sw_include '@Storefront/storefront/component/pagination.html.twig' with {
+                            entities: searchResult,
+                            fallbackUrl: paginationFallbackUrl,
+                            paginationLocation: 'top',
+                        } %}
+                    </div>
+                {% endif %}
+
+                <div class="zanders-wishlist-limiter">
+                    <label class="m-0 d-flex align-items-center gap-2">
+                        <span>Show:</span>
+                        <select aria-label="Show per page"
+                                class="form-select form-select-sm zanders-wishlist-limit-select"
+                                onchange="const u = new URL(window.location.href); u.searchParams.set('limit', this.value); u.searchParams.set('p', '1'); window.location.href = u.toString();">
+                            {% for optLimit in [15, 30, 45, 60] %}
+                                <option value="{{ optLimit }}"{% if limit == optLimit %} selected{% endif %}>{{ optLimit }}</option>
+                            {% endfor %}
+                        </select>
+                        <span>per page</span>
+                    </label>
+                </div>
+            </div>
+        {% endif %}
+
+        {% block element_product_listing_row %}
+            <div class="row cms-listing-row js-listing-wrapper zanders-wishlist-grid"{% if searchResult.total > 0 %} role="list"{% endif %}>
+                {% if searchResult.total > 0 %}
+                    {% block element_product_listing_col %}
+                        {% for product in searchResult.entities %}
+                            <div class="cms-listing-col col-12 col-sm-6 col-xl-4"
+                                 role="listitem"
+                                 data-wishlist-item-col="true"
+                                 data-product-id="{{ product.id }}"
+                                 data-product-name="{{ product.translated.name|escape('html_attr') }}"
+                                 data-product-sku="{{ product.productNumber|escape('html_attr') }}"
+                                 data-product-url="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}"
+                                 data-in-stock="{{ (product.availableStock ?? 0) > 0 ? '1' : '0' }}">
+                                {% block element_product_listing_box %}
+                                    {% if feature('BREADCRUMB_REWORK') %}
+                                        {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                            layout: boxLayout,
+                                            displayMode: displayMode,
+                                            referrerCategoryId: config('core.listing.buildBreadcrumbByReferrerCategory') ? shopware.navigation.id : null,
+                                        } %}
+                                    {% else %}
+                                        {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                            layout: boxLayout,
+                                            displayMode: displayMode
+                                        } %}
+                                    {% endif %}
+                                {% endblock %}
+                            </div>
+                        {% endfor %}
+                    {% endblock %}
+                {% else %}
+                    {{ block('element_product_listing_col_empty') }}
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% if searchResult.total > 0 %}
+            <div id="zandersWishlistFeedback" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
+
+            <div class="zanders-wishlist-actions-bar">
+                <a href="{{ path('frontend.account.home.page') }}"
+                   class="zanders-wishlist-go-back"
+                   onclick="if (window.history.length > 1) { window.history.back(); return false; }">
+                    GO BACK
+                </a>
+
+                <div class="zanders-wishlist-bulk-actions">
+                    <button type="button"
+                            class="btn zanders-wishlist-bulk-btn"
+                            data-zanders-wishlist-update="true">
+                        UPDATE WISH LIST
+                    </button>
+
+                    <button type="button"
+                            class="btn zanders-wishlist-bulk-btn"
+                            data-zanders-wishlist-share="true"
+                            data-bs-toggle="modal"
+                            data-bs-target="#zandersShareWishlistModal">
+                        SHARE WISH LIST
+                    </button>
+
+                    <form action="{{ path('frontend.checkout.line-item.add') }}"
+                          method="post"
+                          class="m-0 d-inline-block"
+                          id="zandersWishlistAddAllForm"
+                          data-add-to-cart="true">
+                        <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas">
+                        {% set inStockCount = 0 %}
+                        {% for product in searchResult.entities %}
+                            {% if (product.availableStock ?? 0) > 0 %}
+                                {% set inStockCount = inStockCount + 1 %}
+                                <input type="hidden" name="lineItems[{{ product.id }}][id]" value="{{ product.id }}">
+                                <input type="hidden" name="lineItems[{{ product.id }}][referencedId]" value="{{ product.id }}">
+                                <input type="hidden" name="lineItems[{{ product.id }}][type]" value="product">
+                                <input type="hidden" name="lineItems[{{ product.id }}][stackable]" value="1">
+                                <input type="hidden" name="lineItems[{{ product.id }}][removable]" value="1">
+                                <input type="hidden"
+                                       name="lineItems[{{ product.id }}][quantity]"
+                                       value="{{ product.minPurchase ?: 1 }}"
+                                       data-bulk-qty-for="{{ product.id }}">
+                            {% endif %}
+                        {% endfor %}
+                        <button type="submit"
+                                class="btn zanders-wishlist-bulk-btn"
+                                id="zandersWishlistAddAllBtn"
+                                data-in-stock-count="{{ inStockCount }}">
+                            ADD ALL TO CART
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="zanders-wishlist-bottom-controls">
+                <div class="zanders-wishlist-bottom-row-1">
+                    <p class="zanders-wishlist-count m-0">
+                        Items <strong>{{ startItem }}</strong> - <strong>{{ endItem }}</strong> of <strong>{{ total }}</strong>
+                    </p>
+
+                    {% if total > limit %}
+                        <div class="zanders-wishlist-pagination d-flex align-items-center gap-2">
+                            <span>Page:</span>
+                            {% sw_include '@Storefront/storefront/component/pagination.html.twig' with {
+                                entities: searchResult,
+                                fallbackUrl: paginationFallbackUrl,
+                                paginationLocation: 'bottom',
+                            } %}
+                        </div>
+                    {% endif %}
+
+                    <div class="zanders-wishlist-limiter">
+                        <label class="m-0 d-flex align-items-center gap-2">
+                            <span>Show:</span>
+                            <select aria-label="Show per page"
+                                    class="form-select form-select-sm zanders-wishlist-limit-select"
+                                    onchange="const u = new URL(window.location.href); u.searchParams.set('limit', this.value); u.searchParams.set('p', '1'); window.location.href = u.toString();">
+                                {% for optLimit in [15, 30, 45, 60] %}
+                                    <option value="{{ optLimit }}"{% if limit == optLimit %} selected{% endif %}>{{ optLimit }}</option>
+                                {% endfor %}
+                            </select>
+                            <span>per page</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="zanders-wishlist-bottom-row-2">
+                    <div class="zanders-wishlist-view-group">
+                        <span>View as :</span>
+                        <button type="button"
+                                class="btn btn-link p-0 zanders-wishlist-view-btn is-active"
+                                data-wishlist-view="grid"
+                                title="Grid view"
+                                aria-label="Grid view">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/>
+                                <rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/>
+                            </svg>
+                        </button>
+                        <button type="button"
+                                class="btn btn-link p-0 zanders-wishlist-view-btn"
+                                data-wishlist-view="list"
+                                title="List view"
+                                aria-label="List view">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <rect x="1" y="2" width="14" height="2.5"/><rect x="1" y="6.75" width="14" height="2.5"/>
+                                <rect x="1" y="11.5" width="14" height="2.5"/>
+                            </svg>
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-link p-0 zanders-wishlist-hide-oos-btn"
+                                data-zanders-wishlist-hide-oos="true"
+                                aria-pressed="false">
+                            HIDE OUT OF STOCK ITEMS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

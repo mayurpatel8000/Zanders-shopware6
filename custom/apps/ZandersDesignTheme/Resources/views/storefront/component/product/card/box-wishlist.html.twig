@@ -1,0 +1,150 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-wishlist.html.twig' %}
+
+{% block component_product_box_content %}
+    {{ sw_icon_cache_disable() }}
+
+    {% set price = product.calculatedPrice %}
+    {% if product.calculatedPrices.count == 1 %}
+        {% set price = product.calculatedPrices.first %}
+    {% endif %}
+    {% set listPrice = price.listPrice %}
+    {% set msrpVal = product.translated.customFields.msrp ?: product.customFields.msrp %}
+    {% if not msrpVal and listPrice and listPrice.price > price.unitPrice %}
+        {% set msrpVal = listPrice.price %}
+    {% endif %}
+    {% if not msrpVal %}
+        {% set msrpVal = price.unitPrice %}
+    {% endif %}
+
+    {% set availableStock = product.availableStock ?? 0 %}
+    {% set inStock = availableStock > 0 %}
+    {% set sku = product.productNumber %}
+    {% set upc = product.ean ?: (product.translated.customFields.upc ?: product.translated.customFields.custom_upc) %}
+
+    <div class="card-body card-body-wishlist zanders-wishlist-card">
+        {{ block('component_product_box_image') }}
+
+        <div class="product-info product-wishlist-info zanders-wishlist-card-info">
+            {{ block('component_product_box_name') }}
+
+            <div class="zanders-wishlist-meta">
+                {% if sku %}
+                    <div class="zanders-wishlist-meta-row">
+                        <span class="meta-label">Item Number:</span>
+                        <span class="meta-value">{{ sku }}</span>
+                    </div>
+                {% endif %}
+                {% if upc %}
+                    <div class="zanders-wishlist-meta-row">
+                        <span class="meta-label">UPC:</span>
+                        <span class="meta-value">{{ upc }}</span>
+                    </div>
+                {% endif %}
+                <div class="zanders-wishlist-meta-row">
+                    <span class="meta-label">Available:</span>
+                    <span class="meta-value">{{ availableStock }}</span>
+                </div>
+            </div>
+
+            <div class="zanders-wishlist-qty-row">
+                <label for="wishlist-qty-{{ id }}" class="zanders-wishlist-qty-label">Qty:</label>
+                <input type="number"
+                       id="wishlist-qty-{{ id }}"
+                       value="{{ product.minPurchase ?: 1 }}"
+                       min="{{ product.minPurchase ?: 1 }}"
+                       max="{{ product.maxPurchase ?: (inStock ? availableStock : 100) }}"
+                       step="{{ product.purchaseSteps ?: 1 }}"
+                       class="form-control zanders-wishlist-qty-input"
+                       oninput="var f = this.closest('.zanders-wishlist-card').querySelector('.zanders-wishlist-qty-hidden'); if (f) f.value = this.value;" />
+            </div>
+
+            <div class="zanders-wishlist-price-row">
+                <div class="zanders-wishlist-price-left">
+                    {% if listPrice and listPrice.price > price.unitPrice %}
+                        <span class="zanders-wishlist-list-price">{{ listPrice.price|currency }}</span>
+                    {% endif %}
+                    <span class="zanders-wishlist-unit-price">{{ price.unitPrice|currency }}</span>
+                </div>
+                <div class="zanders-wishlist-msrp">
+                    MSRP : {{ msrpVal|currency }}
+                </div>
+            </div>
+
+            <div class="zanders-wishlist-comment-wrap">
+                <textarea class="form-control zanders-wishlist-comment"
+                          placeholder="Comments..."
+                          aria-label="Comments for {{ name }}"
+                          data-wishlist-comment-id="{{ id }}"
+                          rows="3"></textarea>
+            </div>
+
+            <div class="zanders-wishlist-icon-actions">
+                <button type="button"
+                        class="zanders-wishlist-circle-btn zanders-wishlist-edit-btn"
+                        title="Edit comment"
+                        aria-label="Edit comment"
+                        data-wishlist-edit-comment="{{ id }}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                </button>
+
+                <form action="{{ path('frontend.wishlist.product.delete', {id: id}) }}"
+                      method="post"
+                      class="product-wishlist-form m-0">
+                    <input type="hidden" name="redirectTo" value="frontend.wishlist.page">
+                    <button type="submit"
+                            class="zanders-wishlist-circle-btn zanders-wishlist-remove-btn product-wishlist-btn-remove"
+                            aria-label="{{ 'wishlist.remove'|trans({ '%product_name%': product.translated.name })|striptags }}"
+                            title="{{ 'listing.removeFromWishlist'|trans|sw_sanitize }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div class="zanders-wishlist-cta-area">
+                {% if inStock %}
+                    <form action="{{ path('frontend.checkout.line-item.add') }}"
+                          method="post"
+                          class="buy-widget zanders-wishlist-buy-form"
+                          data-add-to-cart="true">
+                        <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas" class="js-redirect-to">
+                        <input type="hidden" name="redirectParameters" data-redirect-parameters="true" value="{{ {productId: id}|json_encode }}">
+                        <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+                        <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+                        <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+                        <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+                        <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+                        <input type="hidden" name="lineItems[{{ id }}][quantity]" value="{{ product.minPurchase ?: 1 }}" class="zanders-wishlist-qty-hidden">
+                        <input type="hidden" name="product-name" value="{{ name }}">
+
+                        <div class="zanders-wishlist-btn-pair">
+                            <button type="submit"
+                                    class="btn zanders-wishlist-cta-btn"
+                                    onclick="var r = this.form.querySelector('.js-redirect-to'); if (r) r.value = 'frontend.cart.offcanvas';">
+                                ADD TO CART
+                            </button>
+                            <button type="submit"
+                                    class="btn zanders-wishlist-cta-btn"
+                                    onclick="var r = this.form.querySelector('.js-redirect-to'); if (r) r.value = 'frontend.checkout.confirm.page';">
+                                BUY NOW
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    {% sw_include '@ZandersBackOrder/storefront/component/back-order/actions.html.twig' ignore missing with {
+                        product: product,
+                        mode: 'auto',
+                        qtySelector: '#wishlist-qty-' ~ id
+                    } %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {{ sw_icon_cache_enable() }}
+{% endblock %}
