@@ -37,11 +37,21 @@
 </div>
 <script>
     (function() {
-        document.addEventListener('click', function(e) {
-            var closeBtn = e.target.closest('[data-zanders-search-close="true"]');
-            if (!closeBtn) return;
-            e.preventDefault();
-            var suggest = closeBtn.closest('.search-suggest');
+        var backdrop = document.querySelector('.zanders-search-backdrop');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.className = 'zanders-search-backdrop';
+            backdrop.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(backdrop);
+        }
+
+        function syncSearchBackdrop() {
+            var hasPopup = !!document.querySelector('.header-search .search-suggest .zanders-search-popup');
+            document.body.classList.toggle('zanders-search-open', hasPopup);
+        }
+
+        function closeSearchPopup() {
+            var suggest = document.querySelector('.header-search .search-suggest');
             if (suggest) {
                 suggest.remove();
             }
@@ -49,7 +59,30 @@
             if (input) {
                 input.blur();
             }
+            document.body.classList.remove('zanders-search-open');
+        }
+
+        backdrop.addEventListener('click', closeSearchPopup);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.body.classList.contains('zanders-search-open')) {
+                closeSearchPopup();
+            }
         });
+
+        document.addEventListener('click', function(e) {
+            var closeBtn = e.target.closest('[data-zanders-search-close="true"]');
+            if (!closeBtn) return;
+            e.preventDefault();
+            closeSearchPopup();
+        });
+
+        var headerSearch = document.querySelector('.header-search');
+        if (headerSearch && typeof MutationObserver !== 'undefined') {
+            var observer = new MutationObserver(syncSearchBackdrop);
+            observer.observe(headerSearch, { childList: true, subtree: true });
+        }
+        syncSearchBackdrop();
     })();
 </script>
 {% endblock %}

@@ -6,6 +6,30 @@ Zanders Search Suggest Popup:
 - Matches In category pills, Quick Add to Cart button, and close trigger
 */
 
+.zanders-search-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1052;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+body.zanders-search-open {
+    .zanders-search-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .header-search {
+        position: relative;
+        z-index: 1055;
+    }
+}
+
 .search-suggest {
     position: absolute;
     top: 100%;
@@ -34,7 +58,7 @@ Zanders Search Suggest Popup:
     width: 100%;
     background-color: #ffffff;
     border: 1px solid #DCDCDC !important;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
     padding: 0 !important;
     margin: 0 !important;
     max-height: none !important;
@@ -322,13 +346,28 @@ Zanders Search Suggest Popup:
     font-size: 14px;
 
     .search-suggest-total-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        line-height: 1.2;
         color: $zanders-red;
         font-weight: 600;
         text-decoration: none;
 
-        &:hover {
+        svg,
+        .icon {
+            color: currentColor;
+            flex-shrink: 0;
+        }
+
+        &:hover,
+        &:focus {
             color: $zanders-red-hover !important;
-            text-decoration: underline !important;
+            text-decoration: none !important;
+
+            span {
+                text-decoration: underline;
+            }
         }
     }
 
