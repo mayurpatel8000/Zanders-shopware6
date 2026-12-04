@@ -292,9 +292,23 @@
             <div class="zanders-cart-cross-selling-section">
                 <div class="zanders-cs-header">
                     <h2 class="zanders-cs-title">YOU MIGHT ALSO LIKE:</h2>
-                    <button type="button" class="btn z-btn-cs-stock-toggle" id="btnCartCsHideOos">
-                        HIDE OUT OF STOCK ITEMS
-                    </button>
+                    <div class="zanders-cs-controls">
+                        <button type="button" class="btn z-btn-cs-stock-toggle" id="btnCartCsHideOos">
+                            HIDE OUT OF STOCK ITEMS
+                        </button>
+                        <div class="zanders-cs-nav-arrows">
+                            <button type="button" class="btn zanders-cs-arrow arrow-prev" id="btnCartCsPrev" aria-label="{{ 'general.previous'|trans|striptags }}">
+                                <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn zanders-cs-arrow arrow-next" id="btnCartCsNext" aria-label="{{ 'general.next'|trans|striptags }}">
+                                <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 1L7 7L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="zanders-cs-divider"></div>
@@ -312,7 +326,7 @@
                     }
                 } %}
 
-                <div class="base-slider product-slider has-nav has-nav-outside"
+                <div class="base-slider product-slider has-nav"
                      data-product-slider="true"
                      data-product-slider-options="{{ cartSliderOptions|json_encode }}"
                      role="region"
@@ -371,6 +385,23 @@
                             }
                         });
                         oosBtn.textContent = isOosHidden ? 'SHOW ALL ITEMS' : 'HIDE OUT OF STOCK ITEMS';
+                    });
+                }
+
+                // 2. Wire header slider arrows to Shopware product-slider controls
+                var csSection = document.querySelector('.zanders-cart-cross-selling-section');
+                var csPrev = document.getElementById('btnCartCsPrev');
+                var csNext = document.getElementById('btnCartCsNext');
+                if (csSection && csPrev) {
+                    csPrev.addEventListener('click', function() {
+                        var nativePrev = csSection.querySelector('.product-slider-controls-prev');
+                        if (nativePrev) nativePrev.click();
+                    });
+                }
+                if (csSection && csNext) {
+                    csNext.addEventListener('click', function() {
+                        var nativeNext = csSection.querySelector('.product-slider-controls-next');
+                        if (nativeNext) nativeNext.click();
                     });
                 }
 

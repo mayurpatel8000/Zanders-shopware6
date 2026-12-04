@@ -2,6 +2,14 @@
 // Contact Us Page (matches Zanders live Contact layout)
 // =============================================================================
 body:has(.zanders-contact-page) {
+    .container-main,
+    .cms-section,
+    .cms-section-default,
+    .cms-block,
+    .cms-block-container {
+        padding-top: 0 !important;
+    }
+
     .container-main > .cms-breadcrumb,
     .cms-breadcrumb {
         display: none !important;
@@ -9,7 +17,11 @@ body:has(.zanders-contact-page) {
 }
 
 .zanders-contact-page {
-    padding-top: 8px;
+    padding-top: 24px;
+
+    @include media-breakpoint-down(md) {
+        padding-top: 16px;
+    }
 
     .zanders-contact-page-title {
         margin-bottom: 24px;
@@ -17,8 +29,8 @@ body:has(.zanders-contact-page) {
         h1 {
             margin: 0;
             padding-bottom: 10px;
-            border-bottom: 4px solid #94000f;
-            color: #94000f;
+            border-bottom: 4px solid #991020;
+            color: #991020;
             font-size: 34px;
             font-weight: 500;
             line-height: 1.2;
@@ -97,8 +109,8 @@ body:has(.zanders-contact-page) {
     }
 
     .zanders-contact-heading-red {
-        color: #94000f;
-        border-bottom: 4px solid #94000f;
+        color: #991020;
+        border-bottom: 4px solid #991020;
         margin-bottom: 36px;
 
         @include media-breakpoint-down(md) {
@@ -139,8 +151,8 @@ body:has(.zanders-contact-page) {
         }
 
         button[type="submit"].btn-primary {
-            background-color: #94000f;
-            border-color: #94000f;
+            background-color: #991020;
+            border-color: #991020;
             color: #ffffff;
             min-width: 216px;
             padding: 12px 24px;
@@ -151,8 +163,8 @@ body:has(.zanders-contact-page) {
 
             &:hover,
             &:focus {
-                background-color: #78000c;
-                border-color: #78000c;
+                background-color: #7F0D1B;
+                border-color: #7F0D1B;
             }
 
             @include media-breakpoint-down(md) {
@@ -212,7 +224,7 @@ body:has(.zanders-contact-page) {
                 text-decoration: none;
 
                 &:hover {
-                    color: #94000f;
+                    color: #991020;
                     text-decoration: underline;
                 }
             }

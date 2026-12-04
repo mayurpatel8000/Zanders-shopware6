@@ -27,7 +27,9 @@
 
     {% sw_include '@Storefront/storefront/layout/mobile-bottom-bar.html.twig' %}
     {% sw_include '@Storefront/storefront/component/age-verification-modal.html.twig' %}
-    {% sw_include '@Storefront/storefront/component/product-finder/product-finder.html.twig' %}
+    {% if activeRoute not in ['frontend.checkout.register.page', 'frontend.checkout.confirm.page', 'frontend.checkout.finish.page'] %}
+        {% sw_include '@Storefront/storefront/component/product-finder/product-finder.html.twig' %}
+    {% endif %}
 {% endblock %}
 
 {% block base_body_script %}

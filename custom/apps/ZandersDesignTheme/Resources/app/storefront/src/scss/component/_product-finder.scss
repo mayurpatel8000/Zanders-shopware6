@@ -33,7 +33,7 @@
         }
 
         &-firearms {
-            background-color: #991020; // bg-primary
+            background-color: $zanders-red; // bg-primary
         }
 
         &-ammo {
@@ -59,12 +59,12 @@
         .finder-tab-label {
             writing-mode: vertical-rl; // [writing-mode:tb-rl] on live site
             text-orientation: mixed;
-            font-size: 16px; // lg:text-base on live site
-            font-weight: 500;
-            letter-spacing: 0.3px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
             white-space: nowrap;
             color: #ffffff;
-            font-family: inherit;
         }
     }
 }
@@ -143,10 +143,15 @@
         flex-direction: column;
 
         .finder-drawer-title {
-            font-size: 24px; // text-2xl on live site
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
             font-weight: 600;
-            color: #111111;
-            margin: 14px 0 12px 0; // my-3 on live site
+            color: $zanders-red;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 16px 36px 12px 0;
+            border-bottom: 2px solid $zanders-red;
+            margin: 0 0 16px 0;
             line-height: 1.3;
         }
 
@@ -163,12 +168,14 @@
                     width: 100%;
                     height: 38px;
                     padding: 6px 30px 6px 12px;
-                    font-size: 14px; // text-sm on live site
+                    font-family: 'Poppins', 'Roboto', sans-serif;
+                    font-size: 13.5px;
                     font-weight: 400;
-                    color: #222222;
+                    line-height: 1.4;
+                    color: #111827;
                     background-color: #ffffff;
                     border: 1px solid #d1d5db; // Tailwind border-gray-300
-                    border-radius: 4px; // rounded on live site
+                    border-radius: 0;
                     appearance: none;
                     -webkit-appearance: none;
                     -moz-appearance: none;
@@ -181,16 +188,17 @@
 
                     &:focus {
                         outline: none;
-                        border-color: #991020;
-                        box-shadow: 0 0 0 1px #991020;
+                        border-color: $zanders-red;
+                        box-shadow: 0 0 0 1px $zanders-red;
                     }
                 }
             }
 
             .finder-matching-container {
-                font-size: 14px;
-                font-weight: 500; // font-medium on live site
-                color: #111111;
+                font-family: 'Poppins', 'Roboto', sans-serif;
+                font-size: 13.5px;
+                font-weight: 500;
+                color: #374151;
                 padding: 8px 0; // py-2 on live site
                 display: flex;
                 align-items: center;
@@ -201,8 +209,8 @@
                 }
 
                 .finder-matching-count {
-                    font-weight: 500;
-                    color: #111111;
+                    font-weight: 600;
+                    color: $zanders-red;
                 }
             }
 
@@ -215,14 +223,17 @@
                 padding-bottom: 24px;
 
                 .btn-finder-action {
-                    background-color: #991020; // btn-primary
+                    background-color: $zanders-red; // btn-primary
                     color: #ffffff;
-                    font-weight: 500;
-                    font-size: 16px; // text-base on live site
-                    line-height: 1.5;
+                    font-family: 'Poppins', sans-serif;
+                    font-weight: 600;
+                    font-size: 13px;
+                    line-height: 1.3;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
                     border: none;
-                    border-radius: 4px; // rounded on live site
-                    padding: 5px 22px; // py-1 px-4
+                    border-radius: 0;
+                    padding: 10px 20px;
                     min-width: 110px;
                     display: inline-flex;
                     align-items: center;
@@ -232,7 +243,7 @@
 
                     &:hover,
                     &:focus {
-                        background-color: #7f0d1b;
+                        background-color: $zanders-red-hover;
                         color: #ffffff;
                         text-decoration: none;
                     }
@@ -271,6 +282,10 @@ body.zanders-finder-open {
 
         .finder-drawer-content {
             padding: 0 20px;
+
+            .finder-drawer-title {
+                font-size: 18px;
+            }
         }
     }
 }

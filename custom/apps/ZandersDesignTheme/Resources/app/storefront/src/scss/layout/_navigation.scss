@@ -96,8 +96,11 @@
     // First nav-item is the CATALOG button & vertical dropdown
     .navbar-nav {
         > li.dropdown.nav-item:first-of-type {
-            width: 280px;
             position: relative;
+
+            @include media-breakpoint-up(lg) {
+                width: 280px;
+            }
 
             &:hover,
             &.show {
@@ -114,9 +117,7 @@
             }
 
             .dropdown-menu {
-                width: 280px;
-                min-width: 280px;
-                max-width: 280px;
+                width: 100%;
                 top: 100%;
                 left: 0;
                 right: auto;
@@ -128,6 +129,12 @@
                 background-color: #DDDDDD;
                 z-index: 1040;
                 overflow: visible !important; // Critical: allows child categories to fly out to the right
+
+                @include media-breakpoint-up(lg) {
+                    width: 280px;
+                    min-width: 280px;
+                    max-width: 280px;
+                }
 
                 // Hide default Shopware top close row & "to category"
                 .navigation-flyout-category-link,
@@ -157,10 +164,14 @@
                 .navigation-flyout-categories.is-level-0 {
                     display: flex !important;
                     flex-direction: column !important;
-                    width: 280px !important;
+                    width: 100% !important;
                     margin: 0 !important;
                     padding: 0 !important;
                     overflow: visible !important;
+
+                    @include media-breakpoint-up(lg) {
+                        width: 280px !important;
+                    }
 
                     > [class*="col-"],
                     > div {
@@ -259,7 +270,7 @@
                             box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.15) !important;
                             border: 0 !important;
                             padding: 0 !important;
-                            z-index: 1060 !important;
+                            z-index: 1042 !important;
                             flex-wrap: wrap;
                             align-content: flex-start;
                             gap: 0;

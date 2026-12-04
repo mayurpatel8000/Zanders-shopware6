@@ -56,6 +56,7 @@ body.zanders-search-open {
     right: auto !important;
     transform: none !important;
     width: 100%;
+    font-family: 'Poppins', 'Roboto', sans-serif;
     background-color: #ffffff;
     border: 1px solid #DCDCDC !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
@@ -81,7 +82,10 @@ body.zanders-search-open {
         display: flex;
         align-items: center;
         gap: 12px;
-        font-size: 15px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
         color: #111827;
     }
 
@@ -125,8 +129,10 @@ body.zanders-search-open {
 .zanders-search-col-header {
     background-color: $zanders-red;
     color: #ffffff;
+    font-family: 'Poppins', sans-serif;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.3;
     text-transform: uppercase;
     letter-spacing: 0.3px;
     padding: 10px 16px;
@@ -149,7 +155,10 @@ body.zanders-search-open {
     .zanders-search-category-link {
         display: block;
         padding: 11px 16px;
-        font-size: 14px;
+        font-family: 'Poppins', 'Roboto', sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1.4;
         color: #111827;
         text-decoration: none;
 
@@ -195,18 +204,21 @@ body.zanders-search-open {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    font-family: 'Poppins', 'Roboto', sans-serif;
     font-size: 13px;
 
     .matches-bar-label {
         color: #111827;
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .matches-bar-pill {
         background-color: $zanders-red;
         color: #ffffff;
+        font-family: 'Poppins', sans-serif;
         font-size: 12px;
         font-weight: 500;
+        line-height: 1.2;
         padding: 3px 10px;
         border-radius: 999px;
     }
@@ -269,16 +281,19 @@ body.zanders-search-open {
     }
 
     .search-suggest-product-name {
+        font-family: 'Poppins', sans-serif;
         font-size: 14px;
         font-weight: 600;
+        line-height: 1.4;
         color: #111827;
         text-transform: uppercase;
         margin-bottom: 4px;
     }
 
     .search-suggest-product-meta {
+        font-family: 'Poppins', 'Roboto', sans-serif;
         font-size: 13px;
-        line-height: 1.45;
+        line-height: 1.5;
         color: #4B5563;
 
         .meta-label {
@@ -286,7 +301,14 @@ body.zanders-search-open {
             color: #111827;
         }
 
+        .meta-value {
+            font-weight: 400;
+            color: #374151;
+        }
+
         .zanders-search-price-val {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
             color: $zanders-red;
             font-weight: 600;
         }
@@ -306,10 +328,12 @@ body.zanders-search-open {
         border: 0 !important;
         border-radius: 0 !important;
         color: #ffffff !important;
+        font-family: 'Poppins', sans-serif;
         font-size: 12px;
         font-weight: 600;
+        line-height: 1.2;
         text-transform: uppercase;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.4px;
         padding: 9px 14px;
         display: inline-flex;
         align-items: center;
@@ -327,7 +351,7 @@ body.zanders-search-open {
 .search-suggest-container .search-highlight {
     background-color: $zanders-red;
     color: #ffffff;
-    font-weight: 700;
+    font-weight: 600;
     padding: 0 4px;
     border-radius: 2px;
     display: inline;
@@ -349,6 +373,8 @@ body.zanders-search-open {
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 13.5px;
         line-height: 1.2;
         color: $zanders-red;
         font-weight: 600;
@@ -372,7 +398,9 @@ body.zanders-search-open {
     }
 
     .search-suggest-total-count {
-        color: #6B7280;
+        font-family: 'Poppins', 'Roboto', sans-serif;
+        color: #4B5563;
         font-size: 13px;
+        font-weight: 500;
     }
 }

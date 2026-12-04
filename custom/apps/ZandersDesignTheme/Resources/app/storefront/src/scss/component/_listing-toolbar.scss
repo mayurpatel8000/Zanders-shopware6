@@ -7,14 +7,15 @@ $zanders-red-hover: #7f0d1b;
 
 .is-active-route-frontend-navigation-page {
     .container-main {
-        padding-top: 0;
-    }   
+        padding-top: 0 !important;
+    }
 
-    .cms-section-default {
-        padding-top: 16px;
+    .cms-section-default,
+    .cms-section-sidebar {
+        padding-top: 12px;
 
         @include media-breakpoint-down(md) {
-            padding-top: 12px;
+            padding-top: 8px;
         }
     }
 
@@ -123,7 +124,7 @@ $zanders-red-hover: #7f0d1b;
         h1.zanders-category-title {
             font-family: 'Poppins', sans-serif;
             font-size: 32px;
-            font-weight: 800;
+            font-weight: 600;
             line-height: 1.2;
             color: #000000;
             text-transform: uppercase;
@@ -201,7 +202,7 @@ body:has(.zanders-listing-columns-layout) {
             margin: 0;
 
             .toolbar-number {
-                font-weight: 700;
+                font-weight: 600;
                 color: #000000;
                 padding: 0 1px;
             }
@@ -237,7 +238,7 @@ body:has(.zanders-listing-columns-layout) {
 
                 .label {
                     font-size: 14px;
-                    font-weight: 700;
+                    font-weight: 600;
                     color: #222222;
                     margin-right: 8px;
                 }
@@ -283,7 +284,7 @@ body:has(.zanders-listing-columns-layout) {
                             &.active,
                             &.text-theme-red {
                                 color: $zanders-red !important;
-                                font-weight: 700;
+                                font-weight: 600;
                             }
 
                             svg {
@@ -295,7 +296,7 @@ body:has(.zanders-listing-columns-layout) {
 
                         &.active a.page-link {
                             color: $zanders-red !important;
-                            font-weight: 700;
+                            font-weight: 600;
                         }
 
                         &.disabled a.page-link {
@@ -320,7 +321,7 @@ body:has(.zanders-listing-columns-layout) {
 
             .label {
                 font-size: 14px;
-                font-weight: 700;
+                font-weight: 600;
                 color: #222222;
             }
 

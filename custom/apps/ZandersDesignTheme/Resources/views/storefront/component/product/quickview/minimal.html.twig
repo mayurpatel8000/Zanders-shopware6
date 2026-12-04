@@ -25,7 +25,7 @@
         {% set msrpVal = price.unitPrice %}
     {% endif %}
 
-    {% set mapVal = (product.translated.customFields.map or product.customFields.map) %}
+    {% set mapVal = (product.translated.customFields.map ?: product.customFields.map) %}
     {% if not mapVal %}
         {% set mapVal = msrpVal %}
     {% endif %}
@@ -143,14 +143,16 @@
                     {% endif %}
                 </div>
 
-                {# Thumbnail gallery if product has multiple images #}
-                {% if product.media and product.media.count > 1 %}
+                {# Thumbnail gallery if product has multiple valid images #}
+                {% set validMedia = product.media ? product.media|filter(m => m.media and m.media.url and not m.media.isSpatialObject()) : [] %}
+                {% if validMedia|length > 1 %}
                     <div class="quickview-thumbnails-row">
-                        {% for mediaItem in product.media %}
+                        {% for mediaItem in validMedia %}
+                            {% set thumbUrl = mediaItem.media.thumbnails|length > 0 ? (mediaItem.media.thumbnails|first).url : mediaItem.media.url %}
                             <button type="button"
                                     class="qv-thumb-btn{% if loop.first %} is-active{% endif %}"
                                     onclick="var m=document.getElementById('qv-main-image-{{ id }}'); if(m){ m.src='{{ mediaItem.media.url }}'; var b=this.parentElement.querySelectorAll('.qv-thumb-btn'); b.forEach(function(el){ el.classList.remove('is-active'); }); this.classList.add('is-active'); }">
-                                <img src="{{ mediaItem.media.url }}" alt="{{ name }}" />
+                                <img src="{{ thumbUrl ?: mediaItem.media.url }}" alt="{{ name }}" onerror="this.closest('.qv-thumb-btn').style.display='none';" />
                             </button>
                         {% endfor %}
                     </div>
@@ -228,8 +230,13 @@
 
                 {# Short Description summary #}
                 {% if product.translated.description %}
+                    {% set cleanDesc = product.translated.description
+                        |replace({'</td>': ' ', '</tr>': ' ', '</th>': ' ', '</p>': ' ', '</li>': ' ', '</div>': ' ', '<br>': ' ', '<br/>': ' ', '<br />': ' '})
+                        |striptags
+                        |replace({'  ': ' ', '  ': ' '})
+                        |trim %}
                     <div class="quickview-short-desc">
-                        {{ product.translated.description|striptags|slice(0, 180) }}...
+                        {{ cleanDesc|slice(0, 180) }}{% if cleanDesc|length > 180 %}...{% endif %}
                     </div>
                 {% endif %}
 

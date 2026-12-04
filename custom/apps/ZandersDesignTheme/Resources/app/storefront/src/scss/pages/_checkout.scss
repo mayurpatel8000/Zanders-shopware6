@@ -79,7 +79,7 @@ $zanders-text-muted: #6B7280;
             align-items: center;
             justify-content: center;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
             color: $zanders-text-muted;
             transition: all 0.25s ease;
             margin-bottom: 8px;
@@ -125,7 +125,7 @@ $zanders-text-muted: #6B7280;
 
             .z-stepper-label {
                 color: #000000;
-                font-weight: 700;
+                font-weight: 600;
             }
         }
 
@@ -187,7 +187,7 @@ $zanders-text-muted: #6B7280;
 
             .z-stepper-label {
                 color: #000000;
-                font-weight: 700;
+                font-weight: 600;
             }
         }
     }
@@ -218,7 +218,7 @@ $zanders-text-muted: #6B7280;
 
         .z-section-title {
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: 0.5px;
             color: #1F2937;
             text-transform: uppercase;
@@ -425,7 +425,7 @@ $zanders-text-muted: #6B7280;
 
         .z-shipping-cost {
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 600;
             color: #1F2937;
         }
 
@@ -448,7 +448,7 @@ $zanders-text-muted: #6B7280;
     .z-policy-title {
         color: $zanders-red;
         font-size: 17px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.5px;
         text-transform: uppercase;
         margin-bottom: 16px;
@@ -492,7 +492,7 @@ $zanders-text-muted: #6B7280;
     .z-btn-next {
         background-color: $zanders-red;
         color: #FFFFFF;
-        font-weight: 700;
+        font-weight: 600;
         font-size: 14px;
         letter-spacing: 0.5px;
         padding: 10px 42px;
@@ -571,7 +571,7 @@ $zanders-text-muted: #6B7280;
 
         .z-po-title {
             font-size: 15.5px;
-            font-weight: 700;
+            font-weight: 600;
             color: #1F2937;
             margin-bottom: 16px;
         }
@@ -656,7 +656,7 @@ $zanders-text-muted: #6B7280;
         .z-btn-place-order {
             background-color: $zanders-red;
             color: #FFFFFF;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 14px;
             letter-spacing: 0.5px;
             padding: 12px 38px;
@@ -705,7 +705,7 @@ $zanders-text-muted: #6B7280;
             background-color: $zanders-red;
             color: #FFFFFF;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: 0.8px;
             text-align: center;
             padding: 12px 16px;
@@ -752,12 +752,12 @@ $zanders-text-muted: #6B7280;
 
         .z-total-label {
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .z-total-value {
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 600;
         }
     }
 }
@@ -776,7 +776,7 @@ $zanders-text-muted: #6B7280;
 
         .z-items-count {
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
             color: #1F2937;
             text-transform: uppercase;
         }
@@ -834,7 +834,7 @@ $zanders-text-muted: #6B7280;
 
             .z-mini-title {
                 font-size: 12px;
-                font-weight: 700;
+                font-weight: 600;
                 color: #1F2937;
                 text-transform: uppercase;
                 line-height: 1.35;
@@ -900,7 +900,7 @@ $zanders-text-muted: #6B7280;
 
             .z-info-title {
                 font-size: 13.5px;
-                font-weight: 700;
+                font-weight: 600;
                 color: #1F2937;
                 letter-spacing: 0.3px;
             }
@@ -1072,6 +1072,560 @@ $zanders-text-muted: #6B7280;
         .z-btn-next {
             width: 100%;
             padding: 12px 20px;
+        }
+    }
+}
+
+// =============================================================================
+// Checkout Register / Guest Checkout Page (Shipping Info, Summary & Cart)
+// =============================================================================
+.is-active-route-frontend-checkout-register-page {
+    .container-main {
+        padding-top: 24px;
+        padding-bottom: 50px;
+        font-family: 'Poppins', 'Roboto', sans-serif;
+
+        @include media-breakpoint-down(md) {
+            padding-top: 16px;
+            padding-bottom: 36px;
+        }
+    }
+
+    // Left Column: Shipping Information & Address Form
+    .address-main-header {
+        font-family: 'Poppins', sans-serif;
+        font-size: 28px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: $zanders-red;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-bottom: 2px solid $zanders-red;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+
+        @include media-breakpoint-down(md) {
+            font-size: 22px;
+        }
+    }
+
+    .register-login-collapse-toogle {
+        .login-collapse-toggle {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: $zanders-red;
+
+            &:hover {
+                color: $zanders-red-hover;
+            }
+        }
+    }
+
+    #loginCollapse {
+        background-color: #F9FAFB;
+        border: 1px solid #DCDCDC;
+        border-radius: 0;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+
+        @include media-breakpoint-down(md) {
+            padding: 16px;
+        }
+
+        .card,
+        .login-card,
+        .card-body {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card-title,
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 600;
+            color: $zanders-red;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid $zanders-red;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 13.5px;
+            color: #4B5563;
+            margin-bottom: 16px;
+        }
+
+        .zanders-submit-center-wrap,
+        .login-submit {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 4px 0 0 0;
+
+            .zanders-btn-login,
+            .btn-primary,
+            .btn {
+                height: 38px;
+                width: auto;
+                min-width: 130px;
+                max-width: none;
+                background-color: $zanders-red;
+                border-color: $zanders-red;
+                border-radius: 0;
+                font-family: 'Poppins', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                padding: 0 28px;
+                margin-bottom: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                &:hover,
+                &:focus {
+                    background-color: $zanders-red-hover;
+                    border-color: $zanders-red-hover;
+                }
+            }
+        }
+
+        .login-password-recover {
+            margin: 0;
+
+            .zanders-link-recover,
+            a {
+                color: $zanders-red;
+                font-size: 13.5px;
+                font-weight: 500;
+                text-decoration: none;
+
+                &:hover {
+                    color: $zanders-red-hover;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    .card-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: #111827;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-bottom: 2px solid $zanders-red;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+    .form-label {
+        font-family: 'Poppins', 'Roboto', sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 6px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 0;
+        border: 1px solid #D1D5DB;
+        font-family: 'Poppins', 'Roboto', sans-serif;
+        font-size: 14px;
+        color: #111827;
+        padding: 9px 12px;
+
+        &:focus {
+            border-color: $zanders-red;
+            box-shadow: 0 0 0 1px $zanders-red;
+        }
+    }
+
+    .form-check-input {
+        border-radius: 0;
+
+        &:checked {
+            background-color: $zanders-red;
+            border-color: $zanders-red;
+        }
+
+        &:focus {
+            border-color: $zanders-red;
+            box-shadow: 0 0 0 0.2rem rgba(153, 16, 32, 0.2);
+        }
+    }
+
+    .form-check-label,
+    .register-privacy-info,
+    .form-text {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: #374151;
+
+        a {
+            color: $zanders-red;
+            font-weight: 500;
+
+            &:hover {
+                color: $zanders-red-hover;
+            }
+        }
+    }
+
+    .register-submit .btn-primary,
+    .checkout-main .btn-primary {
+        background-color: $zanders-red;
+        border-color: $zanders-red;
+        color: #FFFFFF;
+        border-radius: 0;
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 12px 28px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover,
+        &:focus {
+            background-color: $zanders-red-hover;
+            border-color: $zanders-red-hover;
+            color: #FFFFFF;
+            box-shadow: none;
+        }
+    }
+
+    // Right Column: Summary
+    .checkout-aside-summary {
+        background-color: #F5F5F5;
+        border: 1px solid #DCDCDC;
+        border-radius: 0;
+        padding: 20px;
+
+        .checkout-aside-summary-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 600;
+            color: $zanders-red;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid $zanders-red;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .checkout-aside-summary-list {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            font-size: 14px;
+            color: #374151;
+
+            .checkout-aside-summary-label,
+            dt {
+                font-weight: 500;
+                color: #374151;
+            }
+
+            .checkout-aside-summary-value,
+            dd {
+                font-weight: 500;
+                color: #111827;
+            }
+
+            .checkout-aside-summary-total {
+                font-size: 16px;
+                font-weight: 600;
+                color: #111827;
+
+                &.checkout-aside-summary-value {
+                    color: $zanders-red;
+                }
+            }
+        }
+    }
+
+    // Right Column: Shopping Cart
+    .checkout-aside-products {
+        background-color: #FFFFFF;
+        border: 1px solid #DCDCDC;
+        border-radius: 0;
+        padding: 20px;
+        margin-top: 20px;
+
+        .checkout-aside-product-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 600;
+            color: $zanders-red;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid $zanders-red;
+            padding-bottom: 10px;
+            margin-bottom: 16px !important;
+        }
+
+        .checkout-aside-product-list {
+            margin-bottom: 0;
+
+            .line-item {
+                position: relative;
+                border-bottom: 1px solid #E5E7EB;
+                padding: 0 0 14px 0;
+                margin-bottom: 14px;
+
+                &:last-child {
+                    border-bottom: 0;
+                    padding-bottom: 0;
+                    margin-bottom: 0;
+                }
+
+                > .line-item-row {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: stretch;
+                    justify-content: space-between;
+                    margin: 0;
+                    gap: 10px 0;
+                }
+            }
+
+            .line-item-info {
+                width: 100%;
+                flex: 0 0 100%;
+                padding: 0 36px 0 0;
+
+                > .line-item-row {
+                    display: flex;
+                    flex-wrap: nowrap;
+                    align-items: flex-start;
+                    gap: 12px;
+                    margin: 0;
+                }
+            }
+
+            .line-item-info-img {
+                width: 64px;
+                flex: 0 0 64px;
+                padding: 0;
+
+                .line-item-img-container {
+                    width: 64px;
+                    height: 64px;
+                    border: 0;
+                    padding: 0;
+                    overflow: hidden;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .line-item-img,
+                .line-item-icon,
+                img {
+                    width: 64px !important;
+                    height: 64px !important;
+                    max-width: 100%;
+                    max-height: 100%;
+                    object-fit: contain;
+                    border: 1px solid #E5E7EB;
+                    background-color: #FFFFFF;
+                    padding: 4px;
+                    box-sizing: border-box;
+                }
+            }
+
+            .line-item-details {
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 0;
+            }
+
+            .line-item-label {
+                display: inline-block;
+                font-family: 'Poppins', sans-serif;
+                font-size: 14px;
+                line-height: 1.35;
+                font-weight: 600;
+                color: #111827;
+                text-decoration: none;
+                margin-bottom: 4px;
+
+                &:hover {
+                    color: $zanders-red;
+                }
+            }
+
+            .line-item-details-characteristics,
+            .line-item-product-number,
+            .line-item-delivery-date {
+                font-size: 12.5px;
+                line-height: 1.45;
+                color: #4B5563;
+                margin-bottom: 2px;
+            }
+
+            .line-item-wishlist,
+            .product-wishlist {
+                margin-top: 4px;
+                font-size: 12.5px;
+
+                a,
+                button,
+                .product-wishlist-btn-content {
+                    color: #4B5563;
+                    text-decoration: none !important;
+
+                    &:hover {
+                        color: $zanders-red;
+                        text-decoration: underline !important;
+                    }
+                }
+            }
+
+            .line-item-quantity {
+                width: auto;
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                padding: 10px 0 0 0;
+                margin: 0;
+                border-top: 1px solid #F3F4F6;
+
+                .line-item-quantity-row {
+                    display: flex;
+                    align-items: baseline;
+                    gap: 6px;
+                    margin: 0;
+                }
+
+                .line-item-quantity-label,
+                .line-item-quantity-select-wrapper {
+                    width: auto;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    font-family: 'Poppins', 'Roboto', sans-serif;
+                    font-size: 13px;
+                    line-height: 1.4;
+                    font-weight: 500;
+                    color: #374151;
+                    display: inline-flex;
+                    align-items: baseline;
+                }
+
+                .line-item-quantity-select-wrapper {
+                    font-weight: 600;
+                    color: #111827;
+                }
+            }
+
+            .line-item-total-price {
+                width: auto;
+                flex: 1 1 auto;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                text-align: right !important;
+                padding: 10px 0 0 0;
+                margin: 0;
+                border-top: 1px solid #F3F4F6;
+                font-family: 'Poppins', sans-serif;
+                font-size: 15px;
+                font-weight: 600;
+                color: $zanders-red;
+
+                .line-item-total-price-value {
+                    width: 100%;
+                    text-align: right !important;
+                    color: $zanders-red;
+                }
+            }
+
+            .line-item-unit-price {
+                width: 100%;
+                flex: 0 0 100%;
+                text-align: right;
+                padding: 0;
+                margin-top: -6px;
+                font-size: 12px;
+                color: #6B7280;
+            }
+
+            .line-item-remove {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: auto;
+                padding: 0;
+            }
+
+            .line-item-remove-button {
+                width: 28px;
+                height: 28px;
+                padding: 0;
+                border-radius: 0;
+                border: 1px solid #D1D5DB;
+                background-color: #FFFFFF;
+                color: #4B5563;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                .icon {
+                    width: 14px;
+                    height: 14px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    > svg {
+                        top: 0 !important;
+                        width: 12px;
+                        height: 12px;
+                    }
+                }
+
+                &:hover {
+                    border-color: $zanders-red;
+                    background-color: $zanders-red;
+                    color: #FFFFFF;
+                }
+            }
+        }
+    }
+}
+
+// =============================================================================
+// Hide Compare Bar & Finder Side Panel on Checkout Pages
+// =============================================================================
+.is-active-route-frontend-checkout-register-page,
+.is-active-route-frontend-checkout-confirm-page,
+.is-active-route-frontend-checkout-finish-page,
+body:has(.zanders-checkout-wrapper) {
+    .zanders-product-finder-wrapper,
+    .zanders-finder-tabs,
+    .zanders-finder-drawer,
+    .zanders-finder-backdrop,
+    #zandersCompareBar,
+    .zanders-compare-bar {
+        display: none !important;
+    }
+
+    .footer-bottom-bar {
+        padding-bottom: 16px !important;
+
+        @include media-breakpoint-down(md) {
+            padding-bottom: calc(64px + 16px + env(safe-area-inset-bottom, 0px)) !important;
         }
     }
 }

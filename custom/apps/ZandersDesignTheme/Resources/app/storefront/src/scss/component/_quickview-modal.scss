@@ -34,8 +34,8 @@ Quick View Modal Design
         .quickview-modal-header-badge {
             font-family: 'Poppins', sans-serif;
             font-size: 15px;
-            font-weight: 700;
-            color: #8c1d2f;
+            font-weight: 600;
+            color: #991020;
             letter-spacing: 0.8px;
             text-transform: uppercase;
         }
@@ -127,8 +127,8 @@ Quick View Modal Design
 
                 &:hover,
                 &.is-active {
-                    border-color: #8c1d2f;
-                    box-shadow: 0 0 0 1px #8c1d2f;
+                    border-color: #991020;
+                    box-shadow: 0 0 0 1px #991020;
                 }
             }
         }
@@ -141,7 +141,7 @@ Quick View Modal Design
 
         .quickview-brand {
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.6px;
             color: #777777;
@@ -150,7 +150,7 @@ Quick View Modal Design
 
         .quickview-title {
             font-size: 22px;
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1.35;
             text-transform: uppercase;
             margin-bottom: 12px;
@@ -165,7 +165,7 @@ Quick View Modal Design
                 transition: color 0.2s ease;
 
                 &:hover {
-                    color: #8c1d2f;
+                    color: #991020;
                 }
             }
         }
@@ -192,14 +192,14 @@ Quick View Modal Design
 
                 .meta-val {
                     color: #1a2530;
-                    font-weight: 700;
+                    font-weight: 600;
 
                     &.stock-in {
                         color: #1a2530;
                     }
 
                     &.stock-out {
-                        color: #c20017;
+                        color: #991020;
                     }
                 }
             }
@@ -211,8 +211,8 @@ Quick View Modal Design
 
             .quickview-price-primary {
                 font-size: 26px;
-                font-weight: 700;
-                color: #8c1d2f;
+                font-weight: 600;
+                color: #991020;
                 line-height: 1.2;
                 margin-bottom: 4px;
             }
@@ -222,18 +222,18 @@ Quick View Modal Design
                 gap: 16px;
                 font-size: 15px;
                 font-weight: 600;
-                color: #8c1d2f;
+                color: #991020;
 
                 .price-item {
                     display: inline-flex;
                     gap: 4px;
 
                     .price-lbl {
-                        color: #8c1d2f;
+                        color: #991020;
                     }
 
                     .price-amt {
-                        color: #8c1d2f;
+                        color: #991020;
                     }
                 }
             }
@@ -332,12 +332,12 @@ Quick View Modal Design
             .qv-btn-add,
             .qv-btn-buy {
                 flex: 1 1 0;
-                background-color: #8c1d2f;
-                border: 1px solid #8c1d2f;
+                background-color: #991020;
+                border: 1px solid #991020;
                 color: #ffffff;
                 font-family: 'Poppins', sans-serif;
                 font-size: 15px;
-                font-weight: 700;
+                font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.3px;
                 border-radius: 2px;
@@ -354,8 +354,8 @@ Quick View Modal Design
 
                 &:hover,
                 &:focus {
-                    background-color: #6e1322;
-                    border-color: #6e1322;
+                    background-color: #7F0D1B;
+                    border-color: #7F0D1B;
                     color: #ffffff;
                     text-decoration: none;
                 }
@@ -407,7 +407,7 @@ Quick View Modal Design
                 }
 
                 &:hover {
-                    color: #8c1d2f;
+                    color: #991020;
 
                     svg {
                         transform: scale(1.15);
@@ -417,7 +417,7 @@ Quick View Modal Design
                 &.product-wishlist-added,
                 &.is-wishlist,
                 &.is-active {
-                    color: #8c1d2f;
+                    color: #991020;
                     font-weight: 600;
 
                     .icon-wishlist-not-added {
@@ -428,8 +428,8 @@ Quick View Modal Design
                         display: inline-flex;
 
                         svg {
-                            fill: #8c1d2f;
-                            stroke: #8c1d2f;
+                            fill: #991020;
+                            stroke: #991020;
                         }
                     }
                 }
@@ -443,7 +443,7 @@ Quick View Modal Design
                 flex-shrink: 0;
                 font-size: 14px;
                 font-weight: 600;
-                color: #8c1d2f;
+                color: #991020;
                 text-decoration: none;
                 transition: color 0.2s ease;
 
@@ -454,7 +454,7 @@ Quick View Modal Design
                 }
 
                 &:hover {
-                    color: #6e1322;
+                    color: #7F0D1B;
                     text-decoration: underline;
 
                     .qv-detail-arrow {
@@ -469,7 +469,7 @@ Quick View Modal Design
     .quickview-properties-section {
         .quickview-section-heading {
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: #1a2530;

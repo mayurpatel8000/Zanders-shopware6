@@ -6,6 +6,7 @@
 @import 'layout/search-suggest';
 @import 'component/product-box';
 @import 'component/quickview-modal';
+@import 'component/modal';
 @import 'component/compare';
 @import 'component/cart-drawer';
 @import 'component/account-login';
@@ -204,7 +205,7 @@
                             box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.15) !important;
                             border: 0 !important;
                             padding: 0 !important;
-                            z-index: 1060 !important;
+                            z-index: 1042 !important;
                             flex-wrap: wrap;
                             align-content: flex-start;
                             gap: 0;

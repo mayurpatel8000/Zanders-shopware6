@@ -5,7 +5,7 @@
 
 // Design Tokens
 $zanders-red: #991020;
-$zanders-red-hover: #7d0d1a;
+$zanders-red-hover: #7F0D1B;
 $bright-gray: #EFEFEF;
 $charcoal-black: #000000;
 $slate-gray: #1f2937;
@@ -771,7 +771,7 @@ $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
                 padding-bottom: 8px;
                 color: #888888;
                 font-size: 14px;
-                font-weight: 700;
+                font-weight: 600;
             }
         }
     }
@@ -955,7 +955,7 @@ $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
             transition: background-color 0.15s ease;
 
             .filter-active-group {
-                font-weight: 700;
+                font-weight: 600;
                 text-transform: uppercase;
                 color: #000000;
                 margin-right: 6px;

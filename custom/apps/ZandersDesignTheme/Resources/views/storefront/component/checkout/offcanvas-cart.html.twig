@@ -4,8 +4,8 @@
     {% set lblMyCart = 'zanders.cart.myCart'|trans %}
     {% if 'zanders.' in lblMyCart|lower or lblMyCart == '' %}{% set lblMyCart = 'My Cart' %}{% endif %}
 
-    <div class="offcanvas-header d-flex align-items-center justify-content-between p-3 border-bottom bg-white">
-        <h4 class="offcanvas-cart-title m-0 fw-bold fs-5 text-dark" data-id="off-canvas-headline">
+    <div class="offcanvas-header d-flex align-items-center justify-content-between bg-white">
+        <h4 class="offcanvas-cart-title m-0" data-id="off-canvas-headline">
             {{ lblMyCart }}
         </h4>
         <button type="button"
@@ -49,9 +49,9 @@
                         {# Right: Info & Actions #}
                         <div class="zanders-cart-item-info flex-grow-1 min-w-0">
                             {# Title #}
-                            <h6 class="zanders-cart-item-title mb-1 text-uppercase fw-bold">
+                            <h6 class="zanders-cart-item-title mb-1 text-uppercase">
                                 {% if detailUrl %}
-                                    <a href="{{ detailUrl }}" class="text-dark text-decoration-none" title="{{ label }}">
+                                    <a href="{{ detailUrl }}" class="text-decoration-none" title="{{ label }}">
                                         {{ label }}
                                     </a>
                                 {% else %}
@@ -60,7 +60,7 @@
                             </h6>
 
                             {# Quantity & Unit Price: 1 X $21.17 #}
-                            <div class="zanders-cart-item-price-qty text-muted small mb-2">
+                            <div class="zanders-cart-item-price-qty mb-2">
                                 {{ lineItem.quantity }} X {{ lineItem.price.unitPrice|currency }}
                             </div>
 
@@ -154,19 +154,19 @@
     {% set lblQualified = 'zanders.cart.freeShippingQualified'|trans %}
     {% if 'zanders.' in lblQualified|lower or lblQualified == '' %}{% set lblQualified = 'You qualify for Free Shipping!' %}{% endif %}
 
-    <div class="zanders-cart-summary-box p-3 rounded mb-3 text-center">
+    <div class="zanders-cart-summary-box p-3 mb-3 text-center">
         {# Line 1: Cart Subtotal #}
-        <div class="zanders-cart-subtotal-text fw-bold text-dark fs-6 mb-1">
+        <div class="zanders-cart-subtotal-text mb-1">
             {{ lblSubtotal }}: {{ subtotal|currency }}
         </div>
 
         {# Line 2: Free Shipping Threshold Indicator #}
-        <div class="zanders-free-shipping-text small">
+        <div class="zanders-free-shipping-text">
             {% if awayAmount > 0 %}
-                <span class="zanders-free-shipping-amount fw-bold">{{ awayAmount|currency }}</span>
-                <span class="zanders-free-shipping-label fw-semibold text-dark">{{ lblAway }}</span>
+                <span class="zanders-free-shipping-amount">{{ awayAmount|currency }}</span>
+                <span class="zanders-free-shipping-label">{{ lblAway }}</span>
             {% else %}
-                <span class="text-success fw-bold">{{ lblQualified }}</span>
+                <span class="text-success zanders-free-shipping-qualified">{{ lblQualified }}</span>
             {% endif %}
         </div>
     </div>
@@ -180,7 +180,7 @@
         {# Primary Action Button: GO TO CART #}
         <div class="d-grid mb-2">
             <a href="{{ path('frontend.checkout.cart.page') }}"
-               class="btn btn-primary w-100 py-3 text-uppercase fw-bold zanders-btn-go-to-cart"
+               class="btn btn-primary w-100 py-3 text-uppercase zanders-btn-go-to-cart"
                title="{{ lblGoToCart|striptags }}">
                 {{ lblGoToCart }}
             </a>
