@@ -321,8 +321,11 @@ $card-shadow: 2px 4px 28px 0px rgba(0, 0, 0, 0.08);
         .zanders-form-check {
             display: flex;
             align-items: center;
-            gap: 10px;
             margin-bottom: 24px;
+
+            > * + * {
+                margin-left: 10px;
+            }
 
             @include media-breakpoint-up(md) {
                 margin-bottom: 32px;

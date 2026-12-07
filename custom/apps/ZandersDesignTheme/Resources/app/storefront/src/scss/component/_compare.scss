@@ -12,17 +12,24 @@ Zanders Product Compare Component Styling
     background-color: #FFFFFF;
     border-top: 3px solid #991020;
     box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
-    z-index: 1046;
+    z-index: 1028;
     animation: slideUpCompare 0.25s ease-out;
 
+    @include media-breakpoint-down(lg) {
+        bottom: 64px;
+    }
+
     @include media-breakpoint-down(md) {
-        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(128px + env(safe-area-inset-bottom, 0px));
         box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.12);
 
         .compare-bar-inner {
             padding: 8px 0 !important;
-            gap: 6px;
             width: 100%;
+
+            > * + * {
+                margin-top: 6px;
+            }
         }
 
         .compare-bar-left {
@@ -31,7 +38,10 @@ Zanders Product Compare Component Styling
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 6px 10px !important;
+
+            > * {
+                margin: 3px 5px !important;
+            }
         }
 
         .compare-bar-title-wrap {
@@ -60,7 +70,10 @@ Zanders Product Compare Component Styling
             flex-wrap: nowrap;
             max-width: 100%;
             padding: 6px 6px 2px 2px;
-            gap: 8px !important;
+
+            > * + * {
+                margin-left: 8px !important;
+            }
         }
 
         .compare-thumb-item {
@@ -83,7 +96,10 @@ Zanders Product Compare Component Styling
             align-items: center;
             justify-content: space-between;
             margin-top: 2px !important;
-            gap: 6px !important;
+
+            > * + * {
+                margin-left: 6px !important;
+            }
 
             #compareBarClearAll,
             #compareBarCompareBtn {
@@ -184,8 +200,11 @@ Zanders Product Compare Component Styling
     .compare-bar-actions {
         display: flex;
         align-items: center;
-        gap: 8px;
         flex-shrink: 0;
+
+        > * + * {
+            margin-left: 8px;
+        }
 
         .compare-bar-clear,
         .btn-outline-secondary {
@@ -278,12 +297,12 @@ body:has(#zandersCompareBar:not([style*="display: none"]):not([style*="display:n
     margin-bottom: 1rem;
 
     body:not(.is-act-home) & {
-        margin: 0;
+        margin: 0 auto;
 
         &:empty,
         &:not(:has(*)) {
             display: none;
-            margin: 0;
+            margin: 0 auto;
         }
 
         &:has(*) {

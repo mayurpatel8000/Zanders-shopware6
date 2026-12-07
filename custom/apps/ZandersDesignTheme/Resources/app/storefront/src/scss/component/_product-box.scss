@@ -151,7 +151,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 0;
+        > * { margin: 0; }
         margin-bottom: 8px;
         width: 100%;
 
@@ -218,7 +218,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        > * + * { margin-left: 8px; }
         margin-bottom: 14px;
         width: 100%;
 
@@ -279,7 +279,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         .price-col {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            > * + * { margin-left: 4px; }
             color: $zanders-red;
             white-space: nowrap;
 
@@ -304,7 +304,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 16px;
+        > * + * { margin-left: 16px; }
         margin-bottom: 16px;
         width: 100%;
 
@@ -415,7 +415,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
     // ==========================================================================
     .product-card-action-buttons {
         display: flex;
-        gap: 10px;
+        > * + * { margin-left: 10px; }
         width: 100%;
 
         .product-card-btn-add,
@@ -509,11 +509,11 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
             font-size: 14px;
             line-height: 18px;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            > * { margin: 2px 4px; }
         }
 
         .product-card-action-buttons {
-            gap: 8px;
+            > * + * { margin-left: 8px; }
         }
     }
 
@@ -560,7 +560,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
 
         .product-card-qty-row {
             margin-bottom: 10px;
-            gap: 6px;
+            > * + * { margin-left: 6px; }
 
             .product-card-qty-label {
                 font-size: 13px;
@@ -580,11 +580,11 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
             padding: 0 2px;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 4px clamp(10px, 3vw, 14px);
+            > * { margin: 2px clamp(5px, 1.5vw, 7px); }
         }
 
         .product-card-action-icons {
-            gap: 10px;
+            > * + * { margin-left: 10px; }
             margin-bottom: 14px;
 
             .product-card-icon-btn {
@@ -602,7 +602,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         }
 
         .product-card-action-buttons {
-            gap: clamp(6px, 2vw, 8px);
+            > * + * { margin-left: clamp(6px, 2vw, 8px); }
 
             .product-card-btn-add,
             .product-card-btn-buy,
@@ -624,7 +624,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
 
         .product-card-action-buttons {
             flex-direction: column;
-            gap: 6px;
+            > * + * { margin-left: 6px; }
 
             .product-card-btn-add,
             .product-card-btn-buy,
@@ -687,7 +687,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         &:not(.is-view-list):not(.is-view-simple) {
             .product-card-action-buttons {
                 flex-direction: column;
-                gap: 6px;
+                > * + * { margin-left: 6px; }
 
                 .product-card-btn-add,
                 .product-card-btn-buy,
@@ -784,7 +784,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                 flex-direction: column !important;
                 align-items: flex-start !important;
                 text-align: left !important;
-                gap: 2px !important;
+                > * + * { margin-top: 2px !important; }
                 margin: 0 0 4px 0 !important;
 
                 .product-card-meta-item {
@@ -852,9 +852,29 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                 justify-content: flex-start !important;
                 text-align: left !important;
 
-                .product-card-secondary-prices,
+                .product-card-qty-row {
+                    flex: 0 0 100% !important;
+                    width: 100% !important;
+                }
+
+                .product-card-secondary-prices {
+                    display: flex !important;
+                    flex: 0 0 100% !important;
+                    width: 100% !important;
+                    align-items: center !important;
+                    justify-content: flex-start !important;
+                    padding: 0 !important;
+                    margin: 4px 0 8px !important;
+                    > * + * { margin-left: 24px !important; }
+                }
+
                 .product-card-action-icons {
-                    display: none !important;
+                    display: flex !important;
+                    flex: 0 0 100% !important;
+                    width: 100% !important;
+                    align-items: center !important;
+                    justify-content: flex-start !important;
+                    > * + * { margin-left: 10px !important; }
                 }
 
                 .product-card-form {
@@ -862,13 +882,13 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                     flex-direction: row !important;
                     align-items: center !important;
                     justify-content: flex-start !important;
-                    gap: 16px !important;
+                    > * + * { margin-left: 16px !important; }
                     margin: 0 !important;
                     width: auto !important;
                     flex-wrap: wrap !important;
 
                     @include media-breakpoint-down(md) {
-                        gap: 10px !important;
+                        > * + * { margin-left: 10px !important; }
                         width: 100% !important;
                     }
                 }
@@ -878,7 +898,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                     flex-direction: row !important;
                     align-items: center !important;
                     justify-content: flex-start !important;
-                    gap: 8px !important;
+                    > * + * { margin-left: 8px !important; }
                     margin: 0 !important;
                     width: auto !important;
                     flex-shrink: 0 !important;
@@ -928,18 +948,18 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                     flex-direction: row !important;
                     align-items: center !important;
                     justify-content: flex-start !important;
-                    gap: 10px !important;
+                    > * + * { margin-left: 10px !important; }
                     margin: 0 !important;
                     width: auto !important;
                     flex-shrink: 0 !important;
 
                     @include media-breakpoint-down(xl) {
-                        gap: 8px !important;
+                        > * + * { margin-left: 8px !important; }
                     }
 
                     @include media-breakpoint-down(sm) {
                         width: 100% !important;
-                        gap: clamp(6px, 2vw, 8px) !important;
+                        > * + * { margin-left: clamp(6px, 2vw, 8px) !important; }
                     }
 
                     .product-card-btn-add,
@@ -1001,7 +1021,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
             align-items: center !important;
             justify-content: flex-start !important;
             padding: 20px 24px !important;
-            gap: 28px !important;
+            > * + * { margin-left: 28px !important; }
             text-align: left !important;
             height: auto !important;
             box-sizing: border-box !important;
@@ -1010,7 +1030,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                 flex-direction: column !important;
                 align-items: flex-start !important;
                 padding: 16px !important;
-                gap: 16px !important;
+                > * + * { margin-top: 16px !important; margin-left: 0 !important; }
             }
         }
 

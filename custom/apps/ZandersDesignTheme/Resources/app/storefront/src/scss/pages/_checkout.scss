@@ -11,6 +11,7 @@ $zanders-text-dark: #1F2937;
 $zanders-text-muted: #6B7280;
 
 .zanders-checkout-wrapper {
+    font-family: 'Poppins', 'Roboto', sans-serif;
     max-width: 1440px;
     margin: 25px auto 60px;
     padding: 0 16px;
@@ -198,7 +199,8 @@ $zanders-text-muted: #6B7280;
 // -----------------------------------------------------------------------------
 .zanders-checkout-grid {
     --bs-gutter-x: 28px;
-    row-gap: 30px;
+    margin-bottom: -30px;
+    > * { margin-bottom: 30px; }
 }
 
 .zanders-checkout-main-col {
@@ -217,7 +219,7 @@ $zanders-text-muted: #6B7280;
         align-items: center;
 
         .z-section-title {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 600;
             letter-spacing: 0.5px;
             color: #1F2937;
@@ -226,7 +228,7 @@ $zanders-text-muted: #6B7280;
         }
 
         .z-add-address-btn {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: $zanders-red;
             padding: 0;
@@ -245,7 +247,8 @@ $zanders-text-muted: #6B7280;
 .zanders-saved-addresses-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    margin: -10px;
+    > * { padding: 10px; }
 
     .z-address-card {
         position: relative;
@@ -279,7 +282,7 @@ $zanders-text-muted: #6B7280;
         }
 
         .z-address-details {
-            font-size: 13.5px;
+            font-size: 14.5px;
             line-height: 1.6;
             color: #4B5563;
 
@@ -309,7 +312,7 @@ $zanders-text-muted: #6B7280;
             .z-ship-here-btn {
                 background-color: $zanders-red;
                 color: #FFFFFF;
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 600;
                 padding: 6px 18px;
                 border-radius: 0;
@@ -348,7 +351,7 @@ $zanders-text-muted: #6B7280;
     }
 
     .form-label {
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
         color: #374151;
         margin-bottom: 4px;
@@ -374,12 +377,12 @@ $zanders-text-muted: #6B7280;
 .zanders-shipping-method-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    > * { margin: 10px; }
 
     .z-shipping-radio-box {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        > * { margin: 6px; }
         padding: 14px 24px;
         border: 1px solid $zanders-border-grey;
         background-color: #FFFFFF;
@@ -455,7 +458,7 @@ $zanders-text-muted: #6B7280;
     }
 
     .z-policy-content {
-        font-size: 13.5px;
+        font-size: 14.5px;
         line-height: 1.65;
         color: #374151;
 
@@ -475,7 +478,7 @@ $zanders-text-muted: #6B7280;
 
         .z-policy-bullets {
             ul li {
-                font-size: 13.5px;
+                font-size: 14.5px;
                 color: #374151;
                 margin-bottom: 5px;
             }
@@ -521,7 +524,7 @@ $zanders-text-muted: #6B7280;
         .z-payment-radio-label {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            > * + * { margin-left: 12px; }
             cursor: pointer;
             margin-bottom: 0;
 
@@ -577,7 +580,7 @@ $zanders-text-muted: #6B7280;
         }
 
         .z-po-label {
-            font-size: 13.5px;
+            font-size: 14.5px;
             font-weight: 600;
             color: #374151;
             margin-bottom: 6px;
@@ -599,21 +602,21 @@ $zanders-text-muted: #6B7280;
         }
 
         .z-po-helper-text {
-            font-size: 12.5px;
+            font-size: 14.5px;
             color: $zanders-text-muted;
             margin-top: 4px;
         }
 
         .z-po-sub-radios {
             display: flex;
-            gap: 25px;
+            > * + * { margin-left: 25px; }
             margin-top: 8px;
 
             .z-sub-radio-label {
                 display: inline-flex;
                 align-items: center;
-                gap: 8px;
-                font-size: 13.5px;
+                > * + * { margin-left: 8px; }
+                font-size: 14.5px;
                 color: #374151;
                 cursor: pointer;
 
@@ -674,13 +677,13 @@ $zanders-text-muted: #6B7280;
             margin-top: 12px;
 
             .z-tax-question {
-                font-size: 12.5px;
+                font-size: 14.5px;
                 color: $zanders-red;
                 margin-right: 6px;
             }
 
             .z-tax-link {
-                font-size: 12.5px;
+                font-size: 14.5px;
                 color: $zanders-red;
                 text-decoration: underline;
 
@@ -728,7 +731,7 @@ $zanders-text-muted: #6B7280;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 10px;
-        font-size: 13.5px;
+        font-size: 14.5px;
         color: #374151;
 
         .z-summary-label {
@@ -798,7 +801,7 @@ $zanders-text-muted: #6B7280;
 
     .z-mini-item {
         display: flex;
-        gap: 12px;
+        > * + * { margin-left: 12px; }
         padding: 12px 0;
         border-bottom: 1px solid #F3F4F6;
 
@@ -833,7 +836,7 @@ $zanders-text-muted: #6B7280;
             flex: 1;
 
             .z-mini-title {
-                font-size: 12px;
+                font-size: 14px;
                 font-weight: 600;
                 color: #1F2937;
                 text-transform: uppercase;
@@ -851,14 +854,14 @@ $zanders-text-muted: #6B7280;
             }
 
             .z-mini-qty {
-                font-size: 12px;
+                font-size: 14px;
                 font-weight: 600;
                 color: $zanders-red;
                 margin-bottom: 1px;
             }
 
             .z-mini-price {
-                font-size: 12px;
+                font-size: 14px;
                 font-weight: 600;
                 color: $zanders-red;
             }
@@ -871,7 +874,7 @@ $zanders-text-muted: #6B7280;
 
         .z-view-cart-link {
             color: $zanders-red;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             text-decoration: none;
 
@@ -899,7 +902,7 @@ $zanders-text-muted: #6B7280;
             margin-bottom: 6px;
 
             .z-info-title {
-                font-size: 13.5px;
+                font-size: 14.5px;
                 font-weight: 600;
                 color: #1F2937;
                 letter-spacing: 0.3px;
@@ -917,7 +920,7 @@ $zanders-text-muted: #6B7280;
         }
 
         .z-sidebar-info-body {
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.5;
             color: #4B5563;
 
@@ -944,14 +947,15 @@ $zanders-text-muted: #6B7280;
 
         .z-stepper-item {
             .z-stepper-label {
-                font-size: 13.5px;
+                font-size: 14.5px;
             }
         }
     }
 
     .zanders-saved-addresses-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        margin: -7.5px;
+        > * { padding: 7.5px; }
     }
 
     .zanders-checkout-wrapper .zanders-freight-policy-card,
@@ -971,14 +975,14 @@ $zanders-text-muted: #6B7280;
     .zanders-checkout-section .z-section-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 6px;
+        > * + * { margin-top: 6px; margin-left: 0; }
 
         .z-section-title {
             font-size: 15px;
         }
 
         .z-add-address-btn {
-            font-size: 12.5px;
+            font-size: 14.5px;
         }
     }
 
@@ -991,13 +995,13 @@ $zanders-text-muted: #6B7280;
 
         .z-stepper-item {
             .z-stepper-label {
-                font-size: 12px;
+                font-size: 14px;
             }
 
             .z-stepper-circle {
                 width: 28px;
                 height: 28px;
-                font-size: 12px;
+                font-size: 14px;
 
                 .z-check-icon {
                     width: 14px;
@@ -1014,13 +1018,13 @@ $zanders-text-muted: #6B7280;
     // Stack address cards vertically
     .zanders-saved-addresses-grid {
         grid-template-columns: 1fr;
-        gap: 15px;
+        > * + * { margin-top: 15px; margin-left: 0; }
     }
 
     // Stack shipping options vertically
     .zanders-shipping-method-options {
         flex-direction: column;
-        gap: 12px;
+        > * + * { margin-top: 12px; margin-left: 0; }
 
         .z-shipping-radio-box {
             width: 100%;
@@ -1038,7 +1042,7 @@ $zanders-text-muted: #6B7280;
         }
 
         .z-policy-content {
-            font-size: 13px;
+            font-size: 14px;
         }
     }
 
@@ -1052,7 +1056,7 @@ $zanders-text-muted: #6B7280;
 
             .z-po-sub-radios {
                 flex-direction: column;
-                gap: 10px;
+                > * + * { margin-top: 10px; margin-left: 0; }
             }
         }
 
@@ -1167,7 +1171,7 @@ $zanders-text-muted: #6B7280;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 12px;
+            > * + * { margin-top: 12px; margin-left: 0; }
             margin: 4px 0 0 0;
 
             .zanders-btn-login,
@@ -1396,7 +1400,7 @@ $zanders-text-muted: #6B7280;
                     align-items: stretch;
                     justify-content: space-between;
                     margin: 0;
-                    gap: 10px 0;
+                    > * { margin: 5px calc(0 / 2); }
                 }
             }
 
@@ -1409,7 +1413,7 @@ $zanders-text-muted: #6B7280;
                     display: flex;
                     flex-wrap: nowrap;
                     align-items: flex-start;
-                    gap: 12px;
+                    > * + * { margin-left: 12px; }
                     margin: 0;
                 }
             }
@@ -1505,7 +1509,7 @@ $zanders-text-muted: #6B7280;
                 .line-item-quantity-row {
                     display: flex;
                     align-items: baseline;
-                    gap: 6px;
+                    > * + * { margin-left: 6px; }
                     margin: 0;
                 }
 

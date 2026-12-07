@@ -724,8 +724,11 @@ $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
             padding: 8px 0;
+
+            > * + * {
+                margin-left: 8px;
+            }
 
             .filter-range-min,
             .filter-range-max {
@@ -924,8 +927,11 @@ $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 0;
         padding: 0;
+
+        > * {
+            margin: 0;
+        }
         background-color: #f5f5f5;
         border-bottom: 1px solid #000000;
 
@@ -937,10 +943,14 @@ $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
 
         .filter-active {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: flex-start;
             width: 100%;
+            min-width: 0;
             text-align: left;
+            white-space: normal;
+            word-break: break-word;
             font-size: 14px;
             font-weight: 400;
             color: #222222;
@@ -959,7 +969,6 @@ $filter-shadow: 4px 4px 36px 0 rgba(0, 0, 0, 0.12);
                 text-transform: uppercase;
                 color: #000000;
                 margin-right: 6px;
-                flex-shrink: 0;
             }
 
             .filter-active-preview {

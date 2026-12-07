@@ -14,60 +14,11 @@
 
     <div class="zanders-sidebar-recently-viewed-body">
         <ul class="zanders-sidebar-recently-viewed-list" id="zanders-recently-viewed-list">
-            {# Fallback initial reference items #}
-            <li class="zanders-sidebar-recently-viewed-item">
-                <a href="#" class="zanders-sidebar-recently-viewed-link" title="WINCHESTER WILDCAT 22LR 40GR LEAD-RN 1255FPS 50RD 100BX/CS">
-                    WINCHESTER WILDCAT 22LR 40GR LEAD-RN 1255FPS 50RD 100BX/CS
-                </a>
-            </li>
-            <li class="zanders-sidebar-recently-viewed-item">
-                <a href="#" class="zanders-sidebar-recently-viewed-link" title="WINCHESTER WILDCAT 22LR 40GR LEAD-RN 1255FPS 50RD 100BX/CS">
-                    WINCHESTER WILDCAT 22LR 40GR LEAD-RN 1255FPS 50RD 100BX/CS
-                </a>
-            </li>
-            <li class="zanders-sidebar-recently-viewed-item">
-                <a href="#" class="zanders-sidebar-recently-viewed-link" title="WINCHESTER WILDCAT 22LR 40GR LEAD-RN 1255FPS 50RD 100BX/CS">
-                    WINCHESTER WILDCAT 22LR 40GR LEAD-RN 1255FPS 50RD 100BX/CS
-                </a>
+            <li class="zanders-sidebar-recently-viewed-empty p-3 text-center text-muted" style="font-size: 12px;">
+                No recently viewed items.
             </li>
         </ul>
     </div>
 </div>
 
-<script>
-    (function() {
-        function renderRecentlyViewed() {
-            try {
-                var key = 'zanders_recently_viewed';
-                var raw = localStorage.getItem(key);
-                if (!raw) return;
-                var list = JSON.parse(raw);
-                if (!Array.isArray(list) || list.length === 0) return;
-
-                var container = document.getElementById('zanders-recently-viewed-list');
-                if (!container) return;
-
-                container.innerHTML = '';
-                list.slice(0, 5).forEach(function(item) {
-                    if (!item || !item.name) return;
-                    var li = document.createElement('li');
-                    li.className = 'zanders-sidebar-recently-viewed-item';
-                    var a = document.createElement('a');
-                    a.className = 'zanders-sidebar-recently-viewed-link';
-                    a.href = item.url || '#';
-                    a.textContent = item.name.toUpperCase();
-                    a.title = item.name;
-                    li.appendChild(a);
-                    container.appendChild(li);
-                });
-            } catch(e) {}
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', renderRecentlyViewed);
-        } else {
-            renderRecentlyViewed();
-        }
-    })();
-</script>
 

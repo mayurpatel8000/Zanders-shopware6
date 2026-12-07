@@ -2,6 +2,7 @@
 @import 'layout/top-bar';
 @import 'skin/shopware/layout/header';
 @import 'skin/shopware/layout/main-navigation';
+@import 'layout/navigation';
 @import 'layout/header';
 @import 'layout/search-suggest';
 @import 'component/product-box';
@@ -208,8 +209,11 @@
                             z-index: 1042 !important;
                             flex-wrap: wrap;
                             align-content: flex-start;
-                            gap: 0;
                             margin-left: 0;
+
+                            > * {
+                                margin: 0;
+                            }
 
                             .navigation-flyout-col,
                             > div {

@@ -139,14 +139,14 @@
     @include media-breakpoint-between(lg, xl) {
         display: grid;
         grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
-        gap: 20px;
+        > * + * { margin-left: 20px; }
         align-items: start;
     }
 
     @include media-breakpoint-up(xl) {
         display: grid;
         grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-        gap: 24px;
+        > * + * { margin-left: 24px; }
         align-items: start;
     }
 
@@ -186,12 +186,12 @@
         z-index: 15;
         display: flex;
         align-items: center;
-        gap: 10px;
+        > * + * { margin-left: 10px; }
 
         @include media-breakpoint-down(md) {
             top: 12px;
             right: 12px;
-            gap: 8px;
+            > * + * { margin-left: 8px; }
         }
     }
 
@@ -382,14 +382,15 @@
             .gallery-slider-thumbnails.is-underneath {
                 display: grid !important;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 20px;
+                margin: -10px;
+                > * { padding: 10px; }
                 width: 100% !important;
                 transform: none !important;
                 margin: 0 !important;
                 padding: 0 !important;
 
                 @include media-breakpoint-between(lg, xl) {
-                    gap: 16px;
+                    > * + * { margin-left: 16px; }
                 }
 
                 @include media-breakpoint-down(lg) {
@@ -397,7 +398,8 @@
                 }
 
                 @include media-breakpoint-down(md) {
-                    gap: 12px;
+                    margin: -6px;
+                    > * { padding: 6px; }
                 }
             }
 
@@ -533,7 +535,7 @@
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: baseline;
-        gap: 6px 12px;
+        > * { margin: 3px 6px; }
         margin-top: 4px;
         margin-bottom: 18px;
 
@@ -576,7 +578,7 @@
         .zanders-pdp-purchase-row {
             display: flex;
             align-items: center;
-            gap: 12px;
+            > * + * { margin-left: 12px; }
             width: 100%;
 
             .zanders-qty-label {
@@ -722,7 +724,7 @@
     .zanders-pdp-secondary-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        > * + * { margin-left: 12px; }
         margin-bottom: 18px;
 
         @include media-breakpoint-down(sm) {
@@ -760,7 +762,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        > * + * { margin-left: 8px; }
         background-color: #FFFDF0;
         border: 1px solid #FFE082;
         padding: 10px 16px;
@@ -809,12 +811,12 @@
         align-items: flex-end;
         margin-bottom: 12px;
         flex-wrap: wrap;
-        gap: 12px;
+        > * { margin: 6px; }
 
         @include media-breakpoint-down(sm) {
             flex-direction: column;
             align-items: flex-start;
-            gap: 10px;
+            > * + * { margin-top: 10px; margin-left: 0; }
 
             .z-alt-slider-controls {
                 width: 100%;
@@ -846,7 +848,7 @@
         .z-alt-slider-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            > * + * { margin-left: 8px; }
 
             .z-btn-stock-toggle {
                 height: 38px !important;
@@ -882,7 +884,7 @@
             .z-alt-slider-arrows {
                 display: flex;
                 align-items: center;
-                gap: 6px;
+                > * + * { margin-left: 6px; }
 
                 .z-arrow-btn {
                     width: 38px;
@@ -958,12 +960,12 @@
         align-items: flex-end;
         margin-bottom: 12px;
         flex-wrap: wrap;
-        gap: 12px;
+        > * { margin: 6px; }
 
         @include media-breakpoint-down(sm) {
             flex-direction: column;
             align-items: flex-start;
-            gap: 10px;
+            > * + * { margin-top: 10px; margin-left: 0; }
 
             .zanders-pdp-slider-controls {
                 width: 100%;
@@ -994,7 +996,7 @@
         .zanders-pdp-slider-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            > * + * { margin-left: 8px; }
 
             .zanders-btn-slider-stock-toggle {
                 height: 38px !important;
@@ -1027,7 +1029,7 @@
             .zanders-pdp-slider-nav-arrows {
                 display: flex;
                 align-items: center;
-                gap: 6px;
+                > * + * { margin-left: 6px; }
 
                 .zanders-slider-arrow {
                     width: 38px;
@@ -1090,7 +1092,7 @@
 
     .zanders-slider-track {
         display: flex;
-        gap: 20px;
+        > * + * { margin-left: 20px; }
         overflow-x: auto;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
@@ -1250,7 +1252,7 @@
 
         .card-actions-row {
             display: flex;
-            gap: 8px;
+            > * + * { margin-left: 8px; }
             align-items: center;
 
             .zanders-card-btn-add {

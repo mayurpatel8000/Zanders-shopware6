@@ -81,8 +81,11 @@ body.zanders-search-open {
     .zanders-search-popup-term {
         display: flex;
         align-items: center;
-        gap: 12px;
         font-family: 'Poppins', sans-serif;
+
+        > * + * {
+            margin-left: 12px;
+        }
         font-size: 14px;
         font-weight: 500;
         line-height: 1.4;
@@ -203,8 +206,11 @@ body.zanders-search-open {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
     font-family: 'Poppins', 'Roboto', sans-serif;
+
+    > * {
+        margin: 2px 8px 2px 0;
+    }
     font-size: 13px;
 
     .matches-bar-label {
@@ -240,8 +246,11 @@ body.zanders-search-open {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 16px;
         padding: 14px 18px;
+
+        > * + * {
+            margin-left: 16px;
+        }
 
         @include media-breakpoint-down(sm) {
             flex-direction: column;
@@ -251,9 +260,12 @@ body.zanders-search-open {
     .search-suggest-product-link {
         display: flex;
         align-items: flex-start;
-        gap: 16px;
         flex: 1;
         min-width: 0;
+
+        > * + * {
+            margin-left: 16px;
+        }
         text-decoration: none;
         color: inherit;
     }
@@ -337,8 +349,11 @@ body.zanders-search-open {
         padding: 9px 14px;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
         white-space: nowrap;
+
+        > * + * {
+            margin-left: 8px;
+        }
 
         &:hover,
         &:focus {
@@ -372,8 +387,11 @@ body.zanders-search-open {
     .search-suggest-total-link {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
         font-family: 'Poppins', sans-serif;
+
+        > * + * {
+            margin-left: 6px;
+        }
         font-size: 13.5px;
         line-height: 1.2;
         color: $zanders-red;

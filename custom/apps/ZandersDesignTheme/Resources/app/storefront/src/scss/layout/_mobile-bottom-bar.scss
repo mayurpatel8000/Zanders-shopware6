@@ -4,7 +4,7 @@
 
 @include media-breakpoint-down(md) {
     .footer-bottom-bar {
-        padding-bottom: calc(64px + 16px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: 16px !important;
     }
 }
 
@@ -32,9 +32,12 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 3px;
         text-decoration: none;
         color: #6B7280;
+
+        > * + * {
+            margin-top: 3px;
+        }
         padding: 2px 4px;
         min-width: 0;
         transition: color 0.15s ease;
@@ -97,7 +100,10 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+
+            > * + * {
+                margin-top: 3px;
+            }
         }
 
         .zanders-cart-icon-wrap {

@@ -38,18 +38,28 @@ $zanders-red-hover: #7f0d1b;
     display: flex;
     flex-direction: column;
     width: 100%;
-    gap: 24px;
+
+    > * + * {
+        margin-top: 24px;
+    }
 
     @include media-breakpoint-up(lg) {
         display: grid;
         grid-template-columns: 1fr 240px;
         align-items: start;
-        gap: 24px;
+
+        > * + * {
+            margin-top: 0;
+            margin-left: 24px;
+        }
     }
 
     @include media-breakpoint-up(xl) {
         grid-template-columns: 1fr 260px;
-        gap: 30px;
+
+        > * + * {
+            margin-left: 30px;
+        }
     }
 }
 
@@ -75,7 +85,10 @@ $zanders-red-hover: #7f0d1b;
             list-style: none;
             padding: 0;
             margin: 0;
-            gap: 2px;
+
+            > * + * {
+                margin-left: 2px;
+            }
             background: transparent;
 
             .breadcrumb-item {
@@ -185,7 +198,10 @@ body:has(.zanders-listing-columns-layout) {
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: 8px;
+
+        > * {
+            margin: 4px 8px 4px 0;
+        }
         border-top: 1px solid #000000;
         border-bottom: 1px solid #000000;
 
@@ -247,7 +263,10 @@ body:has(.zanders-listing-columns-layout) {
                 ul.pagination {
                     display: inline-flex;
                     align-items: center;
-                    gap: 2px;
+
+                    > * + * {
+                        margin-left: 2px;
+                    }
                     list-style: none;
                     margin: 0;
                     padding: 0;
@@ -360,15 +379,21 @@ body:has(.zanders-listing-columns-layout) {
 
         @include media-breakpoint-up(lg) {
             padding-top: 8px;
-            gap: 12px;
+
+            > * + * {
+                margin-left: 12px;
+            }
         }
 
         // 1. View Modes
         .modes {
             display: flex;
             align-items: center;
-            gap: 6px;
             order: 1;
+
+            > * + * {
+                margin-left: 6px;
+            }
 
             @include media-breakpoint-down(lg) {
                 flex: 1;
@@ -489,7 +514,10 @@ body:has(.zanders-listing-columns-layout) {
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        gap: 8px;
+
+                        > * + * {
+                            margin-left: 8px;
+                        }
                         background: #ffffff;
                         pointer-events: none;
                         font-size: 13px;
@@ -521,7 +549,9 @@ body:has(.zanders-listing-columns-layout) {
                 }
 
                 @include media-breakpoint-up(lg) {
-                    gap: 8px;
+                    > * + * {
+                        margin-left: 8px;
+                    }
 
                     .sorter-label-visual {
                         font-size: 14px;

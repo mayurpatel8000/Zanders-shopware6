@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block component_product_box_image %}
+    <span class="d-none zanders-product-stock-flag" data-available="{{ product.availableStock|default(0) }}"></span>
     <div class="product-image-wrapper">
         <a href="{{ seoUrl('frontend.detail.page', routeArguments) }}"
            title="{{ name }}"

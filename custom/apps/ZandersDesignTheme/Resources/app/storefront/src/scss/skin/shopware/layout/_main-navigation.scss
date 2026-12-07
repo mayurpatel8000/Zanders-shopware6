@@ -22,9 +22,12 @@
             border: 0;
             display: flex;
             align-items: center;
-            gap: 15px;
             font-size: 16px;
             line-height: 19px;
+
+            > * + * {
+                margin-left: 15px;
+            }
 
             &:hover {
                 color: #fff;

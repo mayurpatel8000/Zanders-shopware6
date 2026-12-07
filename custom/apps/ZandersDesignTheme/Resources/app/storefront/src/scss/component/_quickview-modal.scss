@@ -100,9 +100,12 @@ Quick View Modal Design
 
         .quickview-thumbnails-row {
             display: flex;
-            gap: 8px;
             margin-top: 10px;
             overflow-x: auto;
+
+            > * + * {
+                margin-left: 8px;
+            }
             padding-bottom: 4px;
 
             .qv-thumb-btn {
@@ -174,9 +177,12 @@ Quick View Modal Design
         .quickview-meta {
             display: flex;
             flex-direction: column;
-            gap: 4px;
             margin-bottom: 12px;
             padding-bottom: 12px;
+
+            > * + * {
+                margin-top: 4px;
+            }
             border-bottom: 1px solid #f0f0f0;
 
             .quickview-meta-row {
@@ -219,14 +225,20 @@ Quick View Modal Design
 
             .quickview-price-secondary {
                 display: flex;
-                gap: 16px;
                 font-size: 15px;
                 font-weight: 600;
+
+                > * + * {
+                    margin-left: 16px;
+                }
                 color: #991020;
 
                 .price-item {
                     display: inline-flex;
-                    gap: 4px;
+
+                    > * + * {
+                        margin-left: 4px;
+                    }
 
                     .price-lbl {
                         color: #991020;
@@ -257,7 +269,10 @@ Quick View Modal Design
         .quickview-qty-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+
+            > * + * {
+                margin-left: 10px;
+            }
             margin-bottom: 14px;
 
             .quickview-qty-label {
@@ -326,7 +341,10 @@ Quick View Modal Design
         /* Action buttons row */
         .quickview-action-buttons {
             display: flex;
-            gap: 10px;
+
+            > * + * {
+                margin-left: 10px;
+            }
             width: 100%;
 
             .qv-btn-add,
@@ -368,7 +386,10 @@ Quick View Modal Design
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
+
+            > * {
+                margin: 4px 6px 4px 0;
+            }
             padding-top: 12px;
             border-top: 1px solid #f0f0f0;
 
@@ -383,8 +404,11 @@ Quick View Modal Design
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
                 white-space: nowrap;
+
+                > * + * {
+                    margin-left: 6px;
+                }
                 flex-shrink: 0;
                 text-decoration: none;
                 transition: color 0.2s ease;
@@ -438,8 +462,11 @@ Quick View Modal Design
             .qv-view-detail-link {
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
                 white-space: nowrap;
+
+                > * + * {
+                    margin-left: 6px;
+                }
                 flex-shrink: 0;
                 font-size: 14px;
                 font-weight: 600;

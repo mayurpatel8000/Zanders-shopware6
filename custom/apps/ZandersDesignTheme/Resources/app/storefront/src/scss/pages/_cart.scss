@@ -92,7 +92,7 @@ $zanders-border-color: #E5E7EB;
                 display: grid;
                 grid-template-columns: 80px 125px 1fr 90px 90px 105px 70px;
                 align-items: center;
-                gap: 10px;
+                > * + * { margin-left: 10px; }
                 padding: 12px 16px;
             }
 
@@ -189,7 +189,7 @@ $zanders-border-color: #E5E7EB;
                 .z-prop65-warning {
                     display: inline-flex;
                     align-items: center;
-                    gap: 6px;
+                    > * + * { margin-left: 6px; }
                     background-color: #FFFBEB;
                     border: 1px solid #FDE68A;
                     border-radius: 2px;
@@ -256,7 +256,7 @@ $zanders-border-color: #E5E7EB;
                     display: flex;
                     align-items: center;
                     justify-content: flex-end;
-                    gap: 8px;
+                    > * + * { margin-left: 8px; }
 
                     .z-action-btn-wishlist {
                         background: transparent !important;
@@ -299,7 +299,7 @@ $zanders-border-color: #E5E7EB;
                         "img itemno itemno"
                         "price price qty"
                         "total total total";
-                    gap: 8px 10px;
+                    > * { margin: 4px 5px; }
                     padding: 14px 12px;
                     align-items: center;
 
@@ -321,7 +321,7 @@ $zanders-border-color: #E5E7EB;
                         display: flex;
                         flex-wrap: wrap;
                         align-items: center;
-                        gap: 4px 8px;
+                        > * { margin: 2px 4px; }
                     }
 
                     .z-col-actions {
@@ -336,7 +336,7 @@ $zanders-border-color: #E5E7EB;
                         display: flex;
                         align-items: center;
                         flex-wrap: wrap;
-                        gap: 6px;
+                        > * { margin: 3px; }
                         padding-top: 10px;
                         border-top: 1px dashed #E5E7EB;
                     }
@@ -346,7 +346,7 @@ $zanders-border-color: #E5E7EB;
                         display: flex;
                         align-items: center;
                         justify-content: flex-end;
-                        gap: 6px;
+                        > * + * { margin-left: 6px; }
                         padding-top: 10px;
                         border-top: 1px dashed #E5E7EB;
 
@@ -362,7 +362,7 @@ $zanders-border-color: #E5E7EB;
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
-                        gap: 8px;
+                        > * + * { margin-left: 8px; }
                         padding-top: 8px;
                         border-top: 1px dashed #E5E7EB;
                     }
@@ -384,7 +384,7 @@ $zanders-border-color: #E5E7EB;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        > * + * { margin-left: 12px; }
         margin-top: 16px;
         margin-bottom: 30px;
         flex-wrap: wrap;
@@ -392,7 +392,7 @@ $zanders-border-color: #E5E7EB;
         .zanders-btn-group-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            > * { margin: 5px; }
             flex-wrap: wrap;
         }
 
@@ -695,12 +695,12 @@ $zanders-border-color: #E5E7EB;
             align-items: flex-end;
             margin-bottom: 12px;
             flex-wrap: wrap;
-            gap: 12px;
+            > * { margin: 6px; }
 
             @include media-breakpoint-down(sm) {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                > * + * { margin-top: 10px; margin-left: 0; }
 
                 .zanders-cs-controls {
                     width: 100%;
@@ -732,7 +732,7 @@ $zanders-border-color: #E5E7EB;
             .zanders-cs-controls {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                > * + * { margin-left: 8px; }
             }
 
             .z-btn-cs-stock-toggle {
@@ -767,7 +767,7 @@ $zanders-border-color: #E5E7EB;
             .zanders-cs-nav-arrows {
                 display: flex;
                 align-items: center;
-                gap: 6px;
+                > * + * { margin-left: 6px; }
 
                 .zanders-cs-arrow {
                     width: 38px;
@@ -823,7 +823,8 @@ $zanders-border-color: #E5E7EB;
         .zanders-cs-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            margin: -9px;
+            > * { padding: 9px; }
 
             @include media-breakpoint-down(xl) {
                 grid-template-columns: repeat(2, 1fr);

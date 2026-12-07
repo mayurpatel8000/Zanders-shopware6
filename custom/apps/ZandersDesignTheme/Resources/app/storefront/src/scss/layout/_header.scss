@@ -345,7 +345,11 @@
 
     .header-row {
         padding-block: 10px 8px;
-        row-gap: 10px;
+        margin-bottom: -10px;
+
+        > * {
+            margin-bottom: 10px;
+        }
     }
 
     .zanders-header-toggle-col {
@@ -448,7 +452,11 @@
 @include media-breakpoint-down(sm) {
     .header-row {
         padding-block: 8px 6px;
-        row-gap: 8px;
+        margin-bottom: -8px;
+
+        > * {
+            margin-bottom: 8px;
+        }
     }
 
     .header-logo-picture {
