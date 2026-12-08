@@ -68,6 +68,34 @@
       "requiredFields": "* Pflichtfelder",
       "loginButton": "ANMELDEN",
       "forgotPassword": "Passwort vergessen?"
+    },
+    "listing": {
+      "shoppingOptions": "EINKAUFSOPTIONEN",
+      "filterCategory": "KATEGORIE",
+      "items": "Artikel",
+      "of": "von",
+      "show": "Anzeigen:",
+      "perPage": "pro Seite",
+      "showPerPage": "Artikel pro Seite anzeigen",
+      "viewAs": "Ansicht :",
+      "hideOutOfStock": "Nicht vorrätige ausblenden",
+      "showAllItems": "Alle Artikel anzeigen",
+      "sortBy": "Sortieren nach",
+      "clearAll": "Alle löschen"
+    },
+    "sidebarLogin": {
+      "title": "ANMELDUNG",
+      "button": "ANMELDEN"
+    },
+    "sidebarRecentlyViewed": {
+      "title": "ZULETZT ANGESEHEN",
+      "empty": "Keine kürzlich angesehenen Artikel."
+    },
+    "finder": {
+      "firearms": "Waffen",
+      "ammo": "Munition",
+      "firearmsTitle": "Waffen-Finder",
+      "ammoTitle": "Munitions-Finder"
     }
   }
 }

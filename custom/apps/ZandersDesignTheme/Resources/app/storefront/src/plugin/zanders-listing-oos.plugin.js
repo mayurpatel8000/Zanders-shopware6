@@ -12,7 +12,9 @@ export function initZandersListingOos() {
 
     function applyOosFilter() {
         document.querySelectorAll('.zanders-oos-link').forEach((link) => {
-            link.textContent = isOosHidden ? 'Show All Items' : 'Hide Out of Stock Items';
+            const hideLabel = link.getAttribute('data-label-hide') || 'Hide Out of Stock Items';
+            const showLabel = link.getAttribute('data-label-show') || 'Show All Items';
+            link.textContent = isOosHidden ? showLabel : hideLabel;
             link.setAttribute('aria-pressed', isOosHidden ? 'true' : 'false');
         });
 

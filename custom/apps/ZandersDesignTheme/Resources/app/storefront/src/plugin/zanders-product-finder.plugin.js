@@ -3,23 +3,22 @@ export function initZandersProductFinder() {
     if (!wrapper) return;
 
     const backdrop = document.getElementById('zandersFinderBackdrop');
-    const tabFirearms = document.getElementById('finderTabFirearms');
-    const tabAmmo = document.getElementById('finderTabAmmo');
     const drawerFirearms = document.getElementById('firearmsFinderDrawer');
     const drawerAmmo = document.getElementById('ammoFinderDrawer');
 
     const allDrawers = [drawerFirearms, drawerAmmo].filter(Boolean);
-    const allTabs = [tabFirearms, tabAmmo].filter(Boolean);
+    const allTabs = Array.from(document.querySelectorAll('[data-finder-drawer]'));
 
-    function openDrawer(targetDrawer, activeTab) {
+    function openDrawer(targetDrawer) {
         allDrawers.forEach((drawer) => {
             if (drawer !== targetDrawer) {
                 drawer.classList.remove('is-open');
                 drawer.setAttribute('aria-hidden', 'true');
             }
         });
+        const targetId = targetDrawer ? targetDrawer.id : '';
         allTabs.forEach((tab) => {
-            tab.setAttribute('aria-expanded', tab === activeTab ? 'true' : 'false');
+            tab.setAttribute('aria-expanded', tab.getAttribute('data-finder-drawer') === targetId ? 'true' : 'false');
         });
 
         if (targetDrawer) {
@@ -46,27 +45,19 @@ export function initZandersProductFinder() {
         document.body.classList.remove('zanders-finder-open');
     }
 
-    if (tabFirearms && drawerFirearms) {
-        tabFirearms.addEventListener('click', (e) => {
+    allTabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
             e.preventDefault();
-            if (drawerFirearms.classList.contains('is-open')) {
+            const targetId = tab.getAttribute('data-finder-drawer');
+            const targetDrawer = targetId ? document.getElementById(targetId) : null;
+            if (!targetDrawer) return;
+            if (targetDrawer.classList.contains('is-open')) {
                 closeAllDrawers();
             } else {
-                openDrawer(drawerFirearms, tabFirearms);
+                openDrawer(targetDrawer);
             }
         });
-    }
-
-    if (tabAmmo && drawerAmmo) {
-        tabAmmo.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (drawerAmmo.classList.contains('is-open')) {
-                closeAllDrawers();
-            } else {
-                openDrawer(drawerAmmo, tabAmmo);
-            }
-        });
-    }
+    });
 
     if (backdrop) {
         backdrop.addEventListener('click', closeAllDrawers);

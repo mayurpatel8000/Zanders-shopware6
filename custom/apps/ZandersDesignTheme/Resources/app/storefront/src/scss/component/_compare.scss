@@ -15,12 +15,16 @@ Zanders Product Compare Component Styling
     z-index: 1028;
     animation: slideUpCompare 0.25s ease-out;
 
+    @include media-breakpoint-up(lg) {
+        z-index: 1044;
+    }
+
     @include media-breakpoint-down(lg) {
         bottom: 64px;
     }
 
     @include media-breakpoint-down(md) {
-        bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
         box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.12);
 
         .compare-bar-inner {

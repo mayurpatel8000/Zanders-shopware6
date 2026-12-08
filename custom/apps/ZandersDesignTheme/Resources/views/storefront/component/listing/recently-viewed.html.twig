@@ -14,8 +14,12 @@
 
     <div class="zanders-sidebar-recently-viewed-body">
         <ul class="zanders-sidebar-recently-viewed-list" id="zanders-recently-viewed-list">
+            {% set lblRecentlyEmpty = 'zanders.sidebarRecentlyViewed.empty'|trans %}
+            {% if 'zanders.' in lblRecentlyEmpty|lower or lblRecentlyEmpty == '' %}
+                {% set lblRecentlyEmpty = 'No recently viewed items.' %}
+            {% endif %}
             <li class="zanders-sidebar-recently-viewed-empty p-3 text-center text-muted" style="font-size: 12px;">
-                No recently viewed items.
+                {{ lblRecentlyEmpty }}
             </li>
         </ul>
     </div>

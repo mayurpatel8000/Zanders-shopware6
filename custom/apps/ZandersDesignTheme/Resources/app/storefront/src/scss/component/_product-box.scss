@@ -266,12 +266,13 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
     // ==========================================================================
     .product-card-secondary-prices {
         display: flex;
-        justify-content: space-between;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
         width: 100%;
         margin-bottom: 16px;
         padding: 0 4px;
-        font-size: 16px;
+        font-size: 15px;
         line-height: 19px;
         font-weight: 400;
         color: $zanders-red;
@@ -279,7 +280,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
         .price-col {
             display: inline-flex;
             align-items: center;
-            > * + * { margin-left: 4px; }
+            margin: 2px 8px;
             color: $zanders-red;
             white-space: nowrap;
 
@@ -415,26 +416,32 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
     // ==========================================================================
     .product-card-action-buttons {
         display: flex;
-        > * + * { margin-left: 10px; }
-        width: 100%;
+        flex-wrap: wrap;
+        width: calc(100% + 8px);
+        margin: -4px;
+
+        > * {
+            margin: 4px;
+        }
 
         .product-card-btn-add,
         .product-card-btn-buy,
         .product-card-btn-backorder,
         .product-card-btn-outofstock {
-            flex: 1 1 0;
+            flex: 1 1 auto;
+            min-width: 0;
             background-color: $zanders-red;
             border: 1px solid $zanders-red;
             color: #ffffff;
-            font-size: 16px;
+            font-size: 12px;
             font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0;
             border-radius: 2px;
-            padding: 9px 8px;
-            line-height: 100%;
+            padding: 9px 6px;
+            line-height: 1.15;
             text-align: center;
-            white-space: nowrap;
+            white-space: normal;
             box-shadow: none;
             text-decoration: none;
             display: inline-flex;
@@ -624,7 +631,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
 
         .product-card-action-buttons {
             flex-direction: column;
-            > * + * { margin-left: 6px; }
+            > * + * { margin-top: 6px; margin-left: 0; }
 
             .product-card-btn-add,
             .product-card-btn-buy,
@@ -864,7 +871,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                     align-items: center !important;
                     justify-content: flex-start !important;
                     padding: 0 !important;
-                    margin: 4px 0 8px !important;
+                    margin: 12px 0 !important;
                     > * + * { margin-left: 24px !important; }
                 }
 
@@ -874,7 +881,7 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                     width: 100% !important;
                     align-items: center !important;
                     justify-content: flex-start !important;
-                    > * + * { margin-left: 10px !important; }
+                    > * + * { margin-left: 12px !important; }
                 }
 
                 .product-card-form {
@@ -882,13 +889,13 @@ $font-family-display: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'S
                     flex-direction: row !important;
                     align-items: center !important;
                     justify-content: flex-start !important;
-                    > * + * { margin-left: 16px !important; }
+                    > * + * { margin-left: 0 !important; }
                     margin: 0 !important;
                     width: auto !important;
                     flex-wrap: wrap !important;
 
                     @include media-breakpoint-down(md) {
-                        > * + * { margin-left: 10px !important; }
+                        > * + * { margin-left: 0 !important; }
                         width: 100% !important;
                     }
                 }

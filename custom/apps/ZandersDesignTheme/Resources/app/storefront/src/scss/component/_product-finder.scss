@@ -101,7 +101,7 @@
     max-width: 90vw;
     background-color: #ffffff;
     z-index: 1055;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     transform: translateX(-100%);
@@ -109,6 +109,7 @@
 
     &.is-open {
         transform: translateX(0);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
     // Flush square close button in top right corner (close absolute top-0 right-0 bg-primary text-white p-2)
@@ -353,12 +354,11 @@ body.zanders-finder-open {
 
 @include media-breakpoint-down(md) {
     body {
-        padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
 
     .zanders-finder-tabs {
-        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-        box-shadow: none;
+        display: none !important;
     }
 }
 

@@ -18,6 +18,8 @@ Zanders Search Suggest Popup:
 }
 
 body.zanders-search-open {
+    overflow: hidden;
+
     .zanders-search-backdrop {
         opacity: 1;
         visibility: visible;

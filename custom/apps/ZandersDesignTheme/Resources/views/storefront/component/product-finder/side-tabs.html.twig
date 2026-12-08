@@ -21,8 +21,10 @@
             </svg>
         </span>
         <span class="finder-tab-label">
-            <span class="d-none d-lg-inline">Firearms Finder</span>
-            <span class="d-lg-none">Firearms</span>
+            {% set lblFirearmsTitle = 'zanders.finder.firearmsTitle'|trans %}
+            {% set lblFirearmsShort = 'zanders.finder.firearms'|trans %}
+            <span class="d-none d-lg-inline">{{ ('zanders.' in lblFirearmsTitle|lower or lblFirearmsTitle == '') ? 'Firearms Finder' : lblFirearmsTitle }}</span>
+            <span class="d-lg-none">{{ ('zanders.' in lblFirearmsShort|lower or lblFirearmsShort == '') ? 'Firearms' : lblFirearmsShort }}</span>
         </span>
     </button>
 
@@ -44,8 +46,10 @@
             </svg>
         </span>
         <span class="finder-tab-label">
-            <span class="d-none d-lg-inline">Ammo Finder</span>
-            <span class="d-lg-none">Ammo</span>
+            {% set lblAmmoTitle = 'zanders.finder.ammoTitle'|trans %}
+            {% set lblAmmoShort = 'zanders.finder.ammo'|trans %}
+            <span class="d-none d-lg-inline">{{ ('zanders.' in lblAmmoTitle|lower or lblAmmoTitle == '') ? 'Ammo Finder' : lblAmmoTitle }}</span>
+            <span class="d-lg-none">{{ ('zanders.' in lblAmmoShort|lower or lblAmmoShort == '') ? 'Ammo' : lblAmmoShort }}</span>
         </span>
     </button>
 </div>
